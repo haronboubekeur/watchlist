@@ -52,7 +52,7 @@ button:active{transform:scale(.97)}
 .wrap{max-width:1280px;margin:0 auto;padding:18px 18px 64px}
 .msg{background:var(--chip);border:1.5px dashed var(--accent-strong);border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600;text-align:center}
 
-/* Featured Hero Banner (Movy-style) */
+/* Featured Hero Banner */
 .hero{position:relative;border-radius:28px;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;margin-bottom:24px;border:2px dashed var(--line);box-shadow:var(--shadow);background:var(--card)}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 25%;filter:brightness(.72)}
 .hero-grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,14,22,.92) 0%,rgba(28,14,22,.62) 52%,rgba(28,14,22,.2) 100%),linear-gradient(0deg,rgba(28,14,22,.95) 0%,transparent 55%)}
@@ -79,7 +79,7 @@ button:active{transform:scale(.97)}
 .genres button.on{background:var(--accent-strong);color:var(--accent-text)}
 .sel{background:var(--card);border:1.5px dashed var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
 
-/* Section Headers & Horizontal Rows (Browse View) */
+/* Section Headers & Horizontal Rows */
 .sec{margin-bottom:28px}
 .sec-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .sec-hd h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
@@ -88,10 +88,10 @@ button:active{transform:scale(.97)}
 .row-scroll::-webkit-scrollbar{height:6px}
 .row-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
 
-/* Poster Grid (Search, Genre, My Watchlist) */
+/* Poster Grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 
-/* Poster Card (2:3 vertical card) */
+/* Poster Card */
 .pcard{position:relative;background:var(--card);border:2px dashed var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;cursor:pointer}
 .pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent-strong)}
 .pcard.prio{border-color:var(--heart)}
@@ -117,7 +117,7 @@ button:active{transform:scale(.97)}
 .manual-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .manual-bar input,.manual-bar select{background:var(--bg);border:1.5px dashed var(--line);border-radius:99px;padding:8px 14px;font-size:13px}
 
-/* Detail & Picker Modal */
+/* Modals (Detail & Custom Tonight Picker) */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(20,10,16,.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .modal[hidden]{display:none}
 .mbox{position:relative;background:var(--card);border:2px dashed var(--accent-strong);border-radius:26px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.45)}
@@ -141,6 +141,30 @@ button:active{transform:scale(.97)}
 .rate-row{display:flex;gap:6px;flex-wrap:wrap}
 .rate-row button{background:var(--card);border:1.5px dashed var(--line);color:var(--text);padding:6px 12px;font-size:13px}
 .rate-row button.on{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+
+/* Custom Tonight Picker Styling */
+.pick-box{padding:22px;display:grid;gap:14px}
+.pick-hd{display:flex;align-items:center;gap:8px;padding-right:34px}
+.pick-hd h2{margin:0;font-size:20px}
+.pick-field{display:grid;gap:6px}
+.pick-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pick-input{width:100%;background:var(--bg);border:2px dashed var(--line);border-radius:99px;padding:10px 16px;font-size:14px;outline:none}
+.pick-input:focus{border-color:var(--accent-strong)}
+.mood-chips{display:flex;gap:6px;flex-wrap:wrap}
+.mood-chips button{background:var(--chip);color:var(--text);padding:5px 11px;font-size:12px}
+.mood-chips button.on{background:var(--accent-strong);color:#fff}
+.pick-result{background:var(--bg);border:2px dashed var(--line);border-radius:20px;padding:14px;display:grid;gap:12px}
+.pick-res-top{display:flex;gap:14px;align-items:flex-start}
+.pick-res-poster{width:88px;aspect-ratio:2/3;border-radius:12px;object-fit:cover;background:var(--chip);flex:none}
+.pick-res-info{display:grid;gap:4px;flex:1;min-width:0}
+.pick-res-badge{font-size:11px;font-weight:700;color:var(--heart)}
+.pick-res-title{font-size:18px;font-weight:700;line-height:1.2}
+.pick-res-meta{font-size:12px;color:var(--muted);font-weight:600}
+.pick-res-desc{font-size:13px;color:var(--text);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.pick-alts{display:flex;gap:8px;overflow-x:auto;padding-top:4px}
+.pick-alt-btn{flex:none;display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px dashed var(--line);padding:4px 10px 4px 4px;border-radius:99px;font-size:12px;max-width:170px}
+.pick-alt-btn img{width:24px;height:36px;border-radius:6px;object-fit:cover}
+.pick-alt-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .sv{width:1em;height:1em;vertical-align:-.15em;flex:none}
 @media (max-width:640px){
@@ -180,7 +204,7 @@ button:active{transform:scale(.97)}
       </div>
       <button type="button" id="pickBtn" class="spin-top">
         <svg class="sv" aria-hidden="true"><use href="#sv-bow"></use></svg>
-        <span>Pick Tonight</span>
+        <span>What are we watching?</span>
       </button>
     </div>
   </div>
@@ -239,7 +263,7 @@ button:active{transform:scale(.97)}
   </section>
 </main>
 
-<!-- DETAIL / PICKER MODAL -->
+<!-- DETAIL MODAL -->
 <div id="detailModal" class="modal" hidden>
   <div class="mbox" role="dialog" aria-modal="true">
     <button type="button" id="modalClose" class="m-close" aria-label="Close">×</button>
@@ -265,6 +289,42 @@ button:active{transform:scale(.97)}
           <div id="mRateRow" class="rate-row"></div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMIZABLE TONIGHT PICKER MODAL -->
+<div id="pickModal" class="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="What are we watching tonight?">
+    <button type="button" id="pickClose" class="m-close" aria-label="Close">×</button>
+    <div class="pick-box">
+      <div class="pick-hd">
+        <svg class="sv" style="width:24px;height:24px" aria-hidden="true"><use href="#sv-strawberry"></use></svg>
+        <h2>What are we watching tonight?</h2>
+      </div>
+
+      <div class="pick-field">
+        <span class="pick-label">Pick From</span>
+        <div id="pickSourcePills" class="pills"></div>
+      </div>
+
+      <div class="pick-field">
+        <span class="pick-label">Format</span>
+        <div id="pickFormatPills" class="pills"></div>
+      </div>
+
+      <div class="pick-field">
+        <span class="pick-label">Describe what you're in the mood for (optional)</span>
+        <input type="text" id="pickVibeInput" class="pick-input" maxlength="120" placeholder="e.g., cozy rom-com, mind-bending sci-fi, like Silo, scary anime...">
+        <div id="pickMoodChips" class="mood-chips"></div>
+      </div>
+
+      <button type="button" id="pickSpinBtn" class="btn-main" style="padding:12px 18px;font-size:15px;justify-content:center;display:flex;align-items:center;gap:8px">
+        <svg class="sv" aria-hidden="true"><use href="#sv-bow"></use></svg>
+        <span>Find Tonight's Watch</span>
+      </button>
+
+      <div id="pickResultBox" class="pick-result" hidden></div>
     </div>
   </div>
 </div>
@@ -340,12 +400,12 @@ var store = (function(){
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var items = [], dismissed = [];
-  var view = 'browse'; // 'browse' | 'saved'
-  var browseType = 'all'; // 'all' | 'movie' | 'tv'
+  var view = 'browse';
+  var browseType = 'all';
   var activeGenre = null;
   var searchQuery = '';
-  var savedStatus = 'todo'; // 'todo' | 'done' | 'all'
-  var savedKind = 'all'; // 'all' | 'movie' | 'show'
+  var savedStatus = 'todo';
+  var savedKind = 'all';
   var savedBy = '';
   var sortBy = 'new';
   var heroList = [], heroIdx = 0, heroTimer = null;
@@ -642,46 +702,143 @@ var store = (function(){
   }
 
   var browseSeq = 0;
+  var pagingState = { active: false, page: 1, totalPages: 1, loading: false, seen: {}, gridEl: null, statusEl: null, fetchPage: null };
+
+  function loadMoreBrowse(){
+    if (!pagingState.active || pagingState.loading || pagingState.page >= pagingState.totalPages) return;
+    pagingState.loading = true;
+    var nextPage = pagingState.page + 1;
+    var mySeq = browseSeq;
+    if (pagingState.statusEl) pagingState.statusEl.textContent = 'Loading more...';
+    pagingState.fetchPage(nextPage).then(function(res){
+      if (mySeq !== browseSeq) return;
+      pagingState.loading = false;
+      pagingState.page = nextPage;
+      pagingState.totalPages = res.totalPages || pagingState.totalPages;
+      res.items.forEach(function(item){
+        var k = item.tmdbType + ':' + item.tmdbId;
+        if (pagingState.seen[k]) return;
+        pagingState.seen[k] = true;
+        pagingState.gridEl.appendChild(buildCard(item));
+      });
+      if (pagingState.statusEl) {
+        if (pagingState.page >= pagingState.totalPages) {
+          pagingState.statusEl.textContent = 'You reached the end of the catalog.';
+        } else {
+          pagingState.statusEl.innerHTML = '<button type="button" class="btn-soft" style="padding:10px 22px;font-size:14px">Load More</button>';
+          pagingState.statusEl.firstChild.onclick = loadMoreBrowse;
+        }
+      }
+    }).catch(function(){
+      if (mySeq === browseSeq) {
+        pagingState.loading = false;
+        if (pagingState.statusEl) pagingState.statusEl.textContent = 'Could not load more. Scroll or click to retry.';
+      }
+    });
+  }
+
+  window.addEventListener('scroll', function(){
+    if (view !== 'browse' || !pagingState.active || pagingState.loading) return;
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 650) {
+      loadMoreBrowse();
+    }
+  }, { passive: true });
+
+  function setupInfiniteGrid(box, title, fetchPageFn){
+    var my = browseSeq;
+    pagingState = { active: true, page: 1, totalPages: 1, loading: true, seen: {}, gridEl: null, statusEl: null, fetchPage: fetchPageFn };
+    fetchPageFn(1).then(function(res){
+      if (my !== browseSeq) return;
+      pagingState.loading = false;
+      pagingState.totalPages = res.totalPages || 1;
+      box.textContent = '';
+      if (!res.items.length) {
+        pagingState.active = false;
+        box.innerHTML = '<div class="empty">No TMDB matches found. Use the Quick custom title box above to add it manually!</div>';
+        return;
+      }
+      var sec = document.createElement('div');
+      sec.className = 'sec';
+      var hd = document.createElement('div');
+      hd.className = 'sec-hd';
+      var h2 = document.createElement('h2');
+      h2.textContent = title;
+      hd.appendChild(h2);
+      sec.appendChild(hd);
+
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+      res.items.forEach(function(item){
+        var k = item.tmdbType + ':' + item.tmdbId;
+        if (!pagingState.seen[k]) {
+          pagingState.seen[k] = true;
+          grid.appendChild(buildCard(item));
+        }
+      });
+      sec.appendChild(grid);
+
+      var footer = document.createElement('div');
+      footer.style.cssText = 'text-align:center;padding:24px 0 8px;color:var(--muted);font-weight:700;font-size:13px';
+      if (pagingState.totalPages > 1) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-soft';
+        btn.style.cssText = 'padding:10px 22px;font-size:14px';
+        btn.textContent = 'Load More';
+        btn.onclick = loadMoreBrowse;
+        footer.appendChild(btn);
+      }
+      sec.appendChild(footer);
+      box.appendChild(sec);
+      pagingState.gridEl = grid;
+      pagingState.statusEl = footer;
+    }).catch(function(){
+      if (my === browseSeq) {
+        pagingState.active = false;
+        box.innerHTML = '<div class="empty">Could not load catalog. Check your connection.</div>';
+      }
+    });
+  }
+
   function loadBrowse(){
     renderBrowseControls();
     var box = $('browseContent');
     var my = ++browseSeq;
+    pagingState.active = false;
     box.innerHTML = '<div class="empty">Loading catalog...</div>';
 
-    // 1. Search mode
     if (searchQuery.length >= 2) {
       $('hero').hidden = true;
       var ep = browseType === 'movie' ? '/search/movie' : browseType === 'tv' ? '/search/tv' : '/search/multi';
-      tmdb(ep, '&include_adult=false&query=' + encodeURIComponent(searchQuery)).then(function(r){
-        if (my !== browseSeq) return;
-        var list = (r.results || [])
-          .filter(function(x){ return browseType !== 'all' || x.media_type === 'movie' || x.media_type === 'tv'; })
-          .map(function(x){ return shape(x, browseType === 'all' ? null : browseType); });
-        box.textContent = '';
-        if (!list.length) {
-          box.innerHTML = '<div class="empty">No TMDB matches for "' + searchQuery + '". Use the Quick custom title box above to add it manually!</div>';
-          return;
-        }
-        renderSection(box, 'Search Results for "' + searchQuery + '"', list, true);
-      }).catch(function(){ if (my === browseSeq) box.innerHTML = '<div class="empty">Search failed. Check connection.</div>'; });
-      return;
-    }
-
-    // 2. Genre Discovery mode
-    if (activeGenre) {
-      $('hero').hidden = true;
-      var t = browseType === 'tv' ? 'tv' : 'movie';
-      var gObj = GENRES.find(function(g){ return g.id === activeGenre; });
-      tmdb('/discover/' + t, '&include_adult=false&sort_by=popularity.desc&with_genres=' + activeGenre).then(function(r){
-        if (my !== browseSeq) return;
-        var list = (r.results || []).map(function(x){ return shape(x, t); });
-        box.textContent = '';
-        renderSection(box, (gObj ? gObj.name : 'Genre') + (t === 'tv' ? ' TV Shows' : ' Movies'), list, true);
+      setupInfiniteGrid(box, 'Search Results for "' + searchQuery + '"', function(page){
+        return tmdb(ep, '&include_adult=false&query=' + encodeURIComponent(searchQuery) + '&page=' + page).then(function(r){
+          return {
+            totalPages: r.total_pages || 1,
+            items: (r.results || [])
+              .filter(function(x){ return browseType !== 'all' || x.media_type === 'movie' || x.media_type === 'tv'; })
+              .map(function(x){ return shape(x, browseType === 'all' ? null : browseType); })
+          };
+        });
       });
       return;
     }
 
-    // 3. Full Home Catalog Rows (Movy-style)
+    if (activeGenre) {
+      $('hero').hidden = true;
+      var t = browseType === 'tv' ? 'tv' : 'movie';
+      var gObj = GENRES.find(function(g){ return g.id === activeGenre; });
+      var label = (gObj ? gObj.name : 'Genre') + (t === 'tv' ? ' TV Shows' : ' Movies');
+      setupInfiniteGrid(box, label, function(page){
+        return tmdb('/discover/' + t, '&include_adult=false&sort_by=popularity.desc&with_genres=' + activeGenre + '&page=' + page).then(function(r){
+          return {
+            totalPages: r.total_pages || 1,
+            items: (r.results || []).map(function(x){ return shape(x, t); })
+          };
+        });
+      });
+      return;
+    }
+
     var media = browseType === 'all' ? 'all' : browseType;
     var popMedia = browseType === 'tv' ? 'tv' : 'movie';
     Promise.all([
@@ -814,8 +971,8 @@ var store = (function(){
   }
   $('sortSel').onchange = function(){ sortBy = $('sortSel').value; renderSaved(); };
 
-  // Detail & Random Picker Modal
-  function openModal(x, isRandomPick){
+  // Detail Modal
+  function openModal(x){
     modalData = x;
     var saved = findSaved(x);
     var d = saved || x;
@@ -823,7 +980,7 @@ var store = (function(){
     $('mBanner').style.backgroundImage = d.backdrop ? 'url(https://image.tmdb.org/t/p/w780' + d.backdrop + ')' : (d.poster ? 'url(https://image.tmdb.org/t/p/w500' + d.poster + ')' : 'none');
     $('mPoster').src = d.poster ? 'https://image.tmdb.org/t/p/w342' + d.poster : '';
     $('mPoster').hidden = !d.poster;
-    $('mTitle').textContent = (isRandomPick ? 'Tonight’s Pick: ' : '') + d.title;
+    $('mTitle').textContent = d.title;
     $('mMeta').textContent = (d.kind === 'show' ? 'TV Show' : 'Movie') +
       (d.year ? ' · ' + d.year : '') +
       (d.vote ? ' · ★ ' + d.vote : '') +
@@ -856,19 +1013,11 @@ var store = (function(){
       acts.appendChild(delB);
     }
 
-    if (isRandomPick) {
-      var spinAgain = document.createElement('button');
-      spinAgain.type = 'button'; spinAgain.className = 'btn-soft'; spinAgain.textContent = 'Spin Again';
-      spinAgain.onclick = pickTonight;
-      acts.appendChild(spinAgain);
-    }
-
     var imdb = document.createElement('a');
     imdb.className = 'btn-soft'; imdb.textContent = 'IMDb ↗'; imdb.target = '_blank'; imdb.rel = 'noopener noreferrer';
     imdb.href = 'https://www.imdb.com/find/?s=tt&q=' + encodeURIComponent(d.title + (d.year ? ' ' + d.year : ''));
     acts.appendChild(imdb);
 
-    // Saved item controls (stream, note, rating)
     var ctrl = $('mSavedControls');
     ctrl.hidden = !saved;
     if (saved) {
@@ -907,15 +1056,357 @@ var store = (function(){
   function closeModal(){ $('detailModal').hidden = true; modalData = null; }
   $('modalClose').onclick = closeModal;
   $('detailModal').addEventListener('click', function(e){ if (e.target === $('detailModal')) closeModal(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('detailModal').hidden) closeModal(); });
 
-  function pickTonight(){
-    var pool = items.filter(function(i){ return !i.done; });
-    if (!pool.length) { note('Add a few unwatched titles first to spin!'); setTimeout(function(){ note(''); }, 3000); return; }
-    var choice = pool[Math.floor(Math.random() * pool.length)];
-    openModal(choice, true);
+  // ==================== CUSTOMIZABLE TONIGHT PICKER ====================
+  var pickSource = 'all'; // 'all' | 'catalog' | 'watchlist'
+  var pickFormat = 'any'; // 'any' | 'movie' | 'tv'
+  var lastPickKey = '';
+  var MOOD_PRESETS = [
+    { label: 'Cozy & Romantic', vibe: 'cozy romance love story' },
+    { label: 'Funny & Light', vibe: 'hilarious comedy feel good' },
+    { label: 'Mind-Bending Sci-Fi', vibe: 'mind-bending sci-fi mystery' },
+    { label: 'Edge-of-Seat Thriller', vibe: 'intense thriller suspense' },
+    { label: 'Cozy Anime', vibe: 'anime fantasy adventure' },
+    { label: 'Horror Night', vibe: 'scary horror supernatural' }
+  ];
+  var VIBE_GENRE_MAP = [
+    { words: ['romcom','rom-com','romance','romantic','love','date'], genre: 10749 },
+    { words: ['funny','comedy','laugh','hilarious','light','sitcom'], genre: 35 },
+    { words: ['scifi','sci-fi','space','future','alien','dystopian','cyber'], genre: 878 },
+    { words: ['thriller','suspense','mystery','twist','crime','detective'], genre: 53 },
+    { words: ['horror','scary','spooky','ghost','slasher','zombie','creepy'], genre: 27 },
+    { words: ['anime','animation','animated','cartoon','ghibli'], genre: 16 },
+    { words: ['action','fight','superhero','adventure','epic'], genre: 28 },
+    { words: ['drama','emotional','cry','sad','deep','tearjerker'], genre: 18 },
+    { words: ['family','kids','wholesome','disney','cozy'], genre: 10751 },
+    { words: ['doc','documentary','true story','real'], genre: 99 }
+  ];
+
+  function renderPickControls(){
+    var sp = $('pickSourcePills'); sp.textContent = '';
+    [['all','Everything (Catalog + Our List)'],['catalog','Discover New'],['watchlist','Our Watchlist Only']].forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill' + (pickSource === pair[0] ? ' on' : '');
+      b.textContent = pair[1];
+      b.onclick = function(){ pickSource = pair[0]; renderPickControls(); };
+      sp.appendChild(b);
+    });
+
+    var fp = $('pickFormatPills'); fp.textContent = '';
+    [['any','Movie or TV Show'],['movie','Movie Only'],['tv','TV Show Only']].forEach(function(pair){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill' + (pickFormat === pair[0] ? ' on' : '');
+      b.textContent = pair[1];
+      b.onclick = function(){ pickFormat = pair[0]; renderPickControls(); };
+      fp.appendChild(b);
+    });
+
+    var mc = $('pickMoodChips'); mc.textContent = '';
+    MOOD_PRESETS.forEach(function(m){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = m.label;
+      if ($('pickVibeInput').value.trim().toLowerCase() === m.vibe) b.className = 'on';
+      b.onclick = function(){
+        $('pickVibeInput').value = m.vibe;
+        renderPickControls();
+        runTonightPick();
+      };
+      mc.appendChild(b);
+    });
   }
-  $('pickBtn').onclick = pickTonight;
+
+  function detectGenreId(text){
+    var low = text.toLowerCase();
+    for (var i = 0; i < VIBE_GENRE_MAP.length; i++) {
+      var entry = VIBE_GENRE_MAP[i];
+      for (var j = 0; j < entry.words.length; j++) {
+        if (low.indexOf(entry.words[j]) > -1) return entry.genre;
+      }
+    }
+    return null;
+  }
+
+  function extractLikeTitle(text){
+    var m = text.match(/(?:like|similar to|vibes of|reminds me of)\s+(.+)/i);
+    return m ? m[1].trim() : '';
+  }
+
+  function scoreCandidate(cand, tokens, savedBonus){
+    var hay = (cand.title + ' ' + (cand.blurb || '')).toLowerCase();
+    var score = savedBonus ? 2.5 : 0;
+    tokens.forEach(function(tok){
+      if (tok.length >= 3 && hay.indexOf(tok) > -1) score += 3;
+    });
+    score += Math.random() * 2.2;
+    return score;
+  }
+
+  function renderPickResult(choice, alts, reasonLabel){
+    var box = $('pickResultBox');
+    box.hidden = false;
+    box.textContent = '';
+
+    var saved = findSaved(choice);
+    var d = saved || choice;
+
+    var top = document.createElement('div');
+    top.className = 'pick-res-top';
+
+    if (d.poster) {
+      var img = document.createElement('img');
+      img.className = 'pick-res-poster';
+      img.src = 'https://image.tmdb.org/t/p/w342' + d.poster;
+      img.alt = d.title;
+      top.appendChild(img);
+    }
+
+    var info = document.createElement('div');
+    info.className = 'pick-res-info';
+
+    var badge = document.createElement('div');
+    badge.className = 'pick-res-badge';
+    badge.textContent = reasonLabel + (saved ? ' · Already on Our List' : ' · From Catalog');
+    info.appendChild(badge);
+
+    var title = document.createElement('div');
+    title.className = 'pick-res-title';
+    title.textContent = d.title;
+    info.appendChild(title);
+
+    var meta = document.createElement('div');
+    meta.className = 'pick-res-meta';
+    meta.textContent = (d.kind === 'show' ? 'TV Show' : 'Movie') +
+      (d.year ? ' · ' + d.year : '') +
+      (d.vote ? ' · ★ ' + d.vote : '');
+    info.appendChild(meta);
+
+    if (d.blurb) {
+      var desc = document.createElement('div');
+      desc.className = 'pick-res-desc';
+      desc.textContent = d.blurb;
+      info.appendChild(desc);
+    }
+
+    top.appendChild(info);
+    box.appendChild(top);
+
+    var acts = document.createElement('div');
+    acts.className = 'm-actions';
+
+    var mainBtn = document.createElement('button');
+    mainBtn.type = 'button';
+    mainBtn.className = 'btn-main';
+    mainBtn.textContent = saved ? 'Open Details' : '+ Add to Watchlist';
+    mainBtn.onclick = function(){
+      if (saved) { closePickModal(); openModal(saved); }
+      else { addItem(d); renderPickResult(d, alts, reasonLabel); }
+    };
+    acts.appendChild(mainBtn);
+
+    var infoBtn = document.createElement('button');
+    infoBtn.type = 'button';
+    infoBtn.className = 'btn-soft';
+    infoBtn.textContent = 'More Info';
+    infoBtn.onclick = function(){ closePickModal(); openModal(saved || d); };
+    acts.appendChild(infoBtn);
+
+    var rerollBtn = document.createElement('button');
+    rerollBtn.type = 'button';
+    rerollBtn.className = 'btn-soft';
+    rerollBtn.textContent = 'Spin Again';
+    rerollBtn.onclick = runTonightPick;
+    acts.appendChild(rerollBtn);
+
+    box.appendChild(acts);
+
+    if (alts && alts.length) {
+      var altWrap = document.createElement('div');
+      var altLbl = document.createElement('div');
+      altLbl.style.cssText = 'font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px';
+      altLbl.textContent = 'Other matching picks:';
+      altWrap.appendChild(altLbl);
+
+      var altRow = document.createElement('div');
+      altRow.className = 'pick-alts';
+      alts.forEach(function(alt){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pick-alt-btn';
+        if (alt.poster) {
+          var im = document.createElement('img');
+          im.src = 'https://image.tmdb.org/t/p/w92' + alt.poster;
+          im.alt = '';
+          b.appendChild(im);
+        }
+        var sp = document.createElement('span');
+        sp.textContent = alt.title;
+        b.appendChild(sp);
+        b.onclick = function(){ renderPickResult(alt, alts.filter(function(x){ return x !== alt; }).concat([choice]), reasonLabel); };
+        altRow.appendChild(b);
+      });
+      altWrap.appendChild(altRow);
+      box.appendChild(altWrap);
+    }
+  }
+
+  var pickSeq = 0;
+  function runTonightPick(){
+    var my = ++pickSeq;
+    var box = $('pickResultBox');
+    box.hidden = false;
+    box.innerHTML = '<div style="text-align:center;padding:18px;font-weight:700;color:var(--muted)">Finding the perfect match...</div>';
+
+    var vibe = $('pickVibeInput').value.trim();
+    var tokens = vibe.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    var likeQuery = extractLikeTitle(vibe);
+    var genreId = detectGenreId(vibe);
+
+    // Local unwatched items filtered by format
+    var localPool = items.filter(function(i){
+      if (i.done) return false;
+      if (pickFormat === 'movie' && i.kind === 'show') return false;
+      if (pickFormat === 'tv' && i.kind !== 'show') return false;
+      return true;
+    });
+
+    if (pickSource === 'watchlist') {
+      if (!localPool.length) {
+        box.innerHTML = '<div style="text-align:center;padding:14px;color:var(--muted);font-weight:600">No unwatched items in your list match that format. Switch "Pick From" to <strong>Everything</strong> to discover new titles!</div>';
+        return;
+      }
+      var scoredLocal = localPool.map(function(i){
+        return { item: i, score: scoreCandidate(i, tokens, false) };
+      }).sort(function(a, b){ return b.score - a.score; });
+
+      var topLocal = scoredLocal[0].item;
+      if (scoredLocal.length > 1 && (topLocal.id === lastPickKey)) {
+        topLocal = scoredLocal[1].item;
+      }
+      lastPickKey = topLocal.id;
+      var altsLocal = scoredLocal.map(function(x){ return x.item; }).filter(function(x){ return x.id !== topLocal.id; }).slice(0, 4);
+      renderPickResult(topLocal, altsLocal, vibe ? 'Best match on Our List' : 'Random pick from Our List');
+      return;
+    }
+
+    // Catalog / Everything mode: query TMDB based on user's vibe/description
+    var reqs = [];
+    var reason = vibe ? 'Matched "' + vibe + '"' : 'Surprise pick from Trending & Your List';
+    var formats = pickFormat === 'any' ? ['movie', 'tv'] : [pickFormat];
+
+    if (likeQuery) {
+      // User typed "something like <Title>" -> search that title, then grab its TMDB recommendations
+      var ep = pickFormat === 'movie' ? '/search/movie' : pickFormat === 'tv' ? '/search/tv' : '/search/multi';
+      reqs.push(
+        tmdb(ep, '&include_adult=false&query=' + encodeURIComponent(likeQuery)).then(function(r){
+          var first = (r.results || []).find(function(x){ return pickFormat !== 'any' || x.media_type === 'movie' || x.media_type === 'tv'; });
+          if (!first) return [];
+          var t = pickFormat === 'any' ? (first.media_type || 'movie') : pickFormat;
+          reason = 'Because you wanted something like ' + (first.title || first.name);
+          return tmdb('/' + t + '/' + first.id + '/recommendations').then(function(rec){
+            return (rec.results || []).map(function(x){ return shape(Object.assign({ media_type: t }, x), t); });
+          });
+        }).catch(function(){ return []; })
+      );
+    } else if (genreId) {
+      // Matched a mood/genre keyword -> discover top titles in that genre
+      var page = Math.floor(Math.random() * 3) + 1;
+      formats.forEach(function(t){
+        reqs.push(
+          tmdb('/discover/' + t, '&include_adult=false&sort_by=popularity.desc&vote_count.gte=100&with_genres=' + genreId + '&page=' + page)
+            .then(function(r){ return (r.results || []).map(function(x){ return shape(x, t); }); })
+            .catch(function(){ return []; })
+        );
+      });
+    } else if (vibe.length >= 2) {
+      // General keyword/title search
+      var searchEp = pickFormat === 'movie' ? '/search/movie' : pickFormat === 'tv' ? '/search/tv' : '/search/multi';
+      reqs.push(
+        tmdb(searchEp, '&include_adult=false&query=' + encodeURIComponent(vibe)).then(function(r){
+          return (r.results || [])
+            .filter(function(x){ return pickFormat !== 'any' || x.media_type === 'movie' || x.media_type === 'tv'; })
+            .map(function(x){ return shape(x, pickFormat === 'any' ? null : pickFormat); });
+        }).catch(function(){ return []; })
+      );
+    }
+
+    // Always also include trending / popular from the selected format so "Everything" has plenty of fresh choices
+    var randPage = Math.floor(Math.random() * 3) + 1;
+    formats.forEach(function(t){
+      reqs.push(
+        tmdb('/' + t + '/popular', '&page=' + randPage)
+          .then(function(r){ return (r.results || []).slice(0, 10).map(function(x){ return shape(x, t); }); })
+          .catch(function(){ return []; })
+      );
+    });
+
+    Promise.all(reqs).then(function(groups){
+      if (my !== pickSeq) return;
+      var seen = {};
+      var pool = [];
+
+      // Blend unwatched watchlist items if pickSource === 'all'
+      if (pickSource === 'all') {
+        localPool.forEach(function(i){
+          var k = norm(i.title);
+          if (!seen[k]) {
+            seen[k] = true;
+            pool.push({ item: i, score: scoreCandidate(i, tokens, true) });
+          }
+        });
+      }
+
+      groups.forEach(function(list, idx){
+        var isPrimaryVibeMatch = (likeQuery || genreId || vibe.length >= 2) && idx === 0;
+        list.forEach(function(cand){
+          var k = norm(cand.title);
+          if (!cand.title || seen[k]) return;
+          // Exclude already-watched items
+          var already = findSaved(cand);
+          if (already && already.done) return;
+          seen[k] = true;
+          var base = scoreCandidate(cand, tokens, false) + (isPrimaryVibeMatch ? 4.5 : 0);
+          pool.push({ item: cand, score: base });
+        });
+      });
+
+      if (!pool.length) {
+        box.innerHTML = '<div style="text-align:center;padding:14px;color:var(--muted);font-weight:600">No matches found for that description. Try a broader mood or click Spin Again!</div>';
+        return;
+      }
+
+      pool.sort(function(a, b){ return b.score - a.score; });
+      var topChoices = pool.slice(0, 6).map(function(x){ return x.item; });
+      var chosen = topChoices[0];
+      if (topChoices.length > 1 && norm(chosen.title) === lastPickKey) {
+        chosen = topChoices[1];
+      }
+      lastPickKey = norm(chosen.title);
+      var alts = topChoices.filter(function(x){ return norm(x.title) !== lastPickKey; }).slice(0, 4);
+      renderPickResult(chosen, alts, reason);
+    });
+  }
+
+  function openPickModal(){
+    $('pickModal').hidden = false;
+    renderPickControls();
+    runTonightPick();
+  }
+  function closePickModal(){ $('pickModal').hidden = true; }
+
+  $('pickBtn').onclick = openPickModal;
+  $('pickClose').onclick = closePickModal;
+  $('pickSpinBtn').onclick = runTonightPick;
+  $('pickVibeInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') runTonightPick(); });
+  $('pickModal').addEventListener('click', function(e){ if (e.target === $('pickModal')) closePickModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      if (!$('pickModal').hidden) closePickModal();
+      else if (!$('detailModal').hidden) closeModal();
+    }
+  });
 
   // Start Sync & Initial Catalog Load
   loadBrowse();
@@ -923,7 +1414,7 @@ var store = (function(){
     items = list;
     $('savedCount').textContent = items.length;
     if (view === 'saved') renderSaved();
-    if (!$('detailModal').hidden && modalData) openModal(modalData, $('mTitle').textContent.indexOf('Tonight’s Pick:') === 0);
+    if (!$('detailModal').hidden && modalData) openModal(modalData);
   }, function(list){
     dismissed = list;
   }, function(){

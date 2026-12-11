@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Our Watchlist</title>
-<meta name="claude:search" content="A shared watchlist for two people to keep movies and TV shows they want to watch together. Add titles, tag them as movie or show, tick them off when watched, and see who added what. Looks like a simple, cozy to-do list or Letterboxd-style queue.">
+<meta name="description" content="Our Watchlist: a shared list of movies and shows to watch together.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,6 +121,12 @@ main{position:relative}
 :root[data-girly="1"] .pill.on,:root[data-girly="1"] .tabs button.on,:root[data-girly="1"] .rate button.on{background:var(--accent);color:var(--accent-text);box-shadow:0 0 0 2px var(--heart) inset}
 :root[data-girly="1"] li.done .chk{background:var(--heart);border-color:var(--heart);color:#fff}
 :root[data-girly="1"] .imdb,:root[data-girly="1"] .why{color:var(--heart)}
+.poster{width:46px;height:69px;object-fit:cover;border-radius:8px;flex:none;background:var(--chip)}
+.poster.sm{width:30px;height:45px;border-radius:6px}
+.poster.lg{width:120px;height:180px;border-radius:12px;justify-self:center;margin:0 auto}
+.card.row{display:flex;gap:12px;align-items:flex-start}
+.card .cb{flex:1;min-width:0}
+.sug{display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
@@ -165,6 +171,107 @@ main{position:relative}
   </div>
 </div>
 <script>
+/* ==================== SETTINGS ====================
+   Firebase is pre-configured with project watchlist-5d515.
+   Optional: paste a free TMDB v3 API key in TMDB_API_KEY for search, posters & Ideas.
+   Use the same ROOM name on both phones.
+   ================================================== */
+var CONFIG = {
+  TMDB_API_KEY: '',
+  REGION: 'US',
+  BACKEND: 'firebase',
+  ROOM: 'our-watchlist',
+  FIREBASE: {
+    apiKey: 'AIzaSyBrPtGOvlX1ODlPMHBrhp1HYZNTKBEkN_o',
+    authDomain: 'watchlist-5d515.firebaseapp.com',
+    projectId: 'watchlist-5d515',
+    appId: '1:716931589502:web:07891b8b089d69f1d9bf2f'
+  },
+  SUPABASE: { url: '', anonKey: '' }
+};
+
+var store = (function(){
+  var cache = {}, dis = [], onItems = function(){}, onDis = function(){};
+  var fb = CONFIG.FIREBASE, sb = CONFIG.SUPABASE;
+  var mode = (CONFIG.BACKEND === 'firebase' && fb.apiKey && fb.projectId) ? 'firebase'
+           : (CONFIG.BACKEND === 'supabase' && sb.url && sb.anonKey) ? 'supabase' : 'local';
+  function lsGet(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e){ return d; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function emit(){
+    onItems(Object.keys(cache).map(function(k){ return Object.assign({ id: k }, cache[k]); }));
+    onDis(dis.slice());
+  }
+  function loadScript(src){
+    return new Promise(function(res, rej){
+      var el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el);
+    });
+  }
+  var chk = function(r){ if (r && r.error) throw r.error; };
+
+  var local = {
+    start: function(){
+      var load = function(){ cache = lsGet('wl_items', {}); dis = lsGet('wl_dismissed', []); emit(); };
+      load(); window.addEventListener('storage', load); return Promise.resolve();
+    },
+    set: function(id, d){ cache[id] = d; lsSet('wl_items', cache); emit(); return Promise.resolve(); },
+    update: function(id, p){ cache[id] = Object.assign({}, cache[id], p); lsSet('wl_items', cache); emit(); return Promise.resolve(); },
+    remove: function(id){ delete cache[id]; lsSet('wl_items', cache); emit(); return Promise.resolve(); },
+    dismiss: function(t){ dis.push(t); lsSet('wl_dismissed', dis); emit(); return Promise.resolve(); }
+  };
+
+  var fire = {
+    start: function(){
+      var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+      return loadScript(base + 'firebase-app-compat.js').then(function(){ return loadScript(base + 'firebase-firestore-compat.js'); }).then(function(){
+        firebase.initializeApp(fb);
+        var root = firebase.firestore().collection('lists').doc(CONFIG.ROOM);
+        fire.items = root.collection('items'); fire.dis = root.collection('dismissed');
+        fire.items.onSnapshot(function(snap){ cache = {}; snap.docs.forEach(function(d){ cache[d.id] = d.data(); }); emit(); });
+        fire.dis.onSnapshot(function(snap){ dis = snap.docs.map(function(d){ return String(d.data().title || ''); }); emit(); });
+      });
+    },
+    set: function(id, d){ return fire.items.doc(id).set(d); },
+    update: function(id, p){ return fire.items.doc(id).update(p); },
+    remove: function(id){ return fire.items.doc(id).delete(); },
+    dismiss: function(t){ return fire.dis.add({ title: t }); }
+  };
+
+  var supa = {
+    start: function(){
+      return loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js').then(function(){
+        supa.c = supabase.createClient(sb.url, sb.anonKey);
+        var pull = function(){
+          supa.c.from('wl_items').select('id,data').eq('room', CONFIG.ROOM).then(function(r){
+            if (r.error) return; cache = {}; r.data.forEach(function(x){ cache[x.id] = x.data; }); emit();
+          });
+          supa.c.from('wl_dismissed').select('title').eq('room', CONFIG.ROOM).then(function(r){
+            if (r.error) return; dis = r.data.map(function(x){ return x.title; }); emit();
+          });
+        };
+        pull();
+        supa.c.channel('wl').on('postgres_changes', { event: '*', schema: 'public' }, pull).subscribe();
+        setInterval(pull, 15000);
+      });
+    },
+    set: function(id, d){ cache[id] = d; emit(); return supa.c.from('wl_items').upsert({ id: id, room: CONFIG.ROOM, data: d }).then(chk); },
+    update: function(id, p){ var d = Object.assign({}, cache[id], p); cache[id] = d; emit(); return supa.c.from('wl_items').upsert({ id: id, room: CONFIG.ROOM, data: d }).then(chk); },
+    remove: function(id){ delete cache[id]; emit(); return supa.c.from('wl_items').delete().eq('id', id).then(chk); },
+    dismiss: function(t){ dis.push(t); emit(); return supa.c.from('wl_dismissed').insert({ room: CONFIG.ROOM, title: t }).then(chk); }
+  };
+
+  var impl = mode === 'firebase' ? fire : mode === 'supabase' ? supa : local;
+  return {
+    start: function(a, b, onFail){
+      onItems = a; onDis = b;
+      return impl.start().catch(function(){ impl = local; if (onFail) onFail(); return local.start(); });
+    },
+    set: function(id, d){ return impl.set(id, d); },
+    update: function(id, p){ return impl.update(id, p); },
+    remove: function(id){ return impl.remove(id); },
+    dismiss: function(t){ return impl.dismiss(t); }
+  };
+})();
+
 (function(){
   var items = [], filter = 'todo', db = null, col = null;
   var kindF = 'all', byF = '', sortBy = 'new', editNote = null, noteDraft = '', pickKind = 'any', lastPick = null, spinTimer = null;
@@ -192,10 +299,6 @@ main{position:relative}
   
   function applyGirly(){
     if (girly) document.documentElement.setAttribute('data-girly', '1'); else document.documentElement.removeAttribute('data-girly');
-    
-    
-    
-    
   }
   
   applyGirly();
@@ -204,49 +307,77 @@ main{position:relative}
   function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function fmt(i){ return i.title + (i.year ? ' (' + i.year + ')' : '') + ' [' + (i.kind === 'show' ? 'show' : 'movie') + ']'; }
   function lst(a){ return a.length ? a.map(fmt).join('; ') : 'none'; }
+  var TMDB = 'https://api.themoviedb.org/3';
+  function tmdb(path, params, signal){
+    var u = TMDB + path + '?api_key=' + encodeURIComponent(CONFIG.TMDB_API_KEY) + (params || '');
+    return fetch(u, { signal: signal }).then(function(r){ if (!r.ok) throw new Error('tmdb'); return r.json(); });
+  }
+  function shape(r){
+    var type = r.media_type === 'tv' || (!r.media_type && !r.title) ? 'tv' : 'movie';
+    var date = r.release_date || r.first_air_date || '';
+    return { title: r.title || r.name || '', kind: type === 'tv' ? 'show' : 'movie', year: Number(date.slice(0, 4)) || null,
+      blurb: String(r.overview || '').slice(0, 140), poster: r.poster_path || '', tmdbId: r.id, tmdbType: type };
+  }
+  function posterImg(path, cls){
+    var im = new Image(); im.className = 'poster' + (cls ? ' ' + cls : ''); im.alt = ''; im.loading = 'lazy';
+    im.src = 'https://image.tmdb.org/t/p/w185' + path; return im;
+  }
+  function fillStream(id, x){
+    if (!CONFIG.TMDB_API_KEY || !x.tmdbId) return;
+    tmdb('/' + x.tmdbType + '/' + x.tmdbId + '/watch/providers').then(function(r){
+      var reg = (r.results || {})[CONFIG.REGION], list = (reg && reg.flatrate) || [];
+      for (var k = 0; k < list.length; k++) { var sv = normStream(list[k].provider_name); if (sv) { write(id, { stream: sv }); return; } }
+    }).catch(function(){});
+  }
   function card(x, box){
-    var c = document.createElement('div'); c.className = 'card';
+    var c = document.createElement('div'); c.className = 'card row';
+    if (x.poster) c.appendChild(posterImg(x.poster));
+    var cb = document.createElement('div'); cb.className = 'cb';
     var t = document.createElement('div'); t.className = 't'; t.textContent = String(x.title);
     var m = document.createElement('div'); m.className = 'm'; m.textContent = (x.kind === 'show' ? 'TV show' : 'Movie') + (x.year ? ' · ' + x.year : '');
     var b = document.createElement('div'); b.className = 'm'; b.textContent = String(x.blurb || '');
     var w = document.createElement('div'); w.className = 'why'; w.textContent = x.why || '';
-    var sv = normStream(x.stream);
-    if (sv) { var sp = document.createElement('span'); sp.className = 'bdg'; sp.textContent = sv; m.appendChild(document.createTextNode(' · ')); m.appendChild(sp); }
     var acts = document.createElement('div'); acts.className = 'acts';
     var yes = document.createElement('button'); yes.type = 'button'; yes.textContent = 'Add';
     var no = document.createElement('button'); no.type = 'button'; no.className = 'no'; no.textContent = 'Skip';
-    yes.onclick = function(){ add({ title: String(x.title).slice(0,120), kind: x.kind === 'show' ? 'show' : 'movie', year: Number(x.year) || null, blurb: String(x.blurb || '').slice(0,140), stream: sv }); c.remove(); };
-    no.onclick = function(){
-      if (dcol) dcol.doc('d' + Date.now().toString(36) + Math.random().toString(36).slice(2,5)).set({ title: String(x.title).slice(0,120), by: myName }).catch(function(){});
-      c.remove();
-    };
+    yes.onclick = function(){ add(x); c.remove(); };
+    no.onclick = function(){ store.dismiss(String(x.title).slice(0, 120)).catch(function(){}); c.remove(); };
     acts.appendChild(yes); acts.appendChild(no);
-    [t, m, b, w, acts].forEach(function(n){ c.appendChild(n); });
+    [t, m, b, w, acts].forEach(function(n){ cb.appendChild(n); });
+    c.appendChild(cb);
     c.insertAdjacentHTML('beforeend', '<svg class="sv acc gonly" aria-hidden="true"><use href="#sv-heart"></use></svg>');
     box.appendChild(c);
   }
   function loadFeed(){
     var box = $('feed');
-    if (!items.length) { box.textContent = 'Add a few titles first.'; return; }
-    var my = ++feedSeq;
-    box.textContent = 'Thinking...';
-    var want = items.filter(function(i){ return !i.done; });
-    var done = items.filter(function(i){ return i.done; });
-    var by = function(r){ return done.filter(function(i){ return i.rating === r; }); };
-    var unr = done.filter(function(i){ return !i.rating; });
-    var q = 'You recommend movies and TV shows for a couple to watch together. Write like a friend texting: plain, casual and short, with no hype words (no captivating, thrilling, gripping, masterpiece and the like). Their taste:\nWant to watch: ' + lst(want) + '\nLoved: ' + lst(by('love')) + '\nIt was ok: ' + lst(by('meh')) + '\nDid not like: ' + lst(by('bad')) + '\nWatched, no rating: ' + lst(unr) + '\nNot interested in: ' + (dismissed.slice(-30).join('; ') || 'none') + '\nAlready suggested: ' + (shown.join('; ') || 'none') + '\nSuggest 6 real titles that are NOT in any list above. Lean towards what they loved and want, and avoid what they did not like. Mix movies and shows. Return ONLY a JSON array (no markdown): [{"title": string, "year": number, "kind": "movie" or "show", "blurb": one sentence under 100 characters, "why": reason under 60 characters tied to their taste, "stream": the major streaming service it is usually on (Netflix, Prime Video, Max, Hulu, Disney+, Apple TV+, Paramount+ or Peacock) or an empty string}].';
-    claude.use('sample').then(function(s){
-      if (!s) { box.textContent = 'Ideas aren’t available right now.'; return null; }
-      return s.json(q, { cache: false });
-    }).then(function(r){
-      if (!r || my !== feedSeq) return;
-      var have = items.map(function(i){ return norm(i.title); }).concat(dismissed.map(norm));
-      var good = (Array.isArray(r) ? r : []).filter(function(x){ return x && x.title && have.indexOf(norm(x.title)) < 0; }).slice(0, 6);
-      box.textContent = '';
-      if (!good.length) { box.textContent = 'Nothing new. Try refresh.'; return; }
-      good.forEach(function(x){ shown.push(String(x.title)); card(x, box); });
-      shown = shown.slice(-30);
-    }).catch(function(){ if (my !== feedSeq) return; $('feed').textContent = 'Couldn’t load ideas. Try refresh.'; });
+    if (!CONFIG.TMDB_API_KEY) { box.textContent = 'Add a TMDB key in index.html to get ideas.'; return; }
+    var seeds = items.filter(function(i){ return i.tmdbId && i.rating !== 'bad'; })
+      .map(function(i){ return { i: i, s: (i.rating === 'love' ? 3 : i.priority ? 2 : 1) + Math.random() }; })
+      .sort(function(a, b){ return b.s - a.s; }).slice(0, 6).map(function(x){ return x.i; });
+    if (!seeds.length) { box.textContent = items.length ? 'Add titles from search to get ideas.' : 'Add a few titles first.'; return; }
+    var my = ++feedSeq; box.textContent = 'Thinking...';
+    Promise.all(seeds.map(function(sd){
+      return tmdb('/' + sd.tmdbType + '/' + sd.tmdbId + '/recommendations').then(function(r){ return { sd: sd, list: (r.results || []).slice(0, 12) }; }).catch(function(){ return { sd: sd, list: [] }; });
+    })).then(function(all){
+      if (my !== feedSeq) return;
+      var haveT = items.map(function(i){ return norm(i.title); }).concat(dismissed.map(norm));
+      var haveId = items.map(function(i){ return i.tmdbType + i.tmdbId; });
+      var map = {};
+      all.forEach(function(g){ g.list.forEach(function(r){
+        var x = shape(Object.assign({ media_type: g.sd.tmdbType }, r)), key = x.tmdbType + x.tmdbId;
+        if (!x.title || haveId.indexOf(key) > -1 || haveT.indexOf(norm(x.title)) > -1) return;
+        if (!map[key]) { x.why = 'More like ' + g.sd.title; x.n = 0; x.v = r.vote_average || 0; map[key] = x; }
+        map[key].n++;
+      }); });
+      var out = Object.keys(map).map(function(k){ return map[k]; });
+      var fresh = out.filter(function(x){ return shown.indexOf(x.tmdbType + x.tmdbId) < 0; });
+      if (fresh.length >= 3) out = fresh;
+      out.sort(function(a, b){ return (b.n - a.n) || (b.v - a.v); });
+      out = out.slice(0, 6); box.textContent = '';
+      if (!out.length) { box.textContent = 'Nothing new.'; return; }
+      out.forEach(function(x){ shown.push(x.tmdbType + x.tmdbId); card(x, box); });
+      shown = shown.slice(-40);
+    }).catch(function(){ if (my === feedSeq) box.textContent = 'Couldn’t load ideas.'; });
   }
   $('refreshBtn').onclick = loadFeed;
 
@@ -312,6 +443,7 @@ main{position:relative}
   }
   function showPick(i){
     var out = $('pickOut'); out.textContent = '';
+    if (i.poster) out.appendChild(posterImg(i.poster, 'lg'));
     var t = document.createElement('div'); t.className = 'pt'; t.textContent = i.title;
     var m = document.createElement('div'); m.className = 'm'; m.textContent = (i.kind === 'show' ? 'TV show' : 'Movie') + (i.year ? ' · ' + i.year : '') + (i.by ? ' · added by ' + i.by : '');
     out.appendChild(t); out.appendChild(m);
@@ -343,7 +475,6 @@ main{position:relative}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('pick').hidden) closePick(); });
 
   function note(t){ var m = $('msg'); m.textContent = t; m.hidden = !t; }
-  note('Connecting...');
 
   var tabs = [['todo','To Watch'],['done','Watched'],['all','All']];
   function renderTabs(){
@@ -434,7 +565,7 @@ main{position:relative}
       var del = document.createElement('button');
       del.type = 'button'; del.className = 'del'; del.textContent = '×'; del.setAttribute('aria-label','Remove');
       del.onclick = function(){ remove(i.id); };
-      li.appendChild(chk); li.appendChild(body); li.appendChild(st); li.appendChild(del);
+      li.appendChild(chk); if (i.poster) li.appendChild(posterImg(i.poster)); li.appendChild(body); li.appendChild(st); li.appendChild(del);
       if (i.done && (i.rating === 'love' || myRating(i) === 'love')) li.insertAdjacentHTML('beforeend', '<svg class="sv corner gonly" aria-hidden="true"><use href="#sv-ribbon"></use></svg>');
       li.insertAdjacentHTML('beforeend', '<svg class="sv acc gonly" aria-hidden="true"><use href="#' + ['sv-heart','sv-star','sv-bow','sv-strawberry'][(i.added || 0) % 4] + '"></use></svg>');
       list.appendChild(li);
@@ -443,77 +574,51 @@ main{position:relative}
     if (ni2) { try { ni2.focus(); ni2.setSelectionRange(ni2.value.length, ni2.value.length); } catch(e){} }
   }
 
-  function write(id, patch){
-    if (!col) return;
-    col.doc(id).update(patch).catch(function(){ note('Couldn’t save. You may not have edit access.'); });
-  }
-  function remove(id){
-    if (!col) return;
-    col.doc(id).delete().catch(function(){ note('Couldn’t remove it. You may not have edit access.'); });
-  }
+  function write(id, patch){ store.update(id, patch).catch(function(){ note('Couldn’t save.'); }); }
+  function remove(id){ store.remove(id).catch(function(){ note('Couldn’t remove it.'); }); }
   function add(extra){
     extra = (extra && extra.title) ? extra : null;
     var inp = $('title'), title = extra ? extra.title : inp.value.trim();
     if (!title) return;
-    if (!col) { note('Not connected yet.'); return; }
-    var id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-    col.doc(id).set({ title: title, kind: extra ? extra.kind : $('kind').value, year: extra ? extra.year : null, blurb: extra ? extra.blurb : '', stream: extra && extra.stream ? extra.stream : '', note: '', priority: false, by: myName, done: false, added: Date.now() })
-      .then(function(){ inp.value = ''; seq++; $('sugs').textContent = ''; })
-      .catch(function(){ note('Couldn’t save. You may not have edit access.'); });
+    var id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var d = { title: title, kind: extra ? extra.kind : $('kind').value, year: extra ? extra.year : null,
+      blurb: extra ? (extra.blurb || '') : '', poster: extra ? (extra.poster || '') : '',
+      tmdbId: extra ? (extra.tmdbId || null) : null, tmdbType: extra ? (extra.tmdbType || '') : '',
+      stream: extra && extra.stream ? extra.stream : '', note: '', priority: false, by: myName, done: false, added: Date.now() };
+    store.set(id, d).then(function(){ inp.value = ''; seq++; $('sugs').textContent = ''; if (d.tmdbId) fillStream(id, d); })
+      .catch(function(){ note('Couldn’t save.'); });
   }
   $('addBtn').onclick = function(){ add(); };
   function runLookup(){
-    var q = $('title').value.trim();
-    var box = $('sugs');
+    var q = $('title').value.trim(), box = $('sugs');
     if (q.length < 3) { seq++; box.textContent = ''; return; }
-    var my = ++seq; if (ctl) ctl.abort(); ctl = new AbortController(); var c = ctl;
+    if (!CONFIG.TMDB_API_KEY) { box.textContent = 'Add a TMDB key in index.html to search. You can still add it yourself.'; return; }
+    var my = ++seq; if (ctl) ctl.abort(); ctl = new AbortController();
     box.textContent = 'Searching...';
-    claude.use('sample').then(function(s){
-      if (!s) { box.textContent = 'Search isn’t available. You can still add it yourself.'; return null; }
-      return s.json('Return ONLY a JSON array (no markdown) of up to 5 real movies or TV shows that best match the search "' + q.replace(/"/g,'') + '". Each item: {"title": string, "year": number, "kind": "movie" or "show", "blurb": one sentence under 100 characters, "stream": the major streaming service it is usually on (Netflix, Prime Video, Max, Hulu, Disney+, Apple TV+, Paramount+ or Peacock) or ""}. Return [] if nothing matches. Keep blurbs plain and factual, with no hype words.', { signal: c.signal, modelTier: 'quick' });
-    }).then(function(r){
-      if (!r || my !== seq) return;
+    tmdb('/search/multi', '&include_adult=false&query=' + encodeURIComponent(q), ctl.signal).then(function(r){
+      if (my !== seq) return;
+      var list = (r.results || []).filter(function(x){ return x.media_type === 'movie' || x.media_type === 'tv'; }).slice(0, 6).map(shape);
       box.textContent = '';
-      if (!Array.isArray(r) || !r.length) { box.textContent = 'No matches.'; return; }
-      r.slice(0,5).forEach(function(x){
-        if (!x || !x.title) return;
+      if (!list.length) { box.textContent = 'No matches.'; return; }
+      list.forEach(function(x){
         var b = document.createElement('button'); b.type = 'button'; b.className = 'sug';
-        b.textContent = x.title + (x.year ? ' (' + x.year + ')' : '') + ' · ' + (x.kind === 'show' ? 'TV show' : 'Movie');
-        var sv = normStream(x.stream);
-        if (sv) { var sp = document.createElement('span'); sp.className = 'bdg'; sp.textContent = sv; b.appendChild(document.createTextNode(' ')); b.appendChild(sp); }
-        b.onclick = function(){ add({ title: String(x.title).slice(0,120), kind: x.kind === 'show' ? 'show' : 'movie', year: Number(x.year) || null, blurb: String(x.blurb || '').slice(0,140), stream: sv }); };
+        if (x.poster) b.appendChild(posterImg(x.poster, 'sm'));
+        var tx = document.createElement('span');
+        tx.textContent = x.title + (x.year ? ' (' + x.year + ')' : '') + ' · ' + (x.kind === 'show' ? 'TV show' : 'Movie');
+        b.appendChild(tx); b.onclick = function(){ add(x); };
         box.appendChild(b);
       });
-    }).catch(function(){ if (my !== seq) return; box.textContent = 'Search failed.'; });
+    }).catch(function(e){ if (my !== seq || (e && e.name === 'AbortError')) return; box.textContent = 'Search failed.'; });
   }
   $('lookupBtn').onclick = runLookup;
   $('title').addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(runLookup, 500); });
   $('title').addEventListener('keydown', function(e){ if (e.key === 'Enter') add(); });
   render();
 
-  var timer = setTimeout(function(){ note('Still connecting. Make sure you’re signed in to Claude.'); }, 10000);
-  claude.use('db').then(function(d){
-    clearTimeout(timer);
-    if (!d) { note('Sign in to Claude to see the list.'); return; }
-    db = d; col = db.collection('watchlist'); note('');
-    col.onSnapshot(function(snap){
-      items = snap.docs.map(function(s){ var x = s.data(); return Object.assign({ id: s.id }, x); });
-      render();
-      if (!feedLoaded && items.length) { feedLoaded = true; loadFeed(); }
-    }, function(){ note('Couldn’t load the list.'); });
-    dcol = db.collection('dismissed');
-    dcol.onSnapshot(function(snap){ dismissed = snap.docs.map(function(s){ return String(s.data().title || ''); }); });
-    claude.use('user').then(function(u){ return u ? u.id() : null; }).then(function(id){
-      if (!id) return;
-      uid = id;
-      var ref = db.doc('data/users/' + id + '/profile');
-      return ref.get().then(function(s){
-        if (s.exists && s.data().name) {
-          if (!myName) { myName = s.data().name; try { localStorage.setItem('wl_name', myName); } catch(e){} showName(); }
-        } else if (myName) { ref.set({ name: myName }).catch(function(){}); }
-      });
-    }).catch(function(){});
-  }).catch(function(){ clearTimeout(timer); note('Couldn’t connect.'); });
+  store.start(function(list){
+    items = list; render();
+    if (!feedLoaded && items.length) { feedLoaded = true; loadFeed(); }
+  }, function(list){ dismissed = list; }, function(){ note('Couldn’t reach the database. Saving on this device only.'); });
 })();
 </script>
 </body>

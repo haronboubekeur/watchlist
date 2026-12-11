@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-girly="1">
+<head>
+<meta charset="utf-8">
+<title>Our Watchlist</title>
+<meta name="claude:search" content="A shared watchlist for two people to keep movies and TV shows they want to watch together. Add titles, tag them as movie or show, tick them off when watched, and see who added what. Looks like a simple, cozy to-do list or Letterboxd-style queue.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f1;--card:#fff;--text:#2a2320;--muted:#8a7d74;--line:#eadfd5;--accent:#d4553f;--accent-text:#fff;--chip:#f3e8de;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1715;--card:#262120;--text:#f3ece6;--muted:#a1948a;--line:#3a322e;--accent:#ef7a64;--accent-text:#1b1715;--chip:#332b28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1715;--card:#262120;--text:#f3ece6;--muted:#a1948a;--line:#3a322e;--accent:#ef7a64;--accent-text:#1b1715;--chip:#332b28;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:620px;margin:0 auto;padding:24px 16px 48px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.add{display:flex;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px}
+.add input[type=text]{flex:1 1 200px;min-width:0}
+input,select,button{font:inherit;color:inherit}
+input[type=text],select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--accent);color:var(--accent-text);font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{background:var(--chip);color:var(--text);font-weight:500;padding:6px 14px;border-radius:99px}
+.tabs button.on{background:var(--accent);color:var(--accent-text)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+li.done .t{text-decoration:line-through;color:var(--muted)}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:transparent;padding:0;flex:none;color:var(--accent-text);font-size:14px;line-height:1}
+li.done .chk{background:var(--accent);border-color:var(--accent)}
+.body{flex:1;min-width:0}
+.t{font-weight:600;overflow-wrap:anywhere}
+.m{font-size:13px;color:var(--muted)}
+.del{background:transparent;color:var(--muted);padding:4px 8px;font-size:18px}
+.empty{text-align:center;color:var(--muted);padding:32px 0}
+.msg{background:var(--chip);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.who{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.who input{width:140px}
+#lookupBtn{background:var(--chip);color:var(--text)}
+.who button{padding:6px 12px}
+#hi{color:var(--text);font-weight:600}
+#hi button{background:transparent;color:var(--muted);text-decoration:underline;padding:0 6px;font-weight:400}
+.sugs{display:grid;gap:6px;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.sug{text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:500}
+.imdb{font-size:13px;color:var(--accent);text-decoration:none}
+:root[data-girly="1"]{--bg:#fff0f6;--card:#fffafc;--text:#4a2038;--muted:#a1708a;--line:#f8c8dc;--accent:#ec4899;--accent-text:#fff;--chip:#ffe0ee}
+@media (prefers-color-scheme:dark){:root[data-girly="1"]:not([data-theme="light"]){--bg:#2a1423;--card:#381b2e;--text:#ffe8f3;--muted:#d49ab8;--line:#5a2c47;--accent:#f472b6;--accent-text:#2a1423;--chip:#4a2339}}
+:root[data-girly="1"] h1{font-style:italic}
+:root[data-girly="1"] li,:root[data-girly="1"] .add,:root[data-girly="1"] .card{border-radius:20px}
+:root[data-girly="1"] button{border-radius:99px}
+.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tools button{background:var(--chip);color:var(--text);font-weight:500;padding:6px 14px;border-radius:99px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;margin:28px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2 button{font-size:13px;padding:5px 12px;background:var(--chip);color:var(--text);font-weight:500}
+.feed{display:grid;gap:8px;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}
+.card .acts{display:flex;gap:8px;margin-top:8px}
+.card .acts button{padding:6px 12px;font-size:14px}
+.card .acts .no{background:var(--chip);color:var(--text);font-weight:500}
+.why{font-size:13px;color:var(--accent);margin-top:2px}
+.rate{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rate button{background:var(--chip);color:var(--text);padding:3px 10px;font-weight:500;font-size:13px;border-radius:99px}
+.rate button.on{background:var(--accent);color:var(--accent-text)}
+.stats{font-size:13px;color:var(--muted);margin:0 0 14px}
+.big{display:block;width:100%;padding:14px 16px;font-size:17px;margin-bottom:12px}
+.fbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:var(--chip);color:var(--text);font-weight:500;padding:5px 12px;border-radius:99px;font-size:14px}
+.pill.on{background:var(--accent);color:var(--accent-text)}
+.fbar select{padding:6px 10px;font-size:14px}
+li.prio{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.star{background:transparent;color:var(--muted);font-size:22px;padding:2px 6px;line-height:1}
+.star.on{color:var(--accent)}
+.badge{font-size:12px;border-radius:99px;padding:2px 8px;border:1px solid var(--line);background:var(--chip);color:var(--text);margin-left:6px;max-width:100%}
+.bdg{display:inline-block;font-size:11px;border-radius:99px;padding:1px 7px;background:var(--chip);color:var(--text);font-weight:600;border:1px solid var(--line)}
+.note{font-size:13px;margin-top:4px;color:var(--text);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.note input{flex:1 1 140px;min-width:0;padding:6px 10px;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.note button{background:transparent;color:var(--muted);padding:0 4px;font-weight:500;font-size:13px;text-decoration:underline}
+.note button.sv{background:var(--accent);color:var(--accent-text);text-decoration:none;padding:4px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:20}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;max-width:420px;display:grid;gap:12px}
+.mtop{display:flex;justify-content:space-between;align-items:center}
+.mtop .x{background:transparent;color:var(--muted);font-size:22px;padding:0 8px}
+.pout{min-height:90px;display:grid;gap:4px;align-content:center;text-align:center}
+.pout .pt{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;overflow-wrap:anywhere}
+:root[data-girly="1"] .mbox{border-radius:24px}
+main{position:relative}
+.sv{width:1em;height:1em;vertical-align:-.15em;flex:none}
+.gonly{display:none}
+.scallop,.deco{display:none}
+.hood{width:22px;height:22px;vertical-align:-6px}
+.deco{position:absolute;top:8px;right:10px;gap:4px;align-items:center;pointer-events:none}
+.deco .sv{width:22px;height:22px;animation:bob 3.2s ease-in-out infinite}
+.deco .sv:nth-child(2){animation-delay:.5s}
+.deco .sv:nth-child(3){animation-delay:1s}
+.deco .sv:nth-child(4){animation-delay:1.5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.deco .sv{animation:none}}
+.acc{position:absolute;right:12px;bottom:8px;width:14px;height:14px;opacity:.6;pointer-events:none}
+.corner{position:absolute;top:-10px;left:12px;width:24px;height:24px;pointer-events:none}
+.star .sv{width:24px;height:24px;filter:grayscale(1) opacity(.45)}
+.star.on .sv{filter:none}
+:root[data-girly="1"] .gonly{display:inline-block}
+:root[data-girly="1"] .nong{display:none}
+:root[data-girly="1"] .deco{display:flex}
+:root[data-girly="1"]{--bg:#FFEEF3;--card:#FFF9F5;--text:#4A3531;--muted:#8E6F69;--line:#FFB7C5;--accent:#FFB7C5;--accent-text:#4A3531;--chip:#FFD1DC;--heart:#E63946}
+@media (prefers-color-scheme:dark){:root[data-girly="1"]:not([data-theme="light"]){--bg:#2B1D20;--card:#3A2A2C;--text:#FFEDEF;--muted:#DDB0BA;--line:#8A5565;--accent:#FFB7C5;--accent-text:#4A3531;--chip:#5A3A43;--heart:#FF6B7A}}
+:root[data-girly="1"] body{font-family:"Quicksand","Nunito","Varela Round",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-girly="1"] h1,:root[data-girly="1"] h2,:root[data-girly="1"] .pout .pt{font-family:"Quicksand","Nunito","Varela Round",ui-rounded,system-ui,sans-serif;font-style:normal;font-weight:700}
+:root[data-girly="1"] .scallop{display:block;height:10px;margin:0 0 14px;background:radial-gradient(circle at 9px 0,var(--chip) 0 7px,var(--accent) 7px 8px,transparent 8px) 0 0/18px 10px repeat-x}
+:root[data-girly="1"] li,:root[data-girly="1"] .add,:root[data-girly="1"] .card,:root[data-girly="1"] .mbox{position:relative;border:2px dashed var(--accent);border-radius:26px;box-shadow:0 0 0 3px var(--card) inset,0 3px 0 var(--chip)}
+:root[data-girly="1"] li.prio{border-color:var(--heart)}
+:root[data-girly="1"] input[type=text],:root[data-girly="1"] select{border:2px dashed var(--accent);border-radius:99px;background:var(--card);color:var(--text)}
+:root[data-girly="1"] button{border-radius:99px;font-weight:700}
+:root[data-girly="1"] #addBtn,:root[data-girly="1"] #pickBtn,:root[data-girly="1"] #spinBtn,:root[data-girly="1"] .card .acts button:not(.no),:root[data-girly="1"] .note button.sv{outline:2px dashed rgba(255,255,255,.85);outline-offset:-5px}
+:root[data-girly="1"] .pill.on,:root[data-girly="1"] .tabs button.on,:root[data-girly="1"] .rate button.on{background:var(--accent);color:var(--accent-text);box-shadow:0 0 0 2px var(--heart) inset}
+:root[data-girly="1"] li.done .chk{background:var(--heart);border-color:var(--heart);color:#fff}
+:root[data-girly="1"] .imdb,:root[data-girly="1"] .why{color:var(--heart)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="sv-strawberry" viewBox="0 0 24 24"><path d="M12 22C6.5 18.5 3.8 13 5.3 9c1.2-2.6 4.4-2.3 6.7-1.2 2.3-1.1 5.5-1.4 6.7 1.2 1.5 4-1.2 9.5-6.7 13z" fill="#E63946"/><path d="M12 7.6 8.2 5.6l1.6-.2L9 3l3 1.6L15 3l-.8 2.4 1.6.2z" fill="#7BC67E"/><g fill="#FFF9F5"><circle cx="9" cy="12" r=".8"/><circle cx="12" cy="14.5" r=".8"/><circle cx="15" cy="12" r=".8"/><circle cx="10.5" cy="17.5" r=".8"/><circle cx="13.5" cy="17.5" r=".8"/></g></symbol>
+<symbol id="sv-bow" viewBox="0 0 24 24"><path d="M12 12 2.5 6.5v11z M12 12l9.5-5.5v11z" fill="#FFB7C5" stroke="#E63946" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="#E63946"/></symbol>
+<symbol id="sv-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z" fill="#FFE08A" stroke="#F2B84B" stroke-width=".8" stroke-linejoin="round"/></symbol>
+<symbol id="sv-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#E63946"/></symbol>
+<symbol id="sv-ribbon" viewBox="0 0 24 24"><path d="M11 11.5 8 21l4-2.2z M13 11.5 16 21l-4-2.2z" fill="#E63946"/><path d="M12 10 3.5 5.5v9z M12 10l8.5-4.5v9z" fill="#FFB7C5" stroke="#E63946" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="#E63946"/></symbol>
+<symbol id="sv-hood" viewBox="0 0 32 32"><ellipse cx="10.5" cy="8.5" rx="3.3" ry="7.5" transform="rotate(-10 10.5 8.5)" fill="#FFB7C5"/><ellipse cx="10.5" cy="9" rx="1.6" ry="4.8" transform="rotate(-10 10.5 9)" fill="#FFE3EA"/><ellipse cx="21.5" cy="8.5" rx="3.3" ry="7.5" transform="rotate(10 21.5 8.5)" fill="#FFB7C5"/><ellipse cx="21.5" cy="9" rx="1.6" ry="4.8" transform="rotate(10 21.5 9)" fill="#FFE3EA"/><path d="M5 23c0-6.5 4.7-10.5 11-10.5S27 16.5 27 23c0 5-4.5 7-11 7S5 28 5 23z" fill="#FFB7C5"/><ellipse cx="16" cy="23.5" rx="6.8" ry="5.6" fill="#FFF9F5"/><g transform="translate(23.5 11)" fill="#FFD84D"><circle cx="0" cy="-2" r="1.9"/><circle cx="2" cy="-.6" r="1.9"/><circle cx="1.2" cy="1.8" r="1.9"/><circle cx="-1.2" cy="1.8" r="1.9"/><circle cx="-2" cy="-.6" r="1.9"/><circle cx="0" cy="0" r="1.2" fill="#E63946"/></g></symbol>
+</defs></svg>
+<main>
+  <div class="deco" aria-hidden="true"><svg class="sv"><use href="#sv-strawberry"></use></svg><svg class="sv"><use href="#sv-bow"></use></svg><svg class="sv"><use href="#sv-star"></use></svg><svg class="sv"><use href="#sv-heart"></use></svg></div>
+  <h1>Our Watchlist</h1>
+  
+  <div id="stats" class="stats"></div>
+  <div class="scallop" aria-hidden="true"></div>
+  
+  <div id="msg" class="msg" hidden></div>
+  <div class="who"><span id="hi" hidden><span id="hiText"></span> <button id="changeName" type="button">Change</button></span><span id="nameEdit"><label for="me">Your name</label> <input type="text" id="me" maxlength="20" placeholder="name"> <button id="saveName" type="button">Save</button></span></div>
+  <button id="pickBtn" class="big" type="button">What are we watching?</button>
+  <div class="add">
+    <input type="text" id="title" maxlength="120" placeholder="Search a movie or show...">
+    <select id="kind"><option value="movie">Movie</option><option value="show">TV show</option></select>
+    <button id="lookupBtn" type="button">Search</button>
+    <button id="addBtn" type="button">Add</button>
+  </div>
+  <div id="sugs" class="sugs"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="fbar"><div id="fpills" class="pills"></div><select id="sortSel" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option></select></div>
+  <ul id="list"></ul>
+  <div class="empty" id="empty" hidden>Nothing here yet.</div>
+  <h2>Ideas <button id="refreshBtn" type="button">Refresh</button></h2>
+  <div id="feed" class="feed">Add a few titles first.</div>
+</main>
+<div id="pick" class="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="Tonight’s pick">
+    <div class="mtop"><strong>Tonight</strong><svg class="sv gonly" aria-hidden="true" style="width:22px;height:22px"><use href="#sv-strawberry"></use></svg><button id="pickClose" type="button" class="x" aria-label="Close">×</button></div>
+    <div id="pickKinds" class="pills"></div>
+    <div id="pickOut" class="pout"></div>
+    <button id="spinBtn" type="button">Spin again</button>
+  </div>
+</div>
+<script>
+(function(){
+  var items = [], filter = 'todo', db = null, col = null;
+  var kindF = 'all', byF = '', sortBy = 'new', editNote = null, noteDraft = '', pickKind = 'any', lastPick = null, spinTimer = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var seq = 0, ctl = null, tm = null;
+  var meInput = $('me'), myName = '', uid = null;
+  try { myName = localStorage.getItem('wl_name') || ''; } catch(e){}
+  function showName(){
+    $('nameEdit').hidden = !!myName; $('hi').hidden = !myName;
+    $('hiText').textContent = 'Hi, ' + myName;
+  }
+  function saveName(){
+    var n = meInput.value.trim().slice(0,20); if (!n) return;
+    myName = n;
+    try { localStorage.setItem('wl_name', n); } catch(e){}
+    if (db && uid) db.doc('data/users/' + uid + '/profile').set({ name: n }).catch(function(){});
+    showName();
+  }
+  $('saveName').onclick = saveName;
+  meInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') saveName(); });
+  $('changeName').onclick = function(){ meInput.value = myName; $('nameEdit').hidden = false; $('hi').hidden = true; meInput.focus(); };
+  showName();
+
+  var girly = true;
+  
+  function applyGirly(){
+    if (girly) document.documentElement.setAttribute('data-girly', '1'); else document.documentElement.removeAttribute('data-girly');
+    
+    
+    
+    
+  }
+  
+  applyGirly();
+
+  var dismissed = [], dcol = null, feedLoaded = false, feedSeq = 0, shown = [];
+  function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function fmt(i){ return i.title + (i.year ? ' (' + i.year + ')' : '') + ' [' + (i.kind === 'show' ? 'show' : 'movie') + ']'; }
+  function lst(a){ return a.length ? a.map(fmt).join('; ') : 'none'; }
+  function card(x, box){
+    var c = document.createElement('div'); c.className = 'card';
+    var t = document.createElement('div'); t.className = 't'; t.textContent = String(x.title);
+    var m = document.createElement('div'); m.className = 'm'; m.textContent = (x.kind === 'show' ? 'TV show' : 'Movie') + (x.year ? ' · ' + x.year : '');
+    var b = document.createElement('div'); b.className = 'm'; b.textContent = String(x.blurb || '');
+    var w = document.createElement('div'); w.className = 'why'; w.textContent = x.why || '';
+    var sv = normStream(x.stream);
+    if (sv) { var sp = document.createElement('span'); sp.className = 'bdg'; sp.textContent = sv; m.appendChild(document.createTextNode(' · ')); m.appendChild(sp); }
+    var acts = document.createElement('div'); acts.className = 'acts';
+    var yes = document.createElement('button'); yes.type = 'button'; yes.textContent = 'Add';
+    var no = document.createElement('button'); no.type = 'button'; no.className = 'no'; no.textContent = 'Skip';
+    yes.onclick = function(){ add({ title: String(x.title).slice(0,120), kind: x.kind === 'show' ? 'show' : 'movie', year: Number(x.year) || null, blurb: String(x.blurb || '').slice(0,140), stream: sv }); c.remove(); };
+    no.onclick = function(){
+      if (dcol) dcol.doc('d' + Date.now().toString(36) + Math.random().toString(36).slice(2,5)).set({ title: String(x.title).slice(0,120), by: myName }).catch(function(){});
+      c.remove();
+    };
+    acts.appendChild(yes); acts.appendChild(no);
+    [t, m, b, w, acts].forEach(function(n){ c.appendChild(n); });
+    c.insertAdjacentHTML('beforeend', '<svg class="sv acc gonly" aria-hidden="true"><use href="#sv-heart"></use></svg>');
+    box.appendChild(c);
+  }
+  function loadFeed(){
+    var box = $('feed');
+    if (!items.length) { box.textContent = 'Add a few titles first.'; return; }
+    var my = ++feedSeq;
+    box.textContent = 'Thinking...';
+    var want = items.filter(function(i){ return !i.done; });
+    var done = items.filter(function(i){ return i.done; });
+    var by = function(r){ return done.filter(function(i){ return i.rating === r; }); };
+    var unr = done.filter(function(i){ return !i.rating; });
+    var q = 'You recommend movies and TV shows for a couple to watch together. Write like a friend texting: plain, casual and short, with no hype words (no captivating, thrilling, gripping, masterpiece and the like). Their taste:\nWant to watch: ' + lst(want) + '\nLoved: ' + lst(by('love')) + '\nIt was ok: ' + lst(by('meh')) + '\nDid not like: ' + lst(by('bad')) + '\nWatched, no rating: ' + lst(unr) + '\nNot interested in: ' + (dismissed.slice(-30).join('; ') || 'none') + '\nAlready suggested: ' + (shown.join('; ') || 'none') + '\nSuggest 6 real titles that are NOT in any list above. Lean towards what they loved and want, and avoid what they did not like. Mix movies and shows. Return ONLY a JSON array (no markdown): [{"title": string, "year": number, "kind": "movie" or "show", "blurb": one sentence under 100 characters, "why": reason under 60 characters tied to their taste, "stream": the major streaming service it is usually on (Netflix, Prime Video, Max, Hulu, Disney+, Apple TV+, Paramount+ or Peacock) or an empty string}].';
+    claude.use('sample').then(function(s){
+      if (!s) { box.textContent = 'Ideas aren’t available right now.'; return null; }
+      return s.json(q, { cache: false });
+    }).then(function(r){
+      if (!r || my !== feedSeq) return;
+      var have = items.map(function(i){ return norm(i.title); }).concat(dismissed.map(norm));
+      var good = (Array.isArray(r) ? r : []).filter(function(x){ return x && x.title && have.indexOf(norm(x.title)) < 0; }).slice(0, 6);
+      box.textContent = '';
+      if (!good.length) { box.textContent = 'Nothing new. Try refresh.'; return; }
+      good.forEach(function(x){ shown.push(String(x.title)); card(x, box); });
+      shown = shown.slice(-30);
+    }).catch(function(){ if (my !== feedSeq) return; $('feed').textContent = 'Couldn’t load ideas. Try refresh.'; });
+  }
+  $('refreshBtn').onclick = loadFeed;
+
+  var STREAMS = ['Netflix','Prime Video','Max','Hulu','Disney+','Apple TV+','Paramount+','Peacock'];
+  function normStream(s){
+    var v = String(s || '').toLowerCase();
+    if (!v) return '';
+    if (v.indexOf('netflix') > -1) return 'Netflix';
+    if (v.indexOf('prime') > -1 || v.indexOf('amazon') > -1) return 'Prime Video';
+    if (v.indexOf('max') > -1 || v.indexOf('hbo') > -1) return 'Max';
+    if (v.indexOf('hulu') > -1) return 'Hulu';
+    if (v.indexOf('disney') > -1) return 'Disney+';
+    if (v.indexOf('apple') > -1) return 'Apple TV+';
+    if (v.indexOf('paramount') > -1) return 'Paramount+';
+    if (v.indexOf('peacock') > -1) return 'Peacock';
+    return '';
+  }
+  function myRating(i){
+    if (i.ratings) return (myName && i.ratings[myName]) || '';
+    return i.rating || '';
+  }
+  function rateItem(i, v){
+    if (!myName) { note('Save your name first so the rating counts as yours.'); setTimeout(function(){ note(''); }, 4000); }
+    var map = Object.assign({}, i.ratings || {});
+    if (myName) map[myName] = v;
+    write(i.id, myName ? { ratings: map, rating: v } : { rating: v });
+  }
+  function renderStats(){
+    var todo = items.filter(function(i){ return !i.done; }).length;
+    var loved = {};
+    items.forEach(function(i){
+      if (!i.done) return;
+      if (i.ratings) { Object.keys(i.ratings).forEach(function(n){ if (i.ratings[n] === 'love') loved[n] = (loved[n] || 0) + 1; }); }
+      else if (i.rating === 'love') loved['Together'] = (loved['Together'] || 0) + 1;
+    });
+    var names = Object.keys(loved);
+    var l = names.length ? names.map(function(n){ return n + ' ' + loved[n]; }).join(' · ') : 'none yet';
+    $('stats').textContent = todo + ' to watch · ' + (items.length - todo) + ' watched · loved it: ' + l;
+  }
+  function renderFbar(){
+    var box = $('fpills'); box.textContent = '';
+    var names = [];
+    items.forEach(function(i){ if (i.by && names.indexOf(i.by) < 0) names.push(i.by); });
+    names.sort();
+    if (byF && names.indexOf(byF) < 0) byF = '';
+    function pill(label, on, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'pill' + (on ? ' on' : ''); b.textContent = label; b.onclick = fn; box.appendChild(b); }
+    [['all','All'],['movie','Movies'],['show','TV Shows']].forEach(function(k){ pill(k[1], kindF === k[0], function(){ kindF = k[0]; render(); }); });
+    if (names.length) {
+      pill('Everyone', byF === '', function(){ byF = ''; render(); });
+      names.forEach(function(n){ pill('Added by ' + n, byF === n, function(){ byF = n; render(); }); });
+    }
+  }
+  $('sortSel').onchange = function(){ sortBy = $('sortSel').value; render(); };
+
+  function pickPool(){ return items.filter(function(i){ return !i.done && (pickKind === 'any' || (i.kind === 'show' ? 'show' : 'movie') === pickKind); }); }
+  function renderPickKinds(){
+    var box = $('pickKinds'); box.textContent = '';
+    [['any','Any'],['movie','Movie only'],['show','TV show only']].forEach(function(k){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pill' + (pickKind === k[0] ? ' on' : ''); b.textContent = k[1];
+      b.onclick = function(){ pickKind = k[0]; renderPickKinds(); spin(); };
+      box.appendChild(b);
+    });
+  }
+  function showPick(i){
+    var out = $('pickOut'); out.textContent = '';
+    var t = document.createElement('div'); t.className = 'pt'; t.textContent = i.title;
+    var m = document.createElement('div'); m.className = 'm'; m.textContent = (i.kind === 'show' ? 'TV show' : 'Movie') + (i.year ? ' · ' + i.year : '') + (i.by ? ' · added by ' + i.by : '');
+    out.appendChild(t); out.appendChild(m);
+    if (i.stream) { var sw = document.createElement('div'); var sp = document.createElement('span'); sp.className = 'bdg'; sp.textContent = i.stream; sw.appendChild(sp); out.appendChild(sw); }
+    if (i.blurb) { var bl = document.createElement('div'); bl.className = 'm'; bl.textContent = i.blurb; out.appendChild(bl); }
+    if (i.note) { var nn = document.createElement('div'); nn.className = 'm'; nn.textContent = i.note; out.appendChild(nn); }
+    var a = document.createElement('a'); a.className = 'imdb'; a.textContent = 'IMDb ↗'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.href = 'https://www.imdb.com/find/?s=tt&q=' + encodeURIComponent(i.title + (i.year ? ' ' + i.year : ''));
+    out.appendChild(a);
+  }
+  function spin(){
+    var p = pickPool(), out = $('pickOut');
+    clearInterval(spinTimer);
+    if (!p.length) { out.textContent = 'Nothing to pick from.'; return; }
+    var pick = p[Math.floor(Math.random() * p.length)];
+    if (p.length > 1) { while (pick.id === lastPick) pick = p[Math.floor(Math.random() * p.length)]; }
+    lastPick = pick.id;
+    var n = 0;
+    spinTimer = setInterval(function(){
+      out.textContent = p[Math.floor(Math.random() * p.length)].title;
+      if (++n >= 9) { clearInterval(spinTimer); showPick(pick); }
+    }, 80);
+  }
+  function closePick(){ $('pick').hidden = true; clearInterval(spinTimer); }
+  $('pickBtn').onclick = function(){ $('pick').hidden = false; renderPickKinds(); spin(); };
+  $('pickClose').onclick = closePick;
+  $('spinBtn').onclick = spin;
+  $('pick').addEventListener('click', function(e){ if (e.target === $('pick')) closePick(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('pick').hidden) closePick(); });
+
+  function note(t){ var m = $('msg'); m.textContent = t; m.hidden = !t; }
+  note('Connecting...');
+
+  var tabs = [['todo','To Watch'],['done','Watched'],['all','All']];
+  function renderTabs(){
+    var box = $('tabs'); box.textContent = '';
+    tabs.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = t[1];
+      if (filter === t[0]) b.className = 'on';
+      b.onclick = function(){ filter = t[0]; render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function render(){
+    var cur = $('noteInput');
+    if (cur && editNote && cur.dataset.id === editNote) noteDraft = cur.value;
+    renderTabs(); renderFbar(); renderStats();
+    var list = $('list'); list.textContent = '';
+    var cmp = function(a, b){
+      var p = (b.priority ? 1 : 0) - (a.priority ? 1 : 0); if (p) return p;
+      if (sortBy === 'old') return (a.added || 0) - (b.added || 0);
+      if (sortBy === 'az') return String(a.title).localeCompare(String(b.title));
+      return (b.added || 0) - (a.added || 0);
+    };
+    var shown = items.filter(function(i){
+      if (!(filter === 'all' || (filter === 'done') === !!i.done)) return false;
+      if (kindF !== 'all' && (i.kind === 'show' ? 'show' : 'movie') !== kindF) return false;
+      if (byF && i.by !== byF) return false;
+      return true;
+    }).sort(cmp);
+    $('empty').textContent = !items.length ? 'Nothing here yet.' : (kindF === 'all' && !byF && filter === 'todo') ? 'All caught up.' : (kindF === 'all' && !byF && filter === 'done') ? 'Nothing watched yet.' : 'Nothing matches.';
+    $('empty').hidden = shown.length > 0;
+    shown.forEach(function(i){
+      var li = document.createElement('li'); li.className = (i.done ? 'done' : '') + (i.priority ? ' prio' : '');
+      var st = document.createElement('button'); st.type = 'button'; st.className = 'star' + (i.priority ? ' on' : ''); st.innerHTML = '<span class="nong">' + (i.priority ? '★' : '☆') + '</span><svg class="sv gonly" aria-hidden="true"><use href="#sv-strawberry"></use></svg>';
+      st.setAttribute('aria-label', i.priority ? 'Remove priority' : 'Make priority');
+      st.onclick = function(){ write(i.id, { priority: !i.priority }); };
+      var chk = document.createElement('button');
+      chk.type = 'button'; chk.className = 'chk'; chk.textContent = i.done ? '✓' : '';
+      chk.setAttribute('aria-label', i.done ? 'Mark as not watched' : 'Mark as watched');
+      chk.onclick = function(){
+        if (!i.done) { filter = 'done'; note('Rate it below.'); setTimeout(function(){ note(''); }, 5000); }
+        write(i.id, { done: !i.done });
+      };
+      var body = document.createElement('div'); body.className = 'body';
+      var t = document.createElement('div'); t.className = 't'; t.textContent = i.title;
+      var m = document.createElement('div'); m.className = 'm';
+      m.textContent = (i.kind === 'show' ? 'TV show' : 'Movie') + (i.year ? ' · ' + i.year : '') + (i.by ? ' · added by ' + i.by : '');
+      body.appendChild(t); body.appendChild(m);
+      if (i.blurb) { var bl = document.createElement('div'); bl.className = 'm'; bl.textContent = i.blurb; body.appendChild(bl); }
+      var a = document.createElement('a'); a.className = 'imdb'; a.textContent = 'IMDb ↗'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.href = 'https://www.imdb.com/find/?s=tt&q=' + encodeURIComponent(i.title + (i.year ? ' ' + i.year : ''));
+      body.appendChild(a);
+      var sel = document.createElement('select'); sel.className = 'badge'; sel.setAttribute('aria-label', 'Where to watch');
+      var opts = [['', 'Where to watch']].concat(STREAMS.map(function(s){ return [s, s]; })).concat([['Other', 'Other']]);
+      if (i.stream && opts.every(function(o){ return o[0] !== i.stream; })) opts.push([i.stream, i.stream]);
+      opts.forEach(function(o){ var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+      sel.value = i.stream || '';
+      sel.onchange = function(){ write(i.id, { stream: sel.value }); };
+      body.appendChild(sel);
+      var nl = document.createElement('div'); nl.className = 'note';
+      if (editNote === i.id) {
+        var ni = document.createElement('input'); ni.type = 'text'; ni.id = 'noteInput'; ni.dataset.id = i.id; ni.maxLength = 100;
+        ni.placeholder = 'Note (who recommended it, where to watch)'; ni.value = noteDraft;
+        var saveN = function(){ write(i.id, { note: ni.value.trim().slice(0, 100) }); editNote = null; render(); };
+        ni.addEventListener('keydown', function(e){ if (e.key === 'Enter') saveN(); if (e.key === 'Escape') { editNote = null; render(); } });
+        var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'sv'; sb.textContent = 'Save'; sb.onclick = saveN;
+        var cb = document.createElement('button'); cb.type = 'button'; cb.textContent = 'Cancel'; cb.onclick = function(){ editNote = null; render(); };
+        nl.appendChild(ni); nl.appendChild(sb); nl.appendChild(cb);
+      } else {
+        if (i.note) { var nt = document.createElement('span'); nt.textContent = i.note; nl.appendChild(nt); }
+        var eb = document.createElement('button'); eb.type = 'button'; eb.textContent = i.note ? 'Edit' : 'Add note';
+        eb.onclick = function(){ editNote = i.id; noteDraft = i.note || ''; render(); };
+        nl.appendChild(eb);
+      }
+      body.appendChild(nl);
+      if (i.done) {
+        var rate = document.createElement('div'); rate.className = 'rate';
+        [['love','Loved it'],['meh','Pretty good'],['bad','Pass']].forEach(function(r){
+          var rb = document.createElement('button'); rb.type = 'button'; rb.textContent = r[1];
+          if (r[0] === 'love') rb.innerHTML = '<svg class="sv gonly" aria-hidden="true"><use href="#sv-ribbon"></use></svg>Loved it';
+          if (myRating(i) === r[0]) rb.className = 'on';
+          rb.onclick = function(){ rateItem(i, r[0]); };
+          rate.appendChild(rb);
+        });
+        body.appendChild(rate);
+      }
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'del'; del.textContent = '×'; del.setAttribute('aria-label','Remove');
+      del.onclick = function(){ remove(i.id); };
+      li.appendChild(chk); li.appendChild(body); li.appendChild(st); li.appendChild(del);
+      if (i.done && (i.rating === 'love' || myRating(i) === 'love')) li.insertAdjacentHTML('beforeend', '<svg class="sv corner gonly" aria-hidden="true"><use href="#sv-ribbon"></use></svg>');
+      li.insertAdjacentHTML('beforeend', '<svg class="sv acc gonly" aria-hidden="true"><use href="#' + ['sv-heart','sv-star','sv-bow','sv-strawberry'][(i.added || 0) % 4] + '"></use></svg>');
+      list.appendChild(li);
+    });
+    var ni2 = $('noteInput');
+    if (ni2) { try { ni2.focus(); ni2.setSelectionRange(ni2.value.length, ni2.value.length); } catch(e){} }
+  }
+
+  function write(id, patch){
+    if (!col) return;
+    col.doc(id).update(patch).catch(function(){ note('Couldn’t save. You may not have edit access.'); });
+  }
+  function remove(id){
+    if (!col) return;
+    col.doc(id).delete().catch(function(){ note('Couldn’t remove it. You may not have edit access.'); });
+  }
+  function add(extra){
+    extra = (extra && extra.title) ? extra : null;
+    var inp = $('title'), title = extra ? extra.title : inp.value.trim();
+    if (!title) return;
+    if (!col) { note('Not connected yet.'); return; }
+    var id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    col.doc(id).set({ title: title, kind: extra ? extra.kind : $('kind').value, year: extra ? extra.year : null, blurb: extra ? extra.blurb : '', stream: extra && extra.stream ? extra.stream : '', note: '', priority: false, by: myName, done: false, added: Date.now() })
+      .then(function(){ inp.value = ''; seq++; $('sugs').textContent = ''; })
+      .catch(function(){ note('Couldn’t save. You may not have edit access.'); });
+  }
+  $('addBtn').onclick = function(){ add(); };
+  function runLookup(){
+    var q = $('title').value.trim();
+    var box = $('sugs');
+    if (q.length < 3) { seq++; box.textContent = ''; return; }
+    var my = ++seq; if (ctl) ctl.abort(); ctl = new AbortController(); var c = ctl;
+    box.textContent = 'Searching...';
+    claude.use('sample').then(function(s){
+      if (!s) { box.textContent = 'Search isn’t available. You can still add it yourself.'; return null; }
+      return s.json('Return ONLY a JSON array (no markdown) of up to 5 real movies or TV shows that best match the search "' + q.replace(/"/g,'') + '". Each item: {"title": string, "year": number, "kind": "movie" or "show", "blurb": one sentence under 100 characters, "stream": the major streaming service it is usually on (Netflix, Prime Video, Max, Hulu, Disney+, Apple TV+, Paramount+ or Peacock) or ""}. Return [] if nothing matches. Keep blurbs plain and factual, with no hype words.', { signal: c.signal, modelTier: 'quick' });
+    }).then(function(r){
+      if (!r || my !== seq) return;
+      box.textContent = '';
+      if (!Array.isArray(r) || !r.length) { box.textContent = 'No matches.'; return; }
+      r.slice(0,5).forEach(function(x){
+        if (!x || !x.title) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'sug';
+        b.textContent = x.title + (x.year ? ' (' + x.year + ')' : '') + ' · ' + (x.kind === 'show' ? 'TV show' : 'Movie');
+        var sv = normStream(x.stream);
+        if (sv) { var sp = document.createElement('span'); sp.className = 'bdg'; sp.textContent = sv; b.appendChild(document.createTextNode(' ')); b.appendChild(sp); }
+        b.onclick = function(){ add({ title: String(x.title).slice(0,120), kind: x.kind === 'show' ? 'show' : 'movie', year: Number(x.year) || null, blurb: String(x.blurb || '').slice(0,140), stream: sv }); };
+        box.appendChild(b);
+      });
+    }).catch(function(){ if (my !== seq) return; box.textContent = 'Search failed.'; });
+  }
+  $('lookupBtn').onclick = runLookup;
+  $('title').addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(runLookup, 500); });
+  $('title').addEventListener('keydown', function(e){ if (e.key === 'Enter') add(); });
+  render();
+
+  var timer = setTimeout(function(){ note('Still connecting. Make sure you’re signed in to Claude.'); }, 10000);
+  claude.use('db').then(function(d){
+    clearTimeout(timer);
+    if (!d) { note('Sign in to Claude to see the list.'); return; }
+    db = d; col = db.collection('watchlist'); note('');
+    col.onSnapshot(function(snap){
+      items = snap.docs.map(function(s){ var x = s.data(); return Object.assign({ id: s.id }, x); });
+      render();
+      if (!feedLoaded && items.length) { feedLoaded = true; loadFeed(); }
+    }, function(){ note('Couldn’t load the list.'); });
+    dcol = db.collection('dismissed');
+    dcol.onSnapshot(function(snap){ dismissed = snap.docs.map(function(s){ return String(s.data().title || ''); }); });
+    claude.use('user').then(function(u){ return u ? u.id() : null; }).then(function(id){
+      if (!id) return;
+      uid = id;
+      var ref = db.doc('data/users/' + id + '/profile');
+      return ref.get().then(function(s){
+        if (s.exists && s.data().name) {
+          if (!myName) { myName = s.data().name; try { localStorage.setItem('wl_name', myName); } catch(e){} showName(); }
+        } else if (myName) { ref.set({ name: myName }).catch(function(){}); }
+      });
+    }).catch(function(){});
+  }).catch(function(){ clearTimeout(timer); note('Couldn’t connect.'); });
+})();
+</script>
+</body>
+</html>

@@ -806,7 +806,7 @@ html[data-mode="xbox"] ::-webkit-scrollbar-thumb {
         <div id="heroMeta" class="hero-meta"></div>
         <p id="heroDesc" class="hero-desc"></p>
         <div class="hero-acts">
-          <a id="heroWatchBtn" class="primary" target="_blank" rel="noopener noreferrer" style="text-decoration:none">▶ Watch</a>
+          <button type="button" id="heroWatchBtn" class="primary">▶ Watch</button>
           <button type="button" id="heroAddBtn" class="secondary">+ Add to Watchlist</button>
           <button type="button" id="heroInfoBtn" class="secondary">Details &amp; Trailers</button>
         </div>
@@ -927,7 +927,7 @@ html[data-mode="xbox"] ::-webkit-scrollbar-thumb {
             <span style="font-size:12px;font-weight:800;color:var(--muted)">Episode</span>
             <input type="number" id="mTvEp" min="1" max="999" value="1" style="width:74px;text-align:center">
           </div>
-          <a id="mTvWatchLink" class="btn-main" style="padding:7px 14px;font-size:12.5px;text-decoration:none" target="_blank" rel="noopener noreferrer">▶ Play S1 E1</a>
+          <button type="button" id="mTvWatchLink" class="btn-main" style="padding:7px 14px;font-size:12.5px">▶ Play S1 E1</button>
         </div>
       </div>
 
@@ -1545,13 +1545,15 @@ var store = (function(){
       body.appendChild(epLine);
     }
 
-    var wBtn = document.createElement('a');
+    var wBtn = document.createElement('button');
+    wBtn.type = 'button';
     wBtn.className = 'card-watch-btn';
-    wBtn.href = isTvCard ? getWatchUrl(data, nextS, nextE) : getWatchUrl(data);
-    wBtn.target = '_blank';
-    wBtn.rel = 'noopener noreferrer';
     wBtn.textContent = (isTvCard && saved && !saved.done && (saved.epWatched > 0 || saved.curEp > 0)) ? ('▶ Watch S' + nextS + ' E' + nextE) : '▶ Watch';
-    wBtn.onclick = function(e){ e.stopPropagation(); };
+    wBtn.onclick = function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      openEmbeddedPlayer(data, nextS, nextE);
+    };
     body.appendChild(wBtn);
 
     el.appendChild(pw); el.appendChild(body);
@@ -2032,8 +2034,13 @@ var store = (function(){
     } else {
       tvBar.hidden = true;
     }
-    var movy = document.createElement('a'); movy.className = 'btn-main'; movy.style.background = 'var(--accent)'; movy.textContent = 'Watch on VidSrc ↗'; movy.target = '_blank'; movy.rel = 'noopener noreferrer';
-    movy.href = getWatchUrl(d); acts.appendChild(movy);
+    var movy = document.createElement('button'); movy.type = 'button'; movy.className = 'btn-main'; movy.style.background = 'var(--accent)'; movy.textContent = '▶ Watch Now';
+    movy.onclick = function(){
+      var sv = ($('mTvSeason') && !$('mTvEpBar').hidden) ? Number($('mTvSeason').value) : (d.curSeason || 1);
+      var ev = ($('mTvEp') && !$('mTvEpBar').hidden) ? Number($('mTvEp').value) : (d.curEp || 1);
+      openEmbeddedPlayer(d, sv, ev);
+    };
+    acts.appendChild(movy);
     var imdb = document.createElement('a'); imdb.className = 'btn-soft'; imdb.textContent = 'IMDb ↗'; imdb.target = '_blank'; imdb.rel = 'noopener noreferrer';
     imdb.href = 'https://www.imdb.com/find/?s=tt&q=' + encodeURIComponent(d.title + (d.year ? ' ' + d.year : '')); acts.appendChild(imdb);
 
@@ -2280,8 +2287,8 @@ var store = (function(){
     var mainB = document.createElement('button'); mainB.type = 'button'; mainB.className = 'btn-main';
     mainB.textContent = saved ? 'Open Details' : '+ Add to Watchlist';
     mainB.onclick = function(){ if (saved) { closePickModal(); openModal(saved); } else { addItem(d); renderPickResult(d, alts, reasonLabel); } };
-    var movyP = document.createElement('a'); movyP.className = 'btn-soft'; movyP.textContent = 'VidSrc ↗'; movyP.target = '_blank'; movyP.rel = 'noopener noreferrer';
-    movyP.href = getWatchUrl(d);
+    var movyP = document.createElement('button'); movyP.type = 'button'; movyP.className = 'btn-soft'; movyP.textContent = '▶ Watch Now';
+    movyP.onclick = function(){ closePickModal(); openEmbeddedPlayer(d); };
     var reroll = document.createElement('button'); reroll.type = 'button'; reroll.className = 'btn-soft'; reroll.textContent = 'Spin Again'; reroll.onclick = runTonightPick;
     acts.appendChild(mainB); acts.appendChild(movyP); acts.appendChild(reroll); box.appendChild(acts);
 
@@ -2486,26 +2493,14 @@ var store = (function(){
     var h = heroList[heroIdx % heroList.length];
     if (h) { e.preventDefault(); openEmbeddedPlayer(h); }
   });
-  document.addEventListener('click', function(e){
-    var link = e.target && e.target.closest ? e.target.closest('a.card-watch-btn, #mTvWatchLink') : null;
-    if (!link) return;
-    var targetItem = modalData;
-    if (!targetItem) {
-      var card = link.closest('.pcard');
-      if (card) {
-        var titleEl = card.querySelector('.pcard-title');
-        var t = titleEl ? titleEl.textContent : '';
-        targetItem = items.find(function(i){ return i.title === t; }) || { title: t };
-      }
-    }
-    if (targetItem) {
+  $('mTvWatchLink').addEventListener('click', function(e){
+    if (modalData) {
       e.preventDefault();
-      e.stopPropagation();
-      var s = ($('mTvSeason') && !$('mTvEpBar').hidden) ? Number($('mTvSeason').value) : (targetItem.curSeason || 1);
-      var ep = ($('mTvEp') && !$('mTvEpBar').hidden) ? Number($('mTvEp').value) : (targetItem.curEp || 1);
-      openEmbeddedPlayer(targetItem, s, ep);
+      var s = Math.max(1, Number($('mTvSeason').value) || modalData.curSeason || 1);
+      var ep = Math.max(1, Number($('mTvEp').value) || modalData.curEp || 1);
+      openEmbeddedPlayer(modalData, s, ep);
     }
-  }, true);
+  });
 
   // Boot
   customCols = loadProfileCols(myName);

@@ -562,8 +562,8 @@ button:active{transform:scale(.96)}
         <h2>Watch Website</h2>
       </div>
       <div class="pick-field">
-        <span class="pick-label">Search URL Template (use {query} for the title)</span>
-        <input type="text" id="watchSiteInput" class="pick-input" placeholder="https://www.movy.sx/search?q={query}">
+        <span class="pick-label">URL Template (use {tmdbId}, {type}, or {query})</span>
+        <input type="text" id="watchSiteInput" class="pick-input" placeholder="https://www.movy.sx/{type}/{tmdbId}?play=true">
       </div>
       <div class="m-actions">
         <button type="button" id="watchSiteSave" class="btn-main">Save</button>
@@ -695,14 +695,24 @@ var store = (function(){
     applyTheme(THEMES[(idx + 1) % THEMES.length][0]);
   };
 
-  // Configurable Watch Site URL
-  var DEFAULT_WATCH_URL = 'https://www.movy.sx/search?q={query}';
+  // Configurable Watch Site URL (supports {tmdbId}, {id}, {type}, {query})
+  var DEFAULT_WATCH_URL = 'https://www.movy.sx/{type}/{tmdbId}?play=true';
   var watchUrlTemplate = DEFAULT_WATCH_URL;
   try { watchUrlTemplate = localStorage.getItem('wl_watch_url') || DEFAULT_WATCH_URL; } catch(e){}
-  function getWatchUrl(title){
+  function getWatchUrl(item){
+    var title = typeof item === 'string' ? item : (item && item.title) || '';
+    var tmdbId = (typeof item === 'object' && item && item.tmdbId) ? item.tmdbId : '';
+    var kind = (typeof item === 'object' && item && item.kind) || 'movie';
+    var type = (typeof item === 'object' && item && item.tmdbType) || (kind === 'show' ? 'tv' : 'movie');
     var tpl = watchUrlTemplate || DEFAULT_WATCH_URL;
-    if (tpl.indexOf('{query}') > -1) return tpl.replace('{query}', encodeURIComponent(title));
-    return tpl + encodeURIComponent(title);
+    if (!tmdbId && (tpl.indexOf('{tmdbId}') > -1 || tpl.indexOf('{id}') > -1)) {
+      return 'https://www.movy.sx/search?q=' + encodeURIComponent(title);
+    }
+    return tpl
+      .replace(/\{tmdbId\}/g, encodeURIComponent(tmdbId))
+      .replace(/\{id\}/g, encodeURIComponent(tmdbId))
+      .replace(/\{type\}/g, encodeURIComponent(type))
+      .replace(/\{query\}/g, encodeURIComponent(title));
   }
   function openWatchSiteModal(){
     $('watchSiteInput').value = watchUrlTemplate;
@@ -906,7 +916,7 @@ var store = (function(){
 
     var wBtn = document.createElement('a');
     wBtn.className = 'card-watch-btn';
-    wBtn.href = getWatchUrl(data.title);
+    wBtn.href = getWatchUrl(data);
     wBtn.target = '_blank';
     wBtn.rel = 'noopener noreferrer';
     wBtn.textContent = '▶ Watch';
@@ -928,7 +938,7 @@ var store = (function(){
     $('heroMeta').textContent = (h.kind === 'show' ? 'TV Series' : 'Movie') + (h.year ? ' • ' + h.year : '') + (h.vote ? ' • ★ ' + h.vote : '');
     $('heroDesc').textContent = h.blurb || 'Trending right now.';
     $('heroAddBtn').textContent = saved ? '✓ In Our Watchlist' : '+ Add to Watchlist';
-    $('heroWatchBtn').href = getWatchUrl(h.title);
+    $('heroWatchBtn').href = getWatchUrl(h);
     $('heroAddBtn').onclick = function(){ if (saved) openModal(saved); else addItem(h); };
     $('heroInfoBtn').onclick = function(){ openModal(saved || h); };
     var dots = $('heroDots'); dots.textContent = '';
@@ -1296,7 +1306,7 @@ var store = (function(){
       delB.onclick = function(){ removeItem(saved.id); closeModal(); toast('Removed'); }; acts.appendChild(delB);
     }
     var movy = document.createElement('a'); movy.className = 'btn-main'; movy.style.background = 'var(--accent)'; movy.textContent = 'Watch on Movy ↗'; movy.target = '_blank'; movy.rel = 'noopener noreferrer';
-    movy.href = getWatchUrl(d.title); acts.appendChild(movy);
+    movy.href = getWatchUrl(d); acts.appendChild(movy);
     var imdb = document.createElement('a'); imdb.className = 'btn-soft'; imdb.textContent = 'IMDb ↗'; imdb.target = '_blank'; imdb.rel = 'noopener noreferrer';
     imdb.href = 'https://www.imdb.com/find/?s=tt&q=' + encodeURIComponent(d.title + (d.year ? ' ' + d.year : '')); acts.appendChild(imdb);
 
@@ -1476,7 +1486,7 @@ var store = (function(){
     mainB.textContent = saved ? 'Open Details' : '+ Add to Watchlist';
     mainB.onclick = function(){ if (saved) { closePickModal(); openModal(saved); } else { addItem(d); renderPickResult(d, alts, reasonLabel); } };
     var movyP = document.createElement('a'); movyP.className = 'btn-soft'; movyP.textContent = 'Movy ↗'; movyP.target = '_blank'; movyP.rel = 'noopener noreferrer';
-    movyP.href = getWatchUrl(d.title);
+    movyP.href = getWatchUrl(d);
     var reroll = document.createElement('button'); reroll.type = 'button'; reroll.className = 'btn-soft'; reroll.textContent = 'Spin Again'; reroll.onclick = runTonightPick;
     acts.appendChild(mainB); acts.appendChild(movyP); acts.appendChild(reroll); box.appendChild(acts);
 

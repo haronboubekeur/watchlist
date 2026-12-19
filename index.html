@@ -1062,12 +1062,12 @@ html[data-mode="xbox"] ::-webkit-scrollbar-thumb {
         <h2>Watch Website</h2>
       </div>
       <div class="pick-field">
-        <span class="pick-label">URL Template (use {tmdbId}, {type}, or {query})</span>
-        <input type="text" id="watchSiteInput" class="pick-input" placeholder="https://www.movy.sx/{type}/{tmdbId}?play=true">
+        <span class="pick-label">URL Template (supports {tmdbId}, {slug}, {type}, {season}, {ep}, {query})</span>
+        <input type="text" id="watchSiteInput" class="pick-input" placeholder="https://basement.rest/media/tmdb-movie-{tmdbId}-{slug}">
       </div>
       <div class="m-actions">
         <button type="button" id="watchSiteSave" class="btn-main">Save</button>
-        <button type="button" id="watchSiteReset" class="btn-soft">Reset to Movy.sx</button>
+        <button type="button" id="watchSiteReset" class="btn-soft">Reset to Basement</button>
       </div>
     </div>
   </div>
@@ -1239,10 +1239,10 @@ var store = (function(){
     try { localStorage.setItem('wl_cols_' + profileSlug(n), JSON.stringify(arr)); } catch(e){}
   }
   function loadProfileWatchUrl(n){
-    try { return localStorage.getItem('wl_watch_url_' + profileSlug(n)) || DEFAULT_WATCH_URL; } catch(e){ return DEFAULT_WATCH_URL; }
+    try { return localStorage.getItem('wl_watch_url_v2_' + profileSlug(n)) || DEFAULT_WATCH_URL; } catch(e){ return DEFAULT_WATCH_URL; }
   }
   function saveProfileWatchUrl(n, v){
-    try { localStorage.setItem('wl_watch_url_' + profileSlug(n), v); } catch(e){}
+    try { localStorage.setItem('wl_watch_url_v2_' + profileSlug(n), v); } catch(e){}
   }
   var customCols = [];
   function getAllCols(){
@@ -1277,11 +1277,16 @@ var store = (function(){
 
   document.documentElement.setAttribute('data-theme', 'gta');
 
-  // Configurable Watch Site URL (supports {tmdbId}, {id}, {type}, {season}, {ep}, {query})
-  var DEFAULT_WATCH_URL = 'https://www.movy.sx/{type}/{tmdbId}?play=true';
-  var DEFAULT_TV_WATCH_URL = 'https://www.movy.sx/tv/{tmdbId}/{season}/{ep}?play=true';
+  // Configurable Watch Site URL. Basement's observed movie route uses a TMDB ID plus a title slug.
+  var DEFAULT_WATCH_URL = 'https://basement.rest/media/tmdb-movie-{tmdbId}-{slug}';
+  var DEFAULT_TV_WATCH_URL = 'https://basement.rest/media/tmdb-tv-{tmdbId}-{slug}/{season}/{ep}';
   var watchUrlTemplate = DEFAULT_WATCH_URL;
-  try { watchUrlTemplate = localStorage.getItem('wl_watch_url') || DEFAULT_WATCH_URL; } catch(e){}
+  try { watchUrlTemplate = localStorage.getItem('wl_watch_url_v2') || DEFAULT_WATCH_URL; } catch(e){}
+  function makeTitleSlug(value){
+    return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
+  }
   function getWatchUrl(item, season, ep){
     var title = typeof item === 'string' ? item : (item && item.title) || '';
     var tmdbId = (typeof item === 'object' && item && item.tmdbId) ? item.tmdbId : '';
@@ -1292,11 +1297,10 @@ var store = (function(){
     if (s < 1) s = 1;
     if (e < 1) e = 1;
     var tpl = watchUrlTemplate || DEFAULT_WATCH_URL;
+    // Basement TV route: /media/tmdb-tv-{tmdbId}-{slug}/{season}/{ep}.
+    if (type === 'tv' && tpl === DEFAULT_WATCH_URL) tpl = DEFAULT_TV_WATCH_URL;
     if (!tmdbId && (tpl.indexOf('{tmdbId}') > -1 || tpl.indexOf('{id}') > -1)) {
-      return 'https://www.movy.sx/search?q=' + encodeURIComponent(title);
-    }
-    if (type === 'tv' && tpl === DEFAULT_WATCH_URL) {
-      tpl = DEFAULT_TV_WATCH_URL;
+      return 'https://www.google.com/search?q=' + encodeURIComponent(title + ' TMDB Basement');
     }
     return tpl
       .replace(/\{tmdbId\}/g, encodeURIComponent(tmdbId))
@@ -1305,7 +1309,8 @@ var store = (function(){
       .replace(/\{season\}/g, encodeURIComponent(s))
       .replace(/\{ep\}/g, encodeURIComponent(e))
       .replace(/\{episode\}/g, encodeURIComponent(e))
-      .replace(/\{query\}/g, encodeURIComponent(title));
+      .replace(/\{query\}/g, encodeURIComponent(title))
+      .replace(/\{slug\}/g, makeTitleSlug(title));
   }
   function openWatchSiteModal(){
     $('watchSiteInput').value = watchUrlTemplate;
@@ -1331,7 +1336,7 @@ var store = (function(){
     $('watchSiteInput').value = DEFAULT_WATCH_URL;
     watchUrlTemplate = DEFAULT_WATCH_URL;
     saveProfileWatchUrl(myName, DEFAULT_WATCH_URL);
-    toast('Reset to Movy.sx!');
+    toast('Reset to Basement!');
   };
 
   // Profiles (Who's watching?)

@@ -31,6 +31,45 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:99px;font-weight:700;transition:transform .12s ease,background .15s ease,opacity .15s ease}
 button:active{transform:scale(.97)}
 
+
+.theme-btn{background:var(--card);border:1.5px dashed var(--line);width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:15px}
+.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.m-section{display:grid;gap:8px}
+.m-sec-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cast-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.cast-row::-webkit-scrollbar{display:none}
+.cast-chip{flex:none;display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px dashed var(--line);border-radius:99px;padding:4px 12px 4px 4px;font-size:12px;font-weight:600}
+.cast-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--chip)}
+.prov-row{display:flex;gap:6px;flex-wrap:wrap}
+.prov-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1.5px dashed var(--line);border-radius:99px;padding:4px 10px 4px 4px;font-size:12px;font-weight:700}
+.prov-chip img{width:22px;height:22px;border-radius:6px;object-fit:cover}
+.sim-row{display:grid;grid-auto-flow:column;grid-auto-columns:112px;gap:10px;overflow-x:auto;padding-bottom:6px}
+.sim-card{cursor:pointer;display:grid;gap:4px;font-size:11px;font-weight:700;text-align:center}
+.sim-card img{width:100%;aspect-ratio:2/3;border-radius:12px;object-fit:cover;background:var(--chip);border:1.5px dashed var(--line)}
+.sim-card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
+.trailer-wrap{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:2px dashed var(--line);background:#000}
+.trailer-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pick-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.pick-grid-2{grid-template-columns:1fr}}
+.pick-why{background:var(--chip);color:var(--text);padding:6px 11px;border-radius:12px;font-size:12px;font-weight:600;border:1px dashed var(--accent-strong)}
+.pick-tags{display:flex;gap:5px;flex-wrap:wrap}
+.pick-tag{background:var(--card);border:1px dashed var(--line);border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;color:var(--muted)}
+
+
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:2px}
+.stat-val{font-size:21px;font-weight:700;color:var(--accent-strong)}
+.stat-lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.prog-wrap{display:grid;gap:6px;background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:10px 12px}
+.prog-bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
+.prog-fill{height:100%;background:var(--accent-strong);border-radius:99px;transition:width .2s ease}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag-pill{background:var(--chip);color:var(--text);padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.tool-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pick-meter{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:8px 12px;font-size:12px;font-weight:700}
+.mini-list{display:grid;gap:8px}
+.mini-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:8px 12px;font-size:13px}
+
 /* Top Sticky Navbar */
 .nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px dashed var(--line)}
 .nav-in{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -202,6 +241,7 @@ button:active{transform:scale(.97)}
         <input type="text" id="meInput" maxlength="20" placeholder="Your name">
         <button type="button" id="meBtn">Save</button>
       </div>
+      <button type="button" id="themeBtn" class="theme-btn" title="Toggle Light / Dark theme" aria-label="Toggle theme">🌙</button>
       <button type="button" id="pickBtn" class="spin-top">
         <svg class="sv" aria-hidden="true"><use href="#sv-bow"></use></svg>
         <span>What are we watching?</span>
@@ -241,6 +281,28 @@ button:active{transform:scale(.97)}
     </div>
 
     <div id="genreBar" class="genres"></div>
+    <div id="browseExtraFilters" class="filter-row" hidden>
+      <select id="browseSortSel" class="sel" aria-label="Sort results">
+        <option value="popularity.desc">Most Popular</option>
+        <option value="vote_average.desc">Highest Rated</option>
+        <option value="primary_release_date.desc">Newest Releases</option>
+        <option value="revenue.desc">Top Box Office</option>
+      </select>
+      <select id="browseRatingSel" class="sel" aria-label="Minimum rating">
+        <option value="0">Any Rating</option>
+        <option value="6">★ 6.0+</option>
+        <option value="7">★ 7.0+</option>
+        <option value="7.5">★ 7.5+</option>
+        <option value="8">★ 8.0+</option>
+      </select>
+      <select id="browseDecadeSel" class="sel" aria-label="Release era">
+        <option value="">Any Era</option>
+        <option value="2020">2020s</option>
+        <option value="2010">2010s</option>
+        <option value="2000">2000s</option>
+        <option value="1990">90s &amp; Older</option>
+      </select>
+    </div>
     <div id="browseContent"></div>
   </section>
 
@@ -257,7 +319,15 @@ button:active{transform:scale(.97)}
         </select>
       </div>
     </div>
+    <div id="savedStatsStrip" class="stats-strip"></div>
     <div id="savedStats" style="font-size:13px;color:var(--muted);margin-bottom:14px;font-weight:600"></div>
+    <div class="tool-row" style="margin:0 0 16px">
+      <button type="button" id="btnExportJson" class="btn-soft" style="padding:6px 13px;font-size:12px">Export Backup (JSON)</button>
+      <label class="btn-soft" style="padding:6px 13px;font-size:12px;border-radius:99px;cursor:pointer;font-weight:700">
+        Import Backup <input type="file" id="fileImportJson" accept="application/json" hidden>
+      </label>
+      <button type="button" id="btnRandomUnwatched" class="btn-soft" style="padding:6px 13px;font-size:12px">🎲 Pick Unwatched</button>
+    </div>
     <div id="savedGrid" class="grid"></div>
     <div id="savedEmpty" class="empty" hidden>No titles here yet. Switch to Browse or search above to add movies and shows!</div>
   </section>
@@ -278,11 +348,41 @@ button:active{transform:scale(.97)}
       </div>
       <p id="mOverview" class="m-overview"></p>
       <div id="mActions" class="m-actions"></div>
+      <div id="mTrailerWrap" class="m-section" hidden>
+        <div class="m-sec-title">Trailer</div>
+        <div id="mTrailer" class="trailer-wrap"></div>
+      </div>
+      <div id="mProvidersWrap" class="m-section" hidden>
+        <div class="m-sec-title">Where to Stream / Rent</div>
+        <div id="mProviders" class="prov-row"></div>
+      </div>
+      <div id="mCastWrap" class="m-section" hidden>
+        <div class="m-sec-title">Top Cast</div>
+        <div id="mCast" class="cast-row"></div>
+      </div>
+      <div id="mSimWrap" class="m-section" hidden>
+        <div class="m-sec-title">Because You Liked This</div>
+        <div id="mSim" class="sim-row"></div>
+      </div>
       <div id="mSavedControls" class="m-controls" hidden>
         <div class="m-row">
           <select id="mStreamSel" class="sel" aria-label="Where to watch"></select>
           <input type="text" id="mNoteInput" maxlength="100" placeholder="Add a note (e.g., recommended by...)">
           <button type="button" id="mNoteSave" class="btn-main" style="padding:7px 14px;font-size:13px">Save Note</button>
+        </div>
+        <div class="prog-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span style="font-size:12px;font-weight:700">Watch Progress</span>
+            <span id="mProgLabel" style="font-size:12px;font-weight:700;color:var(--accent-strong)">0%</span>
+          </div>
+          <div class="prog-bar"><div id="mProgFill" class="prog-fill" style="width:0%"></div></div>
+          <div class="m-row">
+            <input type="number" id="mEpCur" min="0" max="999" placeholder="Watched ep" style="max-width:110px">
+            <span style="font-size:12px;color:var(--muted);font-weight:700">/</span>
+            <input type="number" id="mEpTot" min="1" max="999" placeholder="Total ep" style="max-width:110px">
+            <button type="button" id="mProgSave" class="btn-soft" style="padding:6px 12px;font-size:12px">Update</button>
+            <button type="button" id="mProgPlus" class="btn-main" style="padding:6px 12px;font-size:12px">+1 Ep</button>
+          </div>
         </div>
         <div id="mRateBox" hidden>
           <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700">Your Rating:</div>
@@ -308,9 +408,30 @@ button:active{transform:scale(.97)}
         <div id="pickSourcePills" class="pills"></div>
       </div>
 
-      <div class="pick-field">
-        <span class="pick-label">Format</span>
-        <div id="pickFormatPills" class="pills"></div>
+      <div class="pick-grid-2">
+        <div class="pick-field">
+          <span class="pick-label">Format</span>
+          <div id="pickFormatPills" class="pills"></div>
+        </div>
+        <div class="pick-field">
+          <span class="pick-label">Minimum Rating &amp; Era</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <select id="pickMinVote" class="sel" aria-label="Minimum rating">
+              <option value="0">Any ★</option>
+              <option value="6.5">★ 6.5+</option>
+              <option value="7">★ 7.0+</option>
+              <option value="7.5">★ 7.5+</option>
+              <option value="8">★ 8.0+</option>
+            </select>
+            <select id="pickEra" class="sel" aria-label="Release era">
+              <option value="">Any Era</option>
+              <option value="2020">2020s</option>
+              <option value="2010">2010s</option>
+              <option value="2000">2000s</option>
+              <option value="classic">90s &amp; Older</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <div class="pick-field">
@@ -701,6 +822,30 @@ var store = (function(){
     container.appendChild(sec);
   }
 
+  // Theme Toggle
+  var savedTheme = '';
+  try { savedTheme = localStorage.getItem('wl_theme') || ''; } catch(e){}
+  function applyTheme(t){
+    if (t) document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+    var tb = $('themeBtn');
+    if (tb) tb.textContent = (t === 'dark') ? '☀️' : '🌙';
+  }
+  applyTheme(savedTheme);
+  $('themeBtn').onclick = function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('wl_theme', next); } catch(e){}
+    applyTheme(next);
+  };
+
+  var browseSort = 'popularity.desc';
+  var browseMinVote = '0';
+  var browseDecade = '';
+  $('browseSortSel').onchange = function(){ browseSort = $('browseSortSel').value; loadBrowse(); };
+  $('browseRatingSel').onchange = function(){ browseMinVote = $('browseRatingSel').value; loadBrowse(); };
+  $('browseDecadeSel').onchange = function(){ browseDecade = $('browseDecadeSel').value; loadBrowse(); };
+
   var browseSeq = 0;
   var pagingState = { active: false, page: 1, totalPages: 1, loading: false, seen: {}, gridEl: null, statusEl: null, fetchPage: null };
 
@@ -823,13 +968,24 @@ var store = (function(){
       return;
     }
 
+    $('browseExtraFilters').hidden = !activeGenre;
     if (activeGenre) {
       $('hero').hidden = true;
       var t = browseType === 'tv' ? 'tv' : 'movie';
       var gObj = GENRES.find(function(g){ return g.id === activeGenre; });
       var label = (gObj ? gObj.name : 'Genre') + (t === 'tv' ? ' TV Shows' : ' Movies');
+      var sortParam = browseSort;
+      if (t === 'tv' && sortParam === 'primary_release_date.desc') sortParam = 'first_air_date.desc';
+      if (t === 'tv' && sortParam === 'revenue.desc') sortParam = 'popularity.desc';
+      var extra = '&sort_by=' + encodeURIComponent(sortParam);
+      if (Number(browseMinVote) > 0) extra += '&vote_average.gte=' + browseMinVote + '&vote_count.gte=60';
+      var dateKey = t === 'tv' ? 'first_air_date' : 'primary_release_date';
+      if (browseDecade === '2020') extra += '&' + dateKey + '.gte=2020-01-01';
+      else if (browseDecade === '2010') extra += '&' + dateKey + '.gte=2010-01-01&' + dateKey + '.lte=2019-12-31';
+      else if (browseDecade === '2000') extra += '&' + dateKey + '.gte=2000-01-01&' + dateKey + '.lte=2009-12-31';
+      else if (browseDecade === '1990') extra += '&' + dateKey + '.lte=1999-12-31';
       setupInfiniteGrid(box, label, function(page){
-        return tmdb('/discover/' + t, '&include_adult=false&sort_by=popularity.desc&with_genres=' + activeGenre + '&page=' + page).then(function(r){
+        return tmdb('/discover/' + t, '&include_adult=false&with_genres=' + activeGenre + extra + '&page=' + page).then(function(r){
           return {
             totalPages: r.total_pages || 1,
             items: (r.results || []).map(function(x){ return shape(x, t); })
@@ -949,6 +1105,17 @@ var store = (function(){
     });
 
     var todo = items.filter(function(i){ return !i.done; }).length;
+    var loved = items.filter(function(i){ return i.rating === 'love'; }).length;
+    var prios = items.filter(function(i){ return i.priority && !i.done; }).length;
+    var epSum = items.reduce(function(acc, i){ return acc + (Number(i.epWatched) || 0); }, 0);
+    var strip = $('savedStatsStrip');
+    if (strip) {
+      strip.innerHTML =
+        '<div class="stat-card"><span class="stat-val">' + todo + '</span><span class="stat-lbl">To Watch</span></div>' +
+        '<div class="stat-card"><span class="stat-val">' + (items.length - todo) + '</span><span class="stat-lbl">Watched</span></div>' +
+        '<div class="stat-card"><span class="stat-val">' + loved + '</span><span class="stat-lbl">Loved ♥</span></div>' +
+        '<div class="stat-card"><span class="stat-val">' + epSum + '</span><span class="stat-lbl">Episodes Logged</span></div>';
+    }
     $('savedStats').textContent = todo + ' to watch · ' + (items.length - todo) + ' watched';
 
     var list = items.filter(function(i){
@@ -1034,6 +1201,29 @@ var store = (function(){
         note('Note saved!'); setTimeout(function(){ note(''); }, 2000);
       };
 
+      var curEp = Number(saved.epWatched) || 0;
+      var totEp = Number(saved.epTotal) || (saved.kind === 'show' ? 12 : 1);
+      $('mEpCur').value = curEp || '';
+      $('mEpTot').value = saved.epTotal || '';
+      var pct = Math.min(100, Math.round((curEp / Math.max(1, totEp)) * 100));
+      $('mProgLabel').textContent = curEp + ' / ' + (saved.epTotal || '?') + ' (' + pct + '%)';
+      $('mProgFill').style.width = pct + '%';
+
+      function saveProg(nextCur, nextTot){
+        var patch = { epWatched: Math.max(0, nextCur) };
+        if (nextTot > 0) patch.epTotal = nextTot;
+        if (nextTot > 0 && nextCur >= nextTot) patch.done = true;
+        updateItem(saved.id, patch);
+      }
+      $('mProgSave').onclick = function(){
+        saveProg(Number($('mEpCur').value || 0), Number($('mEpTot').value || 0));
+        note('Progress updated!'); setTimeout(function(){ note(''); }, 1800);
+      };
+      $('mProgPlus').onclick = function(){
+        var t = Number($('mEpTot').value || saved.epTotal || 0);
+        saveProg(curEp + 1, t);
+      };
+
       var rb = $('mRateBox');
       rb.hidden = !saved.done;
       var rr = $('mRateRow'); rr.textContent = '';
@@ -1051,9 +1241,107 @@ var store = (function(){
         rr.appendChild(b);
       });
     }
+
+    // Enrich modal with TMDB Trailer, Providers, Cast, and Recommendations
+    $('mTrailerWrap').hidden = true; $('mTrailer').innerHTML = '';
+    $('mProvidersWrap').hidden = true; $('mProviders').innerHTML = '';
+    $('mCastWrap').hidden = true; $('mCast').innerHTML = '';
+    $('mSimWrap').hidden = true; $('mSim').innerHTML = '';
+
+    var tType = d.tmdbType || (d.kind === 'show' ? 'tv' : 'movie');
+    if (d.tmdbId) {
+      tmdb('/' + tType + '/' + d.tmdbId, '&append_to_response=videos,credits,watch/providers,recommendations,similar').then(function(info){
+        if (!modalData || (modalData.tmdbId && modalData.tmdbId !== d.tmdbId)) return;
+
+        // Trailer
+        var vids = (info.videos && info.videos.results) || [];
+        var tr = vids.find(function(v){ return v.site === 'YouTube' && v.type === 'Trailer'; }) ||
+                 vids.find(function(v){ return v.site === 'YouTube'; });
+        if (tr) {
+          $('mTrailerWrap').hidden = false;
+          $('mTrailer').innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(tr.key) + '?rel=0" allowfullscreen loading="lazy" title="Trailer"></iframe>';
+        }
+
+        // Watch Providers
+        var wp = (info['watch/providers'] && info['watch/providers'].results && info['watch/providers'].results[CONFIG.REGION]) || null;
+        if (wp) {
+          var plist = [].concat(wp.flatrate || []).slice(0, 6);
+          if (plist.length) {
+            $('mProvidersWrap').hidden = false;
+            var pw = $('mProviders'); pw.textContent = '';
+            plist.forEach(function(p){
+              var chip = document.createElement('span');
+              chip.className = 'prov-chip';
+              if (p.logo_path) {
+                var im = document.createElement('img');
+                im.src = 'https://image.tmdb.org/t/p/w45' + p.logo_path;
+                im.alt = p.provider_name;
+                chip.appendChild(im);
+              }
+              var sp = document.createElement('span');
+              sp.textContent = p.provider_name;
+              chip.appendChild(sp);
+              pw.appendChild(chip);
+            });
+          }
+        }
+
+        // Top Cast
+        var cast = (info.credits && info.credits.cast) ? info.credits.cast.slice(0, 8) : [];
+        if (cast.length) {
+          $('mCastWrap').hidden = false;
+          var cw = $('mCast'); cw.textContent = '';
+          cast.forEach(function(c){
+            var chip = document.createElement('div');
+            chip.className = 'cast-chip';
+            if (c.profile_path) {
+              var im = document.createElement('img');
+              im.src = 'https://image.tmdb.org/t/p/w92' + c.profile_path;
+              im.alt = c.name;
+              chip.appendChild(im);
+            }
+            var sp = document.createElement('span');
+            sp.textContent = c.name;
+            chip.appendChild(sp);
+            cw.appendChild(chip);
+          });
+        }
+
+        // Recommendations (combines TMDB recommendations + similar, sorted by vote)
+        var recList = [].concat((info.recommendations && info.recommendations.results) || [], (info.similar && info.similar.results) || []);
+        var seenS = {};
+        var goodRecs = recList.filter(function(r){
+          if (!r || !r.id || r.id === d.tmdbId || seenS[r.id]) return false;
+          seenS[r.id] = true;
+          return (r.vote_count || 0) >= 20 && r.poster_path;
+        }).sort(function(a, b){
+          return ((b.vote_average || 0) * Math.log((b.vote_count || 1) + 1)) - ((a.vote_average || 0) * Math.log((a.vote_count || 1) + 1));
+        }).slice(0, 10);
+
+        if (goodRecs.length) {
+          $('mSimWrap').hidden = false;
+          var sw = $('mSim'); sw.textContent = '';
+          goodRecs.forEach(function(r){
+            var shaped = shape(Object.assign({ media_type: tType }, r), tType);
+            var card = document.createElement('div');
+            card.className = 'sim-card';
+            var im = document.createElement('img');
+            im.src = 'https://image.tmdb.org/t/p/w185' + shaped.poster;
+            im.alt = shaped.title;
+            im.loading = 'lazy';
+            var sp = document.createElement('span');
+            sp.textContent = shaped.title;
+            card.appendChild(im);
+            card.appendChild(sp);
+            card.onclick = function(){ openModal(shaped); };
+            sw.appendChild(card);
+          });
+        }
+      }).catch(function(){});
+    }
   }
 
-  function closeModal(){ $('detailModal').hidden = true; modalData = null; }
+  function closeModal(){ $('detailModal').hidden = true; $('mTrailer').innerHTML = ''; modalData = null; }
   $('modalClose').onclick = closeModal;
   $('detailModal').addEventListener('click', function(e){ if (e.target === $('detailModal')) closeModal(); });
 
@@ -1192,6 +1480,13 @@ var store = (function(){
 
     top.appendChild(info);
     box.appendChild(top);
+    if (choice._matchScore || choice._why) {
+      var meter = document.createElement('div');
+      meter.className = 'pick-meter';
+      var pct = Math.min(99, Math.max(72, Math.round((choice._matchScore || 8) * 9.5)));
+      meter.innerHTML = '<span>' + (choice._why || 'Matched your taste & filters') + '</span><span style="color:var(--accent-strong)">' + pct + '% match</span>';
+      box.appendChild(meter);
+    }
 
     var acts = document.createElement('div');
     acts.className = 'm-actions';
@@ -1291,10 +1586,37 @@ var store = (function(){
       return;
     }
 
-    // Catalog / Everything mode: query TMDB based on user's vibe/description
+    // Catalog / Everything mode: query TMDB based on user's vibe/description + watchlist taste
+    var minVote = Number($('pickMinVote').value || 0);
+    var era = $('pickEra').value || '';
     var reqs = [];
-    var reason = vibe ? 'Matched "' + vibe + '"' : 'Surprise pick from Trending & Your List';
+    var reason = vibe ? 'Matched "' + vibe + '"' : 'Tailored to your taste & trending picks';
     var formats = pickFormat === 'any' ? ['movie', 'tv'] : [pickFormat];
+
+    // Taste seeds from items you loved or prioritized on your watchlist
+    var tasteSeeds = items.filter(function(i){
+      return i.tmdbId && (i.rating === 'love' || i.priority || !i.done);
+    }).sort(function(a, b){
+      var sa = (a.rating === 'love' ? 3 : 0) + (a.priority ? 2 : 0);
+      var sb = (b.rating === 'love' ? 3 : 0) + (b.priority ? 2 : 0);
+      return sb - sa;
+    }).slice(0, 2);
+
+    if (!vibe && tasteSeeds.length) {
+      reason = 'Recommended based on ' + tasteSeeds[0].title;
+      tasteSeeds.forEach(function(sd){
+        reqs.push(
+          tmdb('/' + (sd.tmdbType || (sd.kind === 'show' ? 'tv' : 'movie')) + '/' + sd.tmdbId + '/recommendations')
+            .then(function(rec){
+              return (rec.results || []).map(function(x){
+                var sh = shape(Object.assign({ media_type: sd.tmdbType || (sd.kind === 'show' ? 'tv' : 'movie') }, x));
+                sh._why = 'Because you saved/loved ' + sd.title;
+                return sh;
+              });
+            }).catch(function(){ return []; })
+        );
+      });
+    }
 
     if (likeQuery) {
       // User typed "something like <Title>" -> search that title, then grab its TMDB recommendations
@@ -1366,8 +1688,15 @@ var store = (function(){
           // Exclude already-watched items
           var already = findSaved(cand);
           if (already && already.done) return;
+          if (minVote > 0 && Number(cand.vote || 0) < minVote) return;
+          if (era === '2020' && (cand.year || 0) < 2020) return;
+          if (era === '2010' && ((cand.year || 0) < 2010 || (cand.year || 0) > 2019)) return;
+          if (era === '2000' && ((cand.year || 0) < 2000 || (cand.year || 0) > 2009)) return;
+          if (era === 'classic' && (cand.year || 9999) > 1999) return;
           seen[k] = true;
-          var base = scoreCandidate(cand, tokens, false) + (isPrimaryVibeMatch ? 4.5 : 0);
+          var qualityBoost = (Number(cand.vote || 0) >= 7.5 ? 2.2 : Number(cand.vote || 0) >= 7 ? 1.1 : 0);
+          var base = scoreCandidate(cand, tokens, false) + qualityBoost + (isPrimaryVibeMatch ? 4.5 : 0) + (cand._why ? 2.0 : 0);
+          cand._matchScore = base;
           pool.push({ item: cand, score: base });
         });
       });
@@ -1420,6 +1749,41 @@ var store = (function(){
   }, function(){
     note("Couldn't reach Firebase. Saving locally on this device.");
   });
+
+  // Export / Import / Random Unwatched
+  $('btnExportJson').onclick = function(){
+    var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), items: items }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'our-watchlist-backup.json';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $('fileImportJson').onchange = function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var parsed = JSON.parse(r.result);
+        var arr = Array.isArray(parsed) ? parsed : (parsed.items || []);
+        var count = 0;
+        arr.forEach(function(it){
+          if (it && it.title && !findSaved(it)) { addItem(it); count++; }
+        });
+        note('Imported ' + count + ' new titles!');
+        setTimeout(function(){ note(''); }, 2500);
+      } catch(err){ note('Invalid backup file.'); }
+    };
+    r.readAsText(f);
+    e.target.value = '';
+  };
+  $('btnRandomUnwatched').onclick = function(){
+    var unwatched = items.filter(function(i){ return !i.done; });
+    if (!unwatched.length) { note('No unwatched titles left!'); setTimeout(function(){ note(''); }, 2000); return; }
+    var pick = unwatched[Math.floor(Math.random() * unwatched.length)];
+    openModal(pick);
+  };
 })();
 </script>
 </body>

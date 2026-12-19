@@ -446,6 +446,17 @@ button:active{transform:scale(.96)}
       </div>
       <p id="mOverview" class="m-overview"></p>
       <div id="mActions" class="m-actions"></div>
+      <div id="mTvEpBar" class="m-controls" style="padding:10px 14px;gap:8px" hidden>
+        <div class="m-row" style="justify-content:space-between">
+          <div class="m-row" style="gap:6px">
+            <span style="font-size:12px;font-weight:800;color:var(--muted)">Season</span>
+            <input type="number" id="mTvSeason" min="1" max="99" value="1" style="width:68px;text-align:center">
+            <span style="font-size:12px;font-weight:800;color:var(--muted)">Episode</span>
+            <input type="number" id="mTvEp" min="1" max="999" value="1" style="width:74px;text-align:center">
+          </div>
+          <a id="mTvWatchLink" class="btn-main" style="padding:7px 14px;font-size:12.5px;text-decoration:none" target="_blank" rel="noopener noreferrer">▶ Play S1 E1</a>
+        </div>
+      </div>
 
       <div id="mSavedControls" class="m-controls" hidden>
         <div class="m-row">
@@ -695,23 +706,34 @@ var store = (function(){
     applyTheme(THEMES[(idx + 1) % THEMES.length][0]);
   };
 
-  // Configurable Watch Site URL (supports {tmdbId}, {id}, {type}, {query})
+  // Configurable Watch Site URL (supports {tmdbId}, {id}, {type}, {season}, {ep}, {query})
   var DEFAULT_WATCH_URL = 'https://www.movy.sx/{type}/{tmdbId}?play=true';
+  var DEFAULT_TV_WATCH_URL = 'https://www.movy.sx/tv/{tmdbId}/{season}/{ep}?play=true';
   var watchUrlTemplate = DEFAULT_WATCH_URL;
   try { watchUrlTemplate = localStorage.getItem('wl_watch_url') || DEFAULT_WATCH_URL; } catch(e){}
-  function getWatchUrl(item){
+  function getWatchUrl(item, season, ep){
     var title = typeof item === 'string' ? item : (item && item.title) || '';
     var tmdbId = (typeof item === 'object' && item && item.tmdbId) ? item.tmdbId : '';
     var kind = (typeof item === 'object' && item && item.kind) || 'movie';
     var type = (typeof item === 'object' && item && item.tmdbType) || (kind === 'show' ? 'tv' : 'movie');
+    var s = Number(season || (typeof item === 'object' && item && item.curSeason) || 1);
+    var e = Number(ep || (typeof item === 'object' && item && item.curEp) || (typeof item === 'object' && item && item.epWatched) || 1);
+    if (s < 1) s = 1;
+    if (e < 1) e = 1;
     var tpl = watchUrlTemplate || DEFAULT_WATCH_URL;
     if (!tmdbId && (tpl.indexOf('{tmdbId}') > -1 || tpl.indexOf('{id}') > -1)) {
       return 'https://www.movy.sx/search?q=' + encodeURIComponent(title);
+    }
+    if (type === 'tv' && tpl === DEFAULT_WATCH_URL) {
+      tpl = DEFAULT_TV_WATCH_URL;
     }
     return tpl
       .replace(/\{tmdbId\}/g, encodeURIComponent(tmdbId))
       .replace(/\{id\}/g, encodeURIComponent(tmdbId))
       .replace(/\{type\}/g, encodeURIComponent(type))
+      .replace(/\{season\}/g, encodeURIComponent(s))
+      .replace(/\{ep\}/g, encodeURIComponent(e))
+      .replace(/\{episode\}/g, encodeURIComponent(e))
       .replace(/\{query\}/g, encodeURIComponent(title));
   }
   function openWatchSiteModal(){
@@ -1088,6 +1110,8 @@ var store = (function(){
       $('hero').hidden = true; $('fypBanner').hidden = true;
       var t = browseType === 'tv' ? 'tv' : 'movie';
       var gObj = GENRES.find(function(g){ return g.id === activeGenre; });
+      var TV_GENRE_MAP = { 28: 10759, 878: 10765, 10751: 10751, 16: 16, 35: 35, 18: 18, 99: 99, 27: 9648, 53: 80, 10749: 18 };
+      var genreId = t === 'tv' ? (TV_GENRE_MAP[activeGenre] || activeGenre) : activeGenre;
       var sortParam = browseSort;
       if (t === 'tv' && sortParam === 'primary_release_date.desc') sortParam = 'first_air_date.desc';
       if (t === 'tv' && sortParam === 'revenue.desc') sortParam = 'popularity.desc';
@@ -1099,8 +1123,12 @@ var store = (function(){
       else if (browseDecade === '2000') extra += '&' + dk + '.gte=2000-01-01&' + dk + '.lte=2009-12-31';
       else if (browseDecade === '1990') extra += '&' + dk + '.lte=1999-12-31';
       setupInfiniteGrid(box, (gObj ? gObj.name : 'Genre') + (t === 'tv' ? ' TV Shows' : ' Movies'), function(page){
-        return tmdb('/discover/' + t, '&include_adult=false&with_genres=' + activeGenre + extra + '&page=' + page).then(function(r){
-          return { totalPages: r.total_pages || 1, items: (r.results || []).map(function(x){ return shape(x, t); }) };
+        return tmdb('/discover/' + t, '&include_adult=false&with_genres=' + genreId + extra + '&page=' + page).then(function(r){
+          var list = (r.results || []).map(function(x){ return shape(x, t); });
+          if (list.length || page > 1 || t !== 'tv') return { totalPages: r.total_pages || 1, items: list };
+          return tmdb('/discover/tv', '&include_adult=false&sort_by=popularity.desc&page=1').then(function(fb){
+            return { totalPages: fb.total_pages || 1, items: (fb.results || []).map(function(x){ return shape(x, 'tv'); }) };
+          });
         });
       });
       return;
@@ -1304,6 +1332,32 @@ var store = (function(){
 
       var delB = document.createElement('button'); delB.type = 'button'; delB.className = 'btn-danger'; delB.textContent = 'Remove';
       delB.onclick = function(){ removeItem(saved.id); closeModal(); toast('Removed'); }; acts.appendChild(delB);
+    }
+    var isTvModal = d.kind === 'show' || d.tmdbType === 'tv';
+    var tvBar = $('mTvEpBar');
+    if (isTvModal && d.tmdbId) {
+      tvBar.hidden = false;
+      var sIn = $('mTvSeason'), eIn = $('mTvEp'), pLink = $('mTvWatchLink');
+      sIn.value = (saved && saved.curSeason) || 1;
+      eIn.value = (saved && (saved.curEp || saved.epWatched)) || 1;
+      function syncTvWatch(){
+        var sv = Math.max(1, Number(sIn.value) || 1);
+        var ev = Math.max(1, Number(eIn.value) || 1);
+        pLink.href = getWatchUrl(d, sv, ev);
+        pLink.textContent = '▶ Play S' + sv + ' E' + ev;
+        if (saved) updateItem(saved.id, { curSeason: sv, curEp: ev });
+      }
+      pLink.href = getWatchUrl(d, sIn.value, eIn.value);
+      pLink.textContent = '▶ Play S' + (Number(sIn.value) || 1) + ' E' + (Number(eIn.value) || 1);
+      sIn.onchange = syncTvWatch;
+      eIn.onchange = syncTvWatch;
+      sIn.oninput = function(){
+        var sv = Math.max(1, Number(sIn.value) || 1), ev = Math.max(1, Number(eIn.value) || 1);
+        pLink.href = getWatchUrl(d, sv, ev); pLink.textContent = '▶ Play S' + sv + ' E' + ev;
+      };
+      eIn.oninput = sIn.oninput;
+    } else {
+      tvBar.hidden = true;
     }
     var movy = document.createElement('a'); movy.className = 'btn-main'; movy.style.background = 'var(--accent)'; movy.textContent = 'Watch on Movy ↗'; movy.target = '_blank'; movy.rel = 'noopener noreferrer';
     movy.href = getWatchUrl(d); acts.appendChild(movy);

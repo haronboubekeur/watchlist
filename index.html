@@ -1062,12 +1062,12 @@ html[data-mode="xbox"] ::-webkit-scrollbar-thumb {
         <h2>Watch Website</h2>
       </div>
       <div class="pick-field">
-        <span class="pick-label">URL Template (supports {tmdbId}, {slug}, {type}, {season}, {ep}, {query})</span>
-        <input type="text" id="watchSiteInput" class="pick-input" placeholder="https://basement.rest/media/tmdb-movie-{tmdbId}-{slug}">
+        <span class="pick-label">URL Template (use {tmdbId}, {type}, or {query})</span>
+        <input type="text" id="watchSiteInput" class="pick-input" placeholder="https://vidsrc.to/embed/{type}/{tmdbId}">
       </div>
       <div class="m-actions">
         <button type="button" id="watchSiteSave" class="btn-main">Save</button>
-        <button type="button" id="watchSiteReset" class="btn-soft">Reset to Basement</button>
+        <button type="button" id="watchSiteReset" class="btn-soft">Reset to VidSrc</button>
       </div>
     </div>
   </div>
@@ -1239,10 +1239,10 @@ var store = (function(){
     try { localStorage.setItem('wl_cols_' + profileSlug(n), JSON.stringify(arr)); } catch(e){}
   }
   function loadProfileWatchUrl(n){
-    try { return localStorage.getItem('wl_watch_url_v2_' + profileSlug(n)) || DEFAULT_WATCH_URL; } catch(e){ return DEFAULT_WATCH_URL; }
+    try { var v = localStorage.getItem('wl_watch_url_' + profileSlug(n)); return (v && v.indexOf('movy.sx') === -1) ? v : DEFAULT_WATCH_URL; } catch(e){ return DEFAULT_WATCH_URL; }
   }
   function saveProfileWatchUrl(n, v){
-    try { localStorage.setItem('wl_watch_url_v2_' + profileSlug(n), v); } catch(e){}
+    try { localStorage.setItem('wl_watch_url_' + profileSlug(n), v); } catch(e){}
   }
   var customCols = [];
   function getAllCols(){
@@ -1277,16 +1277,11 @@ var store = (function(){
 
   document.documentElement.setAttribute('data-theme', 'gta');
 
-  // Configurable Watch Site URL. Basement's observed movie route uses a TMDB ID plus a title slug.
-  var DEFAULT_WATCH_URL = 'https://basement.rest/media/tmdb-movie-{tmdbId}-{slug}';
-  var DEFAULT_TV_WATCH_URL = 'https://basement.rest/media/tmdb-tv-{tmdbId}-{slug}/{season}/{ep}';
+  // Configurable Watch Site URL (supports {tmdbId}, {id}, {type}, {season}, {ep}, {query})
+  var DEFAULT_WATCH_URL = 'https://vidsrc.to/embed/{type}/{tmdbId}';
+  var DEFAULT_TV_WATCH_URL = 'https://vidsrc.to/embed/tv/{tmdbId}/{season}/{ep}';
   var watchUrlTemplate = DEFAULT_WATCH_URL;
-  try { watchUrlTemplate = localStorage.getItem('wl_watch_url_v2') || DEFAULT_WATCH_URL; } catch(e){}
-  function makeTitleSlug(value){
-    return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
-  }
+  try { var _wlInit = localStorage.getItem('wl_watch_url'); watchUrlTemplate = (_wlInit && _wlInit.indexOf('movy.sx') === -1) ? _wlInit : DEFAULT_WATCH_URL; } catch(e){}
   function getWatchUrl(item, season, ep){
     var title = typeof item === 'string' ? item : (item && item.title) || '';
     var tmdbId = (typeof item === 'object' && item && item.tmdbId) ? item.tmdbId : '';
@@ -1297,10 +1292,11 @@ var store = (function(){
     if (s < 1) s = 1;
     if (e < 1) e = 1;
     var tpl = watchUrlTemplate || DEFAULT_WATCH_URL;
-    // Basement TV route: /media/tmdb-tv-{tmdbId}-{slug}/{season}/{ep}.
-    if (type === 'tv' && tpl === DEFAULT_WATCH_URL) tpl = DEFAULT_TV_WATCH_URL;
     if (!tmdbId && (tpl.indexOf('{tmdbId}') > -1 || tpl.indexOf('{id}') > -1)) {
-      return 'https://www.google.com/search?q=' + encodeURIComponent(title + ' TMDB Basement');
+      return 'https://vidsrc.to/';
+    }
+    if (type === 'tv' && tpl === DEFAULT_WATCH_URL) {
+      tpl = DEFAULT_TV_WATCH_URL;
     }
     return tpl
       .replace(/\{tmdbId\}/g, encodeURIComponent(tmdbId))
@@ -1309,8 +1305,7 @@ var store = (function(){
       .replace(/\{season\}/g, encodeURIComponent(s))
       .replace(/\{ep\}/g, encodeURIComponent(e))
       .replace(/\{episode\}/g, encodeURIComponent(e))
-      .replace(/\{query\}/g, encodeURIComponent(title))
-      .replace(/\{slug\}/g, makeTitleSlug(title));
+      .replace(/\{query\}/g, encodeURIComponent(title));
   }
   function openWatchSiteModal(){
     $('watchSiteInput').value = watchUrlTemplate;
@@ -1336,7 +1331,7 @@ var store = (function(){
     $('watchSiteInput').value = DEFAULT_WATCH_URL;
     watchUrlTemplate = DEFAULT_WATCH_URL;
     saveProfileWatchUrl(myName, DEFAULT_WATCH_URL);
-    toast('Reset to Basement!');
+    toast('Reset to VidSrc!');
   };
 
   // Profiles (Who's watching?)
@@ -2037,7 +2032,7 @@ var store = (function(){
     } else {
       tvBar.hidden = true;
     }
-    var movy = document.createElement('a'); movy.className = 'btn-main'; movy.style.background = 'var(--accent)'; movy.textContent = 'Watch on Movy ↗'; movy.target = '_blank'; movy.rel = 'noopener noreferrer';
+    var movy = document.createElement('a'); movy.className = 'btn-main'; movy.style.background = 'var(--accent)'; movy.textContent = 'Watch on VidSrc ↗'; movy.target = '_blank'; movy.rel = 'noopener noreferrer';
     movy.href = getWatchUrl(d); acts.appendChild(movy);
     var imdb = document.createElement('a'); imdb.className = 'btn-soft'; imdb.textContent = 'IMDb ↗'; imdb.target = '_blank'; imdb.rel = 'noopener noreferrer';
     imdb.href = 'https://www.imdb.com/find/?s=tt&q=' + encodeURIComponent(d.title + (d.year ? ' ' + d.year : '')); acts.appendChild(imdb);
@@ -2285,7 +2280,7 @@ var store = (function(){
     var mainB = document.createElement('button'); mainB.type = 'button'; mainB.className = 'btn-main';
     mainB.textContent = saved ? 'Open Details' : '+ Add to Watchlist';
     mainB.onclick = function(){ if (saved) { closePickModal(); openModal(saved); } else { addItem(d); renderPickResult(d, alts, reasonLabel); } };
-    var movyP = document.createElement('a'); movyP.className = 'btn-soft'; movyP.textContent = 'Movy ↗'; movyP.target = '_blank'; movyP.rel = 'noopener noreferrer';
+    var movyP = document.createElement('a'); movyP.className = 'btn-soft'; movyP.textContent = 'VidSrc ↗'; movyP.target = '_blank'; movyP.rel = 'noopener noreferrer';
     movyP.href = getWatchUrl(d);
     var reroll = document.createElement('button'); reroll.type = 'button'; reroll.className = 'btn-soft'; reroll.textContent = 'Spin Again'; reroll.onclick = runTonightPick;
     acts.appendChild(mainB); acts.appendChild(movyP); acts.appendChild(reroll); box.appendChild(acts);

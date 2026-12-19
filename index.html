@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="melody">
+<html lang="en" data-theme="gta" data-mode="pc">
 <head>
 <meta charset="utf-8">
 <title>Our Watchlist</title>
@@ -7,33 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root, [data-theme="melody"]{
-  --bg:#fff0f6;--bg2:#ffe4ef;--card:#fffafc;--card-2:#ffffff;--text:#4a3531;--muted:#8e6f69;
-  --line:#ffb7c5;--accent:#ff8da6;--accent-strong:#ec4899;--accent-text:#fff;--chip:#ffd1dc;
-  --heart:#e63946;--gold:#f59e0b;--mint:#22c55e;--shadow:0 10px 28px rgba(236,72,153,.14);
-  --nav-bg:rgba(255,240,246,.82);--radius:22px;color-scheme:light;
+:root, [data-theme="gta"]{
+  --bg:#0b0c10;--bg2:#12131a;--card:#161822;--card-2:#1e202d;--text:#f4f4f6;--muted:#9ba0b4;
+  --line:#2b2f42;--accent:#ff5e00;--accent-strong:#f59e0b;--accent-text:#0b0c10;--chip:#202331;
+  --heart:#ff2a85;--gold:#ffd000;--mint:#39ff14;--shadow:0 14px 36px rgba(0,0,0,.7);
+  --nav-bg:rgba(11,12,16,.94);--radius:2px;color-scheme:dark;
 }
-[data-theme="dark"]{
-  --bg:#160d12;--bg2:#21131b;--card:#261620;--card-2:#301c28;--text:#ffedf2;--muted:#cfa0ae;
-  --line:#633245;--accent:#ff9eb5;--accent-strong:#f472b6;--accent-text:#230f18;--chip:#3b1f2e;
-  --heart:#ff6b7a;--gold:#fbbf24;--mint:#4ade80;--shadow:0 12px 32px rgba(0,0,0,.48);
-  --nav-bg:rgba(22,13,18,.84);color-scheme:dark;
-}
-[data-theme="lavender"]{
-  --bg:#f5f0ff;--bg2:#eae0ff;--card:#fcfaff;--card-2:#ffffff;--text:#362b4d;--muted:#7c6d99;
-  --line:#cbb2ff;--accent:#a78bfa;--accent-strong:#7c3aed;--accent-text:#fff;--chip:#e5d9ff;
-  --heart:#e11d48;--gold:#f59e0b;--mint:#10b981;--shadow:0 10px 28px rgba(124,58,237,.14);
-  --nav-bg:rgba(245,240,255,.84);color-scheme:light;
-}
-[data-theme="matcha"]{
-  --bg:#f1f7f0;--bg2:#e2efe0;--card:#fafdf9;--card-2:#ffffff;--text:#283a2c;--muted:#647d69;
-  --line:#b7d4b3;--accent:#7bc67e;--accent-strong:#2f855a;--accent-text:#fff;--chip:#d9edd6;
-  --heart:#e63946;--gold:#d97706;--mint:#16a34a;--shadow:0 10px 28px rgba(47,133,90,.12);
-  --nav-bg:rgba(241,247,240,.84);color-scheme:light;
-}
-
 *{box-sizing:border-box}
 html{scroll-padding-top:80px}
 body{
@@ -281,6 +262,111 @@ button:active{transform:scale(.96)}
   .grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
   .row-scroll{grid-auto-columns:138px;gap:10px}
 }
+
+/* GTA Vibe overrides */
+[data-theme="gta"] body{
+  font-family:"Chakra Petch",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at 85% 0%,rgba(255,42,133,.12),transparent 42%),
+             radial-gradient(circle at 12% 0%,rgba(245,158,11,.10),transparent 38%),
+             #0b0c10;
+}
+[data-theme="gta"] h1,[data-theme="gta"] h2,[data-theme="gta"] .brand,[data-theme="gta"] .hero-title,[data-theme="gta"] .m-title{
+  font-family:"Teko","Chakra Petch",sans-serif;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+}
+[data-theme="gta"] .brand{font-size:28px;color:#fff;text-shadow:2px 2px 0 #ff2a85, -1px -1px 0 #f59e0b}
+[data-theme="gta"] .nav{border-bottom:2px solid #f59e0b;box-shadow:0 4px 20px rgba(0,0,0,.6)}
+[data-theme="gta"] .pcard,[data-theme="gta"] .hero,[data-theme="gta"] .fyp-banner,
+[data-theme="gta"] .stat-card,[data-theme="gta"] .col-card,[data-theme="gta"] .mbox,
+[data-theme="gta"] .m-controls,[data-theme="gta"] .prog-wrap,[data-theme="gta"] .pick-result,
+[data-theme="gta"] .empty,[data-theme="gta"] .nav-search input,[data-theme="gta"] .sel,
+[data-theme="gta"] .inp,[data-theme="gta"] .pill,[data-theme="gta"] .icon-btn,
+[data-theme="gta"] .who-pill,[data-theme="gta"] .pick-input{
+  border-style:solid;border-width:1px;border-radius:4px;
+}
+[data-theme="gta"] button,[data-theme="gta"] .card-watch-btn,[data-theme="gta"] .nav-tabs{border-radius:4px}
+[data-theme="gta"] .pcard{border-radius:4px;border-color:#2b2f42}
+[data-theme="gta"] .pcard:hover{border-color:#f59e0b;box-shadow:0 0 0 1px #f59e0b, 0 12px 28px rgba(245,158,11,.22)}
+[data-theme="gta"] .hero{border-radius:6px;border:2px solid #2b2f42}
+[data-theme="gta"] .hero-badge{background:rgba(255,42,133,.25);border-color:#ff2a85;color:#fff;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
+[data-theme="gta"] .mbox{border-radius:6px;border:2px solid #f59e0b}
+[data-theme="gta"] .stat-card{border-left:3px solid #f59e0b}
+[data-theme="gta"] .toast{background:#161822;color:#fff;border:1px solid #f59e0b;border-radius:4px;pointer-events:auto;display:flex;align-items:center;gap:10px}
+[data-theme="gta"] .chip-badge.gold{color:#ffd000}
+[data-theme="gta"] .nav-tabs button.on,[data-theme="gta"] .btn-main,[data-theme="gta"] .spin-top,[data-theme="gta"] .card-watch-btn{
+  background:linear-gradient(135deg,#f59e0b,#ff5e00);color:#0b0c10;font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+}
+.toast-undo{background:var(--accent-strong);color:var(--accent-text);padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;cursor:pointer}
+.timeline-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:18px;display:grid;gap:8px}
+.timeline-hd{font-size:14px;font-weight:800;color:var(--text)}
+.timeline-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.timeline-item{flex:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;display:grid;gap:2px;min-width:165px;cursor:pointer}
+.vote-bar{display:flex;gap:4px;margin-top:4px}
+.vote-bar button{padding:3px 8px;font-size:11px;background:var(--chip);color:var(--text);border-radius:99px}
+.vote-bar button.on{background:var(--mint);color:#0b1f12}
+.vote-bar button.skip.on{background:var(--heart);color:#fff}
+.notes-list{display:grid;gap:6px;margin-top:6px}
+.note-entry{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px}
+.note-entry strong{color:var(--accent-strong)}
+.air-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(70,211,105,.18);color:var(--mint);border:1px solid rgba(70,211,105,.4);padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800}
+
+
+/* PC / Xbox Mode Toggle & Xbox 10-foot TV UI Enhancements */
+.mode-toggle{
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  padding:6px 12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:4px;
+}
+html[data-mode="xbox"] .mode-toggle{
+  border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.12);
+}
+#xboxHud{display:none}
+html[data-mode="xbox"] #xboxHud{
+  display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+  position:fixed;bottom:0;left:0;right:0;z-index:55;
+  background:rgba(11,12,16,.94);backdrop-filter:blur(10px);
+  border-top:2px solid #f59e0b;padding:10px 24px;
+  font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#f4f4f6;
+}
+.hud-item{display:inline-flex;align-items:center;gap:6px}
+.hud-key{
+  display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;
+  border-radius:4px;font-size:11px;font-weight:800;color:#0b0c10;background:#f59e0b;
+}
+.hud-key.a{background:#39ff14}
+.hud-key.b{background:#ff2a85;color:#fff}
+.hud-key.x{background:#38bdf8}
+.hud-key.y{background:#ffd000}
+
+html[data-mode="xbox"] .wrap{max-width:1680px;padding:28px 48px 110px}
+html[data-mode="xbox"] .nav-in{max-width:1680px;padding:16px 48px;gap:16px}
+@media (min-width: 1200px) {
+  html[data-mode="xbox"] .pcard-title{font-size:15px}
+  html[data-mode="xbox"] .pcard-sub{font-size:12.5px}
+  html[data-mode="xbox"] .grid{grid-template-columns:repeat(auto-fill, minmax(195px, 1fr));gap:20px}
+  html[data-mode="xbox"] .row-scroll{grid-auto-columns:minmax(185px, 210px);gap:18px}
+  html[data-mode="xbox"] .card-watch-btn{padding:8px 12px;font-size:13px}
+  html[data-mode="xbox"] .hero{min-height:410px}
+  html[data-mode="xbox"] .hero-title{font-size:46px}
+  html[data-mode="xbox"] .hero-desc{font-size:16px}
+}
+/* High-contrast focus rings for Xbox Controller / D-pad */
+html[data-mode="xbox"] :focus-visible,
+html[data-mode="xbox"] .gp-focus{
+  outline:3px solid #f59e0b !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 6px rgba(245,158,11,.28) !important;
+  z-index:10;
+}
+html[data-mode="xbox"] .pcard:focus-visible,
+html[data-mode="xbox"] .pcard.gp-focus{
+  transform:translateY(-6px) scale(1.03);
+  border-color:#f59e0b !important;
+}
+html[data-mode="xbox"] ::-webkit-scrollbar{width:10px;height:10px}
+html[data-mode="xbox"] ::-webkit-scrollbar-thumb{background:#f59e0b;border-radius:4px}
+html[data-mode="xbox"] ::-webkit-scrollbar-track{background:#12131a}
+
 </style>
 </head>
 <body>
@@ -312,8 +398,8 @@ button:active{transform:scale(.96)}
         <input type="text" id="meInput" maxlength="20" placeholder="Your name">
         <button type="button" id="meBtn">Save</button>
       </div>
+      <button type="button" id="modeToggleBtn" class="mode-toggle" title="Switch between PC Mode and Xbox TV Mode">PC Mode</button>
       <button type="button" id="watchSiteBtn" class="icon-btn" title="Change Watch Website" aria-label="Change Watch Website">⚙</button>
-      <button type="button" id="themeBtn" class="icon-btn" title="Switch Theme" aria-label="Switch Theme">🎀</button>
       <button type="button" id="pickBtn" class="spin-top">
         <svg class="sv" aria-hidden="true"><use href="#sv-bow"></use></svg>
         <span>Tonight's Pick</span>
@@ -406,6 +492,7 @@ button:active{transform:scale(.96)}
         Import Backup <input type="file" id="fileImportJson" accept="application/json" hidden>
       </label>
     </div>
+    <div id="watchedTimeline" class="timeline-box" hidden></div>
     <div id="savedGrid" class="grid"></div>
     <div id="savedEmpty" class="empty" hidden>No titles here yet. Explore the For You page or search above to add movies and shows!</div>
   </section>
@@ -464,6 +551,11 @@ button:active{transform:scale(.96)}
           <input type="text" id="mNoteInput" maxlength="120" style="flex:1 1 180px" placeholder="Add a note (e.g. recommended by...)">
           <button type="button" id="mNoteSave" class="btn-main" style="padding:7px 14px;font-size:12.5px">Save Note</button>
         </div>
+        <div id="mNotesList" class="notes-list"></div>
+        <div class="m-row" style="justify-content:space-between">
+          <span class="m-sec-title">Watch Together Vote</span>
+          <div id="mVoteRow" class="vote-bar"></div>
+        </div>
 
         <div class="prog-wrap">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
@@ -477,6 +569,12 @@ button:active{transform:scale(.96)}
             <input type="number" id="mEpTot" min="1" max="999" placeholder="Total ep" style="max-width:110px">
             <button type="button" id="mProgSave" class="btn-soft" style="padding:6px 12px;font-size:12px">Update</button>
             <button type="button" id="mProgPlus" class="btn-main" style="padding:6px 12px;font-size:12px">+1 Ep</button>
+          </div>
+          <div class="m-row" style="margin-top:4px">
+            <span style="font-size:11.5px;font-weight:800;color:var(--muted)">Paused at</span>
+            <input type="text" id="mPausedAt" maxlength="16" placeholder="e.g. 42:15" style="max-width:110px">
+            <button type="button" id="mPausedSave" class="btn-soft" style="padding:5px 12px;font-size:12px">Save Time</button>
+            <span id="mAirDateBadge" class="air-badge" hidden></span>
           </div>
         </div>
 
@@ -546,6 +644,11 @@ button:active{transform:scale(.96)}
               <option value="2010">2010s</option>
               <option value="2000">2000s</option>
               <option value="classic">90s &amp; Older</option>
+            </select>
+            <select id="pickRuntime" class="sel">
+              <option value="">Any Length</option>
+              <option value="short">Under 90 min</option>
+              <option value="full">Full (90+ min)</option>
             </select>
           </div>
         </div>
@@ -681,30 +784,23 @@ var store = (function(){
     { id: 10751, name: 'Family' }, { id: 99, name: 'Documentary' }
   ];
 
-  function toast(t){
+  function toast(t, undoFn){
     var w = $('toasts'), el = document.createElement('div');
-    el.className = 'toast'; el.textContent = t; w.appendChild(el);
-    setTimeout(function(){ el.remove(); }, 2600);
+    el.className = 'toast';
+    var sp = document.createElement('span'); sp.textContent = t; el.appendChild(sp);
+    if (undoFn) {
+      el.style.pointerEvents = 'auto';
+      var ub = document.createElement('button'); ub.type = 'button'; ub.className = 'toast-undo'; ub.textContent = 'Undo';
+      ub.onclick = function(){ undoFn(); el.remove(); };
+      el.appendChild(ub);
+    }
+    w.appendChild(el);
+    setTimeout(function(){ el.remove(); }, undoFn ? 5200 : 2600);
   }
   function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function isDismissed(x){ return dismissed.indexOf(norm(x.title)) > -1; }
 
-  // Theme Cycle
-  var THEMES = [['melody','🎀'],['dark','🌙'],['lavender','💜'],['matcha','🍵']];
-  var themeKey = 'melody';
-  try { themeKey = localStorage.getItem('wl_theme') || 'melody'; } catch(e){}
-  function applyTheme(k){
-    themeKey = k;
-    document.documentElement.setAttribute('data-theme', k);
-    var pair = THEMES.find(function(t){ return t[0] === k; }) || THEMES[0];
-    $('themeBtn').textContent = pair[1];
-    try { localStorage.setItem('wl_theme', k); } catch(e){}
-  }
-  applyTheme(themeKey);
-  $('themeBtn').onclick = function(){
-    var idx = THEMES.findIndex(function(t){ return t[0] === themeKey; });
-    applyTheme(THEMES[(idx + 1) % THEMES.length][0]);
-  };
+  document.documentElement.setAttribute('data-theme', 'gta');
 
   // Configurable Watch Site URL (supports {tmdbId}, {id}, {type}, {season}, {ep}, {query})
   var DEFAULT_WATCH_URL = 'https://www.movy.sx/{type}/{tmdbId}?play=true';
@@ -936,12 +1032,23 @@ var store = (function(){
       body.appendChild(rb);
     }
 
+    var isTvCard = data.kind === 'show' || data.tmdbType === 'tv';
+    var nextS = (saved && saved.curSeason) || 1;
+    var nextE = (saved && saved.curEp) || (saved && saved.epWatched ? Number(saved.epWatched) + 1 : 1);
+    if (saved && saved.epTotal && nextE > saved.epTotal) nextE = saved.epTotal;
+    if (saved && isTvCard && !saved.done && (saved.epWatched > 0 || saved.curEp > 0)) {
+      var epLine = document.createElement('div');
+      epLine.style.cssText = 'font-size:11px;font-weight:800;color:var(--accent-strong);margin-top:2px';
+      epLine.textContent = 'Up next: S' + nextS + ' E' + nextE + (saved.epWatched ? ' (' + saved.epWatched + (saved.epTotal ? '/' + saved.epTotal : '') + ' watched)' : '');
+      body.appendChild(epLine);
+    }
+
     var wBtn = document.createElement('a');
     wBtn.className = 'card-watch-btn';
-    wBtn.href = getWatchUrl(data);
+    wBtn.href = isTvCard ? getWatchUrl(data, nextS, nextE) : getWatchUrl(data);
     wBtn.target = '_blank';
     wBtn.rel = 'noopener noreferrer';
-    wBtn.textContent = '▶ Watch';
+    wBtn.textContent = (isTvCard && saved && !saved.done && (saved.epWatched > 0 || saved.curEp > 0)) ? ('▶ Watch S' + nextS + ' E' + nextE) : '▶ Watch';
     wBtn.onclick = function(e){ e.stopPropagation(); };
     body.appendChild(wBtn);
 
@@ -1151,6 +1258,11 @@ var store = (function(){
       renderHero(); startHeroTimer();
 
       box.textContent = '';
+      var bothWant = items.filter(function(i){
+        if (i.done || !i.votes) return false;
+        return Object.keys(i.votes).filter(function(k){ return i.votes[k] === 'want'; }).length >= 2;
+      });
+      if (bothWant.length) renderSection(box, '🔥 Both Want To Watch', bothWant, false);
       var inProg = items.filter(function(i){ return !i.done && i.epWatched > 0; });
       if (inProg.length) renderSection(box, '▶ Continue Watching', inProg, false);
 
@@ -1166,23 +1278,33 @@ var store = (function(){
   }
 
   function buildFypRows(mount, mySeq){
-    var seeds = getTasteSeeds().slice(0, 3);
+    var seeds = getTasteSeeds().slice(0, 5);
     if (!seeds.length) return;
+    // Build liked & disliked genre weights for smarter scoring
+    var genreWeight = {};
+    items.forEach(function(i){
+      var w = i.rating === 'love' ? 3 : i.rating === 'meh' ? 1 : i.rating === 'bad' ? -3 : (i.done ? 1 : 0);
+      if (!w) return;
+      (i.genreIds || []).forEach(function(g){ genreWeight[g] = (genreWeight[g] || 0) + w; });
+    });
+
     var reqs = seeds.map(function(sd){
       var tt = sd.tmdbType || (sd.kind === 'show' ? 'tv' : 'movie');
+      var seedWeight = sd.rating === 'love' ? 4 : sd.rating === 'meh' ? 2 : 1.5;
       return tmdb('/' + tt + '/' + sd.tmdbId + '/recommendations').then(function(r){
         var list = (r.results || []).map(function(x){ return shape(Object.assign({ media_type: tt }, x), tt); }).filter(function(x){
           var sv = findSaved(x);
           return !isDismissed(x) && !(sv && (sv.done || sv.rating === 'bad'));
         });
-        return { seed: sd, list: list };
-      }).catch(function(){ return { seed: sd, list: [] }; });
+        return { seed: sd, weight: seedWeight, list: list };
+      }).catch(function(){ return { seed: sd, weight: seedWeight, list: [] }; });
     });
-    var topG = getGenreBreakdown()[0];
-    var gProm = topG ? tmdb('/discover/' + (browseType === 'tv' ? 'tv' : 'movie'), '&include_adult=false&sort_by=vote_average.desc&vote_count.gte=150&with_genres=' + topG.id + '&page=' + (Math.floor(Math.random() * 2) + 1))
+    var topGenres = getGenreBreakdown().slice(0, 2);
+    var topG = topGenres[0];
+    var gemType = browseType === 'tv' ? 'tv' : 'movie';
+    var gProm = topG ? tmdb('/discover/' + gemType, '&include_adult=false&sort_by=vote_average.desc&vote_count.gte=120&vote_count.lte=2500&with_genres=' + topG.id + '&page=' + (Math.floor(Math.random() * 2) + 1))
       .then(function(r){
-        var t = browseType === 'tv' ? 'tv' : 'movie';
-        return (r.results || []).map(function(x){ return shape(x, t); }).filter(function(x){
+        return (r.results || []).map(function(x){ return shape(x, gemType); }).filter(function(x){
           var sv = findSaved(x); return !isDismissed(x) && !(sv && (sv.done || sv.rating === 'bad'));
         }).slice(0, 14);
       }).catch(function(){ return []; }) : Promise.resolve([]);
@@ -1191,14 +1313,30 @@ var store = (function(){
       if (mySeq !== browseSeq) return;
       var groups = res[0], genreList = res[1];
       mount.textContent = '';
-      var seen = {}, blended = [];
-      groups.forEach(function(g){ g.list.slice(0, 8).forEach(function(x){ var k = x.tmdbType + ':' + x.tmdbId; if (!seen[k]) { seen[k] = true; blended.push(x); } }); });
-      blended.sort(function(a, b){ return Number(b.vote || 0) - Number(a.vote || 0); });
-      if (blended.length) renderSection(mount, '✨ Top Picks For You', blended.slice(0, 16), false, loadBrowse);
+
+      // Smart consensus scoring: reward items recommended by multiple seeds + genre affinity + rating
+      var scored = {};
+      groups.forEach(function(g){
+        g.list.slice(0, 12).forEach(function(x, idx){
+          var k = x.tmdbType + ':' + x.tmdbId;
+          if (!scored[k]) {
+            var gBonus = 0;
+            (x.genreIds || []).forEach(function(gid){ gBonus += (genreWeight[gid] || 0); });
+            scored[k] = { item: x, score: Number(x.vote || 6) * 0.8 + Math.max(-4, Math.min(6, gBonus * 0.4)), hits: 0 };
+          }
+          scored[k].hits += 1;
+          scored[k].score += g.weight * (1 - idx * 0.04);
+        });
+      });
+      var blended = Object.keys(scored).map(function(k){ return scored[k]; })
+        .sort(function(a, b){ return b.score - a.score; })
+        .map(function(entry){ return entry.item; });
+
+      if (blended.length) renderSection(mount, '✨ Smart Picks For You', blended.slice(0, 16), false, loadBrowse);
       groups.slice(0, 2).forEach(function(g){
         if (g.list.length >= 3) renderSection(mount, 'Because You ' + (g.seed.rating === 'love' ? 'Loved' : 'Watched') + ' "' + g.seed.title + '"', g.list.slice(0, 14), false);
       });
-      if (topG && genreList.length >= 4) renderSection(mount, 'More Top ' + topG.name + ' Picks', genreList, false);
+      if (topG && genreList.length >= 4) renderSection(mount, '💎 Hidden ' + topG.name + ' Gems', genreList, false);
     });
   }
 
@@ -1264,6 +1402,22 @@ var store = (function(){
       return (b.added || 0) - (a.added || 0);
     });
 
+    var tl = $('watchedTimeline');
+    if (isWatchedView) {
+      var recent = items.filter(function(i){ return i.done; }).sort(function(a, b){ return (b.watchedAt || b.added || 0) - (a.watchedAt || a.added || 0); }).slice(0, 8);
+      if (recent.length) {
+        tl.hidden = false;
+        tl.innerHTML = '<div class="timeline-hd">Recent Watch History</div><div class="timeline-list">' + recent.map(function(r){
+          var dt = new Date(r.watchedAt || r.added || Date.now()).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+          var icon = r.rating === 'love' ? ' ♥' : r.rating === 'meh' ? ' 👍' : '';
+          return '<div class="timeline-item" data-id="' + r.id + '"><strong>' + r.title + icon + '</strong><span style="color:var(--muted)">' + dt + (r.by ? ' · ' + r.by : '') + '</span></div>';
+        }).join('') + '</div>';
+        tl.querySelectorAll('.timeline-item').forEach(function(el){
+          el.onclick = function(){ var found = items.find(function(i){ return i.id === el.getAttribute('data-id'); }); if (found) openModal(found); };
+        });
+      } else tl.hidden = true;
+    } else tl.hidden = true;
+
     var grid = $('savedGrid'); grid.textContent = '';
     $('savedEmpty').hidden = list.length > 0;
     list.forEach(function(i){ grid.appendChild(buildCard(i)); });
@@ -1323,7 +1477,11 @@ var store = (function(){
     } else {
       var doneB = document.createElement('button'); doneB.type = 'button'; doneB.className = 'btn-main';
       doneB.textContent = saved.done ? '✓ Watched (Undo)' : 'Mark as Watched';
-      doneB.onclick = function(){ updateItem(saved.id, { done: !saved.done }); toast(saved.done ? 'Moved to My List' : 'Moved to Watched!'); };
+      doneB.onclick = function(){
+        var nextDone = !saved.done;
+        updateItem(saved.id, nextDone ? { done: true, watchedAt: Date.now() } : { done: false });
+        toast(nextDone ? 'Moved to Watched!' : 'Moved to My List');
+      };
       acts.appendChild(doneB);
 
       var prioB = document.createElement('button'); prioB.type = 'button'; prioB.className = 'btn-soft';
@@ -1331,7 +1489,11 @@ var store = (function(){
       prioB.onclick = function(){ updateItem(saved.id, { priority: !saved.priority }); }; acts.appendChild(prioB);
 
       var delB = document.createElement('button'); delB.type = 'button'; delB.className = 'btn-danger'; delB.textContent = 'Remove';
-      delB.onclick = function(){ removeItem(saved.id); closeModal(); toast('Removed'); }; acts.appendChild(delB);
+      delB.onclick = function(){
+        var backup = Object.assign({}, saved); var bid = backup.id; delete backup.id;
+        removeItem(saved.id); closeModal();
+        toast('Removed "' + backup.title + '"', function(){ store.set(bid, backup).then(function(){ toast('Restored!'); }); });
+      }; acts.appendChild(delB);
     }
     var isTvModal = d.kind === 'show' || d.tmdbType === 'tv';
     var tvBar = $('mTvEpBar');
@@ -1339,7 +1501,12 @@ var store = (function(){
       tvBar.hidden = false;
       var sIn = $('mTvSeason'), eIn = $('mTvEp'), pLink = $('mTvWatchLink');
       sIn.value = (saved && saved.curSeason) || 1;
-      eIn.value = (saved && (saved.curEp || saved.epWatched)) || 1;
+      var autoEp = 1;
+      if (saved) {
+        if (saved.curEp) autoEp = Number(saved.curEp);
+        else if (saved.epWatched > 0) autoEp = (saved.epTotal && saved.epWatched >= saved.epTotal) ? saved.epTotal : Number(saved.epWatched) + 1;
+      }
+      eIn.value = autoEp;
       function syncTvWatch(){
         var sv = Math.max(1, Number(sIn.value) || 1);
         var ev = Math.max(1, Number(eIn.value) || 1);
@@ -1372,8 +1539,50 @@ var store = (function(){
       });
       sel.value = saved.stream || ''; sel.onchange = function(){ updateItem(saved.id, { stream: sel.value }); };
 
-      $('mNoteInput').value = saved.note || '';
-      $('mNoteSave').onclick = function(){ updateItem(saved.id, { note: $('mNoteInput').value.trim().slice(0, 120) }); toast('Note saved!'); };
+      var who = myName || 'Guest';
+      var notesMap = saved.notes || {};
+      $('mNoteInput').value = notesMap[who] || saved.note || '';
+      $('mNoteSave').onclick = function(){
+        var txt = $('mNoteInput').value.trim().slice(0, 120);
+        var nextNotes = Object.assign({}, saved.notes || {});
+        if (txt) nextNotes[who] = txt; else delete nextNotes[who];
+        updateItem(saved.id, { note: txt, notes: nextNotes });
+        toast('Note saved!');
+      };
+      var nl = $('mNotesList'); nl.textContent = '';
+      var nKeys = Object.keys(notesMap);
+      if (nKeys.length) {
+        nKeys.forEach(function(k){
+          var ne = document.createElement('div'); ne.className = 'note-entry';
+          ne.innerHTML = '<strong>' + k + ':</strong> ' + notesMap[k];
+          nl.appendChild(ne);
+        });
+      }
+      var vr = $('mVoteRow'); vr.textContent = '';
+      var votesMap = saved.votes || {};
+      var myVote = votesMap[who] || '';
+      [['want','👍 Want'],['skip','👎 Skip']].forEach(function(v){
+        var vb = document.createElement('button'); vb.type = 'button'; vb.textContent = v[1];
+        vb.className = (v[0] === 'skip' ? 'skip ' : '') + (myVote === v[0] ? 'on' : '');
+        vb.onclick = function(){
+          var nextVotes = Object.assign({}, saved.votes || {});
+          if (myVote === v[0]) delete nextVotes[who]; else nextVotes[who] = v[0];
+          updateItem(saved.id, { votes: nextVotes });
+        };
+        vr.appendChild(vb);
+      });
+      var wantCount = Object.keys(votesMap).filter(function(k){ return votesMap[k] === 'want'; }).length;
+      if (wantCount >= 2) {
+        var mb = document.createElement('span'); mb.className = 'air-badge'; mb.textContent = '🔥 Both want!';
+        vr.appendChild(mb);
+      }
+
+      $('mPausedAt').value = saved.pausedAt || '';
+      $('mPausedSave').onclick = function(){
+        updateItem(saved.id, { pausedAt: $('mPausedAt').value.trim().slice(0, 16) });
+        toast('Timestamp saved!');
+      };
+      $('mAirDateBadge').hidden = true;
 
       var curEp = Number(saved.epWatched) || 0, totEp = Number(saved.epTotal) || (saved.kind === 'show' ? 12 : 1);
       $('mEpCur').value = curEp || ''; $('mEpTot').value = saved.epTotal || '';
@@ -1381,9 +1590,21 @@ var store = (function(){
       $('mProgLabel').textContent = curEp + ' / ' + (saved.epTotal || '?') + ' (' + pct + '%)';
       $('mProgFill').style.width = pct + '%';
       function saveProg(nc, nt){
-        var patch = { epWatched: Math.max(0, nc) };
+        var watchedCount = Math.max(0, nc);
+        var patch = { epWatched: watchedCount };
         if (nt > 0) patch.epTotal = nt;
-        if (nt > 0 && nc >= nt) patch.done = true;
+        if (nt > 0 && watchedCount >= nt) patch.done = true;
+        // Auto-advance the "up next" episode based on how many you watched
+        if (d.kind === 'show' || d.tmdbType === 'tv') {
+          var nextEp = (nt > 0 && watchedCount >= nt) ? nt : Math.max(1, watchedCount + 1);
+          patch.curEp = nextEp;
+          if ($('mTvEp')) $('mTvEp').value = nextEp;
+          if ($('mTvWatchLink')) {
+            var sv = Math.max(1, Number($('mTvSeason').value) || saved.curSeason || 1);
+            $('mTvWatchLink').href = getWatchUrl(d, sv, nextEp);
+            $('mTvWatchLink').textContent = '▶ Play S' + sv + ' E' + nextEp;
+          }
+        }
         updateItem(saved.id, patch);
       }
       $('mProgSave').onclick = function(){ saveProg(Number($('mEpCur').value || 0), Number($('mEpTot').value || 0)); toast('Progress updated!'); };
@@ -1429,6 +1650,20 @@ var store = (function(){
     if (d.tmdbId) {
       tmdb('/' + tType + '/' + d.tmdbId, '&append_to_response=videos,credits,watch/providers,recommendations,similar').then(function(info){
         if (!modalData || (modalData.tmdbId && modalData.tmdbId !== d.tmdbId)) return;
+        // Auto-populate total episodes & next air date for TV shows
+        if (tType === 'tv' && info) {
+          if (saved && info.number_of_episodes && !saved.epTotal) {
+            updateItem(saved.id, { epTotal: info.number_of_episodes });
+          }
+          if (info.next_episode_to_air && info.next_episode_to_air.air_date) {
+            var ad = $('mAirDateBadge');
+            if (ad) {
+              var diff = Math.ceil((new Date(info.next_episode_to_air.air_date) - new Date()) / 86400000);
+              ad.textContent = diff > 0 ? ('Next ep in ' + diff + 'd') : ('Aired ' + info.next_episode_to_air.air_date);
+              ad.hidden = false;
+            }
+          }
+        }
         var vids = (info.videos && info.videos.results) || [];
         var tr = vids.find(function(v){ return v.site === 'YouTube' && v.type === 'Trailer'; }) || vids.find(function(v){ return v.site === 'YouTube'; });
         if (tr) { $('mTrailerWrap').hidden = false; $('mTrailer').innerHTML = '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(tr.key) + '?rel=0" allowfullscreen loading="lazy" title="Trailer"></iframe>'; }
@@ -1561,7 +1796,7 @@ var store = (function(){
     var vibe = $('pickVibeInput').value.trim();
     var tokens = vibe.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     var genreId = detectGenreId(vibe);
-    var minVote = Number($('pickMinVote').value || 0), era = $('pickEra').value || '';
+    var minVote = Number($('pickMinVote').value || 0), era = $('pickEra').value || '', rt = $('pickRuntime') ? $('pickRuntime').value : '';
     var localPool = items.filter(function(i){
       if (i.done) return false;
       if (pickFormat === 'movie' && i.kind === 'show') return false;
@@ -1578,7 +1813,8 @@ var store = (function(){
     var reqs = [];
     if (genreId) {
       formats.forEach(function(t){
-        reqs.push(tmdb('/discover/' + t, '&include_adult=false&sort_by=popularity.desc&with_genres=' + genreId + '&page=' + (Math.floor(Math.random() * 3) + 1)).then(function(r){ return (r.results || []).map(function(x){ return shape(x, t); }); }).catch(function(){ return []; }));
+        var rtP = (t === 'movie' && rt === 'short') ? '&with_runtime.lte=90' : (t === 'movie' && rt === 'full') ? '&with_runtime.gte=90' : '';
+        reqs.push(tmdb('/discover/' + t, '&include_adult=false&sort_by=popularity.desc&with_genres=' + genreId + rtP + '&page=' + (Math.floor(Math.random() * 3) + 1)).then(function(r){ return (r.results || []).map(function(x){ return shape(x, t); }); }).catch(function(){ return []; }));
       });
     } else if (vibe.length >= 2) {
       var m = vibe.match(/(?:like|similar to|vibes of)\s+(.+)/i);
@@ -1628,7 +1864,12 @@ var store = (function(){
   $('pickBtn').onclick = openPickModal; $('pickClose').onclick = closePickModal; $('pickSpinBtn').onclick = runTonightPick;
   $('pickVibeInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') runTonightPick(); });
   $('pickModal').addEventListener('click', function(e){ if (e.target === $('pickModal')) closePickModal(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (!$('pickModal').hidden) closePickModal(); else if (!$('detailModal').hidden) closeModal(); } });
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault(); $('searchInput').focus();
+    }
+    if (e.key === 'Escape') { if (!$('pickModal').hidden) closePickModal(); else if (!$('detailModal').hidden) closeModal(); else if (!$('watchSiteModal').hidden) closeWatchSiteModal(); }
+  });
 
   // Export / Import / Random Unwatched
   $('btnExportJson').onclick = function(){
@@ -1667,6 +1908,151 @@ var store = (function(){
   }, function(){
     toast("Couldn't reach Firebase. Saving locally on this device.");
   });
+})();
+</script>
+
+<div id="xboxHud" aria-hidden="true">
+  <span class="hud-item"><span class="hud-key a">A</span> Select</span>
+  <span class="hud-item"><span class="hud-key b">B</span> Back</span>
+  <span class="hud-item"><span class="hud-key x">X</span> Quick Watch</span>
+  <span class="hud-item"><span class="hud-key y">Y</span> Tonight's Pick</span>
+  <span class="hud-item"><span class="hud-key">LB</span><span class="hud-key">RB</span> Switch Tab</span>
+</div>
+
+<script>
+(function(){
+  var mode = 'pc';
+  try { mode = localStorage.getItem('wl_mode') || 'pc'; } catch(e){}
+  function applyMode(m){
+    mode = m === 'xbox' ? 'xbox' : 'pc';
+    document.documentElement.setAttribute('data-mode', mode);
+    try { localStorage.setItem('wl_mode', mode); } catch(e){}
+    var btn = document.getElementById('modeToggleBtn');
+    if (btn) btn.textContent = mode === 'xbox' ? '🎮 Xbox Mode' : 'PC Mode';
+    if (mode !== 'xbox') {
+      document.querySelectorAll('.gp-focus').forEach(function(el){ el.classList.remove('gp-focus'); });
+    }
+  }
+  applyMode(mode);
+  var modeBtn = document.getElementById('modeToggleBtn');
+  if (modeBtn) modeBtn.addEventListener('click', function(){
+    applyMode(mode === 'xbox' ? 'pc' : 'xbox');
+  });
+
+  // Make poster cards focusable via Tab/D-pad
+  function tagCards(){
+    document.querySelectorAll('.pcard:not([tabindex])').forEach(function(el){
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+  }
+  var obs = new MutationObserver(tagCards);
+  obs.observe(document.body, { childList: true, subtree: true });
+  tagCards();
+
+  function closeTopModal(){
+    var pm = document.getElementById('pickModal');
+    var dm = document.getElementById('detailModal');
+    var wm = document.getElementById('watchSiteModal');
+    if (pm && !pm.hidden) { document.getElementById('pickClose').click(); return true; }
+    if (dm && !dm.hidden) { document.getElementById('modalClose').click(); return true; }
+    if (wm && !wm.hidden) { document.getElementById('watchSiteClose').click(); return true; }
+    return false;
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Backspace' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      if (closeTopModal()) e.preventDefault();
+    }
+  });
+
+  // Gamepad API navigation (active in Xbox Mode)
+  var lastMove = 0, prevButtons = [];
+  var TABS = ['tabBrowse', 'tabSaved', 'tabWatched', 'tabCols'];
+  function getFocusables(){
+    var modal = ['pickModal','detailModal','watchSiteModal'].map(function(id){ return document.getElementById(id); }).find(function(m){ return m && !m.hidden; });
+    var root = modal || document;
+    return Array.prototype.slice.call(root.querySelectorAll('.pcard, button:not([disabled]), a[href], select, input')).filter(function(el){
+      return !el.hidden && el.offsetParent !== null;
+    });
+  }
+  function setGpFocus(el){
+    document.querySelectorAll('.gp-focus').forEach(function(x){ x.classList.remove('gp-focus'); });
+    if (!el) return;
+    el.classList.add('gp-focus');
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+  }
+  function moveFocus(dir){
+    var list = getFocusables();
+    if (!list.length) return;
+    var cur = document.querySelector('.gp-focus') || document.activeElement;
+    if (!cur || list.indexOf(cur) === -1) { setGpFocus(list[0]); return; }
+    var cr = cur.getBoundingClientRect();
+    var cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
+    var best = null, bestScore = Infinity;
+    list.forEach(function(el){
+      if (el === cur) return;
+      var r = el.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var dx = x - cx, dy = y - cy;
+      var ok = (dir === 'right' && dx > 12) || (dir === 'left' && dx < -12) || (dir === 'down' && dy > 12) || (dir === 'up' && dy < -12);
+      if (!ok) return;
+      var primary = (dir === 'left' || dir === 'right') ? Math.abs(dx) : Math.abs(dy);
+      var secondary = (dir === 'left' || dir === 'right') ? Math.abs(dy) : Math.abs(dx);
+      var score = primary + secondary * 2.5;
+      if (score < bestScore) { bestScore = score; best = el; }
+    });
+    if (best) setGpFocus(best);
+  }
+  function cycleTab(delta){
+    var idx = TABS.findIndex(function(id){ var b = document.getElementById(id); return b && b.classList.contains('on'); });
+    if (idx < 0) idx = 0;
+    var next = document.getElementById(TABS[(idx + delta + TABS.length) % TABS.length]);
+    if (next) next.click();
+  }
+  function pollGamepad(now){
+    if (mode === 'xbox' && navigator.getGamepads) {
+      var gps = navigator.getGamepads();
+      var gp = gps && (gps[0] || gps[1] || gps[2] || gps[3]);
+      if (gp) {
+        var b = function(i){ return gp.buttons[i] && gp.buttons[i].pressed; };
+        var press = function(i){ return b(i) && !prevButtons[i]; };
+        var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+        if (now - lastMove > 170) {
+          if (b(14) || ax < -0.55) { moveFocus('left'); lastMove = now; }
+          else if (b(15) || ax > 0.55) { moveFocus('right'); lastMove = now; }
+          else if (b(12) || ay < -0.55) { moveFocus('up'); lastMove = now; }
+          else if (b(13) || ay > 0.55) { moveFocus('down'); lastMove = now; }
+        }
+        if (press(0)) { // A - Select
+          var f = document.querySelector('.gp-focus') || document.activeElement;
+          if (f && f.click) f.click();
+        }
+        if (press(1)) { // B - Back
+          if (!closeTopModal() && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        }
+        if (press(2)) { // X - Quick Watch
+          var fc = document.querySelector('.gp-focus') || document.activeElement;
+          var card = fc && fc.closest ? fc.closest('.pcard') : null;
+          var wl = card && card.querySelector('.card-watch-btn');
+          if (wl) wl.click();
+        }
+        if (press(3)) { // Y - Tonight's Pick
+          var pm = document.getElementById('pickModal');
+          if (pm && !pm.hidden) document.getElementById('pickClose').click();
+          else document.getElementById('pickBtn').click();
+        }
+        if (press(4)) cycleTab(-1); // LB
+        if (press(5)) cycleTab(1);  // RB
+        prevButtons = gp.buttons.map(function(btn){ return !!(btn && btn.pressed); });
+      }
+    }
+    requestAnimationFrame(pollGamepad);
+  }
+  requestAnimationFrame(pollGamepad);
 })();
 </script>
 </body>

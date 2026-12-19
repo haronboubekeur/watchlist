@@ -175,6 +175,13 @@ button:active{transform:scale(.96)}
 .watched-rate-bar{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
 .watched-rate-bar button{padding:3px 8px;font-size:11px;background:var(--chip);color:var(--text);border-radius:99px}
 .watched-rate-bar button.on{background:var(--accent-strong);color:#fff}
+.card-watch-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  margin-top:6px;padding:6px 10px;border-radius:99px;font-size:11.5px;font-weight:800;
+  background:var(--accent-strong);color:var(--accent-text);text-decoration:none;
+  transition:transform .12s ease,opacity .15s ease;
+}
+.card-watch-btn:hover{opacity:.9;transform:scale(1.02)}
 
 /* Stats Strip & Toolbars */
 .stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
@@ -305,6 +312,7 @@ button:active{transform:scale(.96)}
         <input type="text" id="meInput" maxlength="20" placeholder="Your name">
         <button type="button" id="meBtn">Save</button>
       </div>
+      <button type="button" id="watchSiteBtn" class="icon-btn" title="Change Watch Website" aria-label="Change Watch Website">⚙</button>
       <button type="button" id="themeBtn" class="icon-btn" title="Switch Theme" aria-label="Switch Theme">🎀</button>
       <button type="button" id="pickBtn" class="spin-top">
         <svg class="sv" aria-hidden="true"><use href="#sv-bow"></use></svg>
@@ -326,7 +334,8 @@ button:active{transform:scale(.96)}
         <div id="heroMeta" class="hero-meta"></div>
         <p id="heroDesc" class="hero-desc"></p>
         <div class="hero-acts">
-          <button type="button" id="heroAddBtn" class="primary">+ Add to Watchlist</button>
+          <a id="heroWatchBtn" class="primary" target="_blank" rel="noopener noreferrer" style="text-decoration:none">▶ Watch</a>
+          <button type="button" id="heroAddBtn" class="secondary">+ Add to Watchlist</button>
           <button type="button" id="heroInfoBtn" class="secondary">Details &amp; Trailers</button>
         </div>
       </div>
@@ -544,6 +553,26 @@ button:active{transform:scale(.96)}
   </div>
 </div>
 
+<!-- WATCH SITE SETTINGS MODAL -->
+<div id="watchSiteModal" class="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="Watch Website Settings" style="max-width:440px">
+    <button type="button" id="watchSiteClose" class="m-close" aria-label="Close">×</button>
+    <div class="pick-box">
+      <div class="pick-hd">
+        <h2>Watch Website</h2>
+      </div>
+      <div class="pick-field">
+        <span class="pick-label">Search URL Template (use {query} for the title)</span>
+        <input type="text" id="watchSiteInput" class="pick-input" placeholder="https://www.movy.sx/search?q={query}">
+      </div>
+      <div class="m-actions">
+        <button type="button" id="watchSiteSave" class="btn-main">Save</button>
+        <button type="button" id="watchSiteReset" class="btn-soft">Reset to Movy.sx</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toasts" class="toast-wrap" aria-live="polite"></div>
 
 <script>
@@ -664,6 +693,42 @@ var store = (function(){
   $('themeBtn').onclick = function(){
     var idx = THEMES.findIndex(function(t){ return t[0] === themeKey; });
     applyTheme(THEMES[(idx + 1) % THEMES.length][0]);
+  };
+
+  // Configurable Watch Site URL
+  var DEFAULT_WATCH_URL = 'https://www.movy.sx/search?q={query}';
+  var watchUrlTemplate = DEFAULT_WATCH_URL;
+  try { watchUrlTemplate = localStorage.getItem('wl_watch_url') || DEFAULT_WATCH_URL; } catch(e){}
+  function getWatchUrl(title){
+    var tpl = watchUrlTemplate || DEFAULT_WATCH_URL;
+    if (tpl.indexOf('{query}') > -1) return tpl.replace('{query}', encodeURIComponent(title));
+    return tpl + encodeURIComponent(title);
+  }
+  function openWatchSiteModal(){
+    $('watchSiteInput').value = watchUrlTemplate;
+    $('watchSiteModal').hidden = false;
+  }
+  function closeWatchSiteModal(){ $('watchSiteModal').hidden = true; }
+  $('watchSiteBtn').onclick = openWatchSiteModal;
+  $('watchSiteClose').onclick = closeWatchSiteModal;
+  $('watchSiteModal').addEventListener('click', function(e){ if (e.target === $('watchSiteModal')) closeWatchSiteModal(); });
+  $('watchSiteSave').onclick = function(){
+    var v = $('watchSiteInput').value.trim();
+    if (!v) return;
+    watchUrlTemplate = v;
+    try { localStorage.setItem('wl_watch_url', v); } catch(e){}
+    closeWatchSiteModal();
+    renderHero();
+    if (view === 'saved' || view === 'watched') renderSaved();
+    else if (view === 'cols') renderCollections();
+    else loadBrowse();
+    toast('Watch website updated!');
+  };
+  $('watchSiteReset').onclick = function(){
+    $('watchSiteInput').value = DEFAULT_WATCH_URL;
+    watchUrlTemplate = DEFAULT_WATCH_URL;
+    try { localStorage.setItem('wl_watch_url', DEFAULT_WATCH_URL); } catch(e){}
+    toast('Reset to Movy.sx!');
   };
 
   // User Name
@@ -839,6 +904,15 @@ var store = (function(){
       body.appendChild(rb);
     }
 
+    var wBtn = document.createElement('a');
+    wBtn.className = 'card-watch-btn';
+    wBtn.href = getWatchUrl(data.title);
+    wBtn.target = '_blank';
+    wBtn.rel = 'noopener noreferrer';
+    wBtn.textContent = '▶ Watch';
+    wBtn.onclick = function(e){ e.stopPropagation(); };
+    body.appendChild(wBtn);
+
     el.appendChild(pw); el.appendChild(body);
     el.onclick = function(){ openModal(saved || data); };
     return el;
@@ -854,6 +928,7 @@ var store = (function(){
     $('heroMeta').textContent = (h.kind === 'show' ? 'TV Series' : 'Movie') + (h.year ? ' • ' + h.year : '') + (h.vote ? ' • ★ ' + h.vote : '');
     $('heroDesc').textContent = h.blurb || 'Trending right now.';
     $('heroAddBtn').textContent = saved ? '✓ In Our Watchlist' : '+ Add to Watchlist';
+    $('heroWatchBtn').href = getWatchUrl(h.title);
     $('heroAddBtn').onclick = function(){ if (saved) openModal(saved); else addItem(h); };
     $('heroInfoBtn').onclick = function(){ openModal(saved || h); };
     var dots = $('heroDots'); dots.textContent = '';
@@ -1220,6 +1295,8 @@ var store = (function(){
       var delB = document.createElement('button'); delB.type = 'button'; delB.className = 'btn-danger'; delB.textContent = 'Remove';
       delB.onclick = function(){ removeItem(saved.id); closeModal(); toast('Removed'); }; acts.appendChild(delB);
     }
+    var movy = document.createElement('a'); movy.className = 'btn-main'; movy.style.background = 'var(--accent)'; movy.textContent = 'Watch on Movy ↗'; movy.target = '_blank'; movy.rel = 'noopener noreferrer';
+    movy.href = getWatchUrl(d.title); acts.appendChild(movy);
     var imdb = document.createElement('a'); imdb.className = 'btn-soft'; imdb.textContent = 'IMDb ↗'; imdb.target = '_blank'; imdb.rel = 'noopener noreferrer';
     imdb.href = 'https://www.imdb.com/find/?s=tt&q=' + encodeURIComponent(d.title + (d.year ? ' ' + d.year : '')); acts.appendChild(imdb);
 
@@ -1398,8 +1475,10 @@ var store = (function(){
     var mainB = document.createElement('button'); mainB.type = 'button'; mainB.className = 'btn-main';
     mainB.textContent = saved ? 'Open Details' : '+ Add to Watchlist';
     mainB.onclick = function(){ if (saved) { closePickModal(); openModal(saved); } else { addItem(d); renderPickResult(d, alts, reasonLabel); } };
+    var movyP = document.createElement('a'); movyP.className = 'btn-soft'; movyP.textContent = 'Movy ↗'; movyP.target = '_blank'; movyP.rel = 'noopener noreferrer';
+    movyP.href = getWatchUrl(d.title);
     var reroll = document.createElement('button'); reroll.type = 'button'; reroll.className = 'btn-soft'; reroll.textContent = 'Spin Again'; reroll.onclick = runTonightPick;
-    acts.appendChild(mainB); acts.appendChild(reroll); box.appendChild(acts);
+    acts.appendChild(mainB); acts.appendChild(movyP); acts.appendChild(reroll); box.appendChild(acts);
 
     if (alts && alts.length) {
       var aw = document.createElement('div'); aw.className = 'pick-alts';

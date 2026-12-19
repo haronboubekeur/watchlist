@@ -2,12 +2,12 @@
 <html lang="en" data-theme="gta" data-mode="pc">
 <head>
 <meta charset="utf-8">
-<title>Our Watchlist</title>
-<meta name="description" content="Our Watchlist: a cozy, personalized movie & TV show tracker powered by TMDB and Firebase.">
+<title>NightReel — Movie & TV Hub</title>
+<meta name="description" content="NightReel: a sleek movie & TV show streaming hub and shared watchlist powered by TMDB and Firebase.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root, [data-theme="gta"]{
   --bg:#0b0c10;--bg2:#12131a;--card:#161822;--card-2:#1e202d;--text:#f4f4f6;--muted:#9ba0b4;
@@ -367,6 +367,252 @@ html[data-mode="xbox"] ::-webkit-scrollbar{width:10px;height:10px}
 html[data-mode="xbox"] ::-webkit-scrollbar-thumb{background:#f59e0b;border-radius:4px}
 html[data-mode="xbox"] ::-webkit-scrollbar-track{background:#12131a}
 
+
+/* === NightReel Modern Cinema Design + Smooth 60fps Optimizations === */
+:root, [data-theme="gta"] {
+  --bg: #0c0d12;
+  --bg2: #12141c;
+  --card: #161822;
+  --card-2: #1c1f2b;
+  --text: #f3f4f8;
+  --muted: #8f96ad;
+  --line: rgba(255, 255, 255, 0.08);
+  --accent: #e50914;
+  --accent-strong: #f43f5e;
+  --accent-text: #ffffff;
+  --chip: rgba(255, 255, 255, 0.07);
+  --heart: #f43f5e;
+  --gold: #fbbf24;
+  --mint: #10b981;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(12, 13, 18, 0.96);
+  --radius: 12px;
+}
+
+[data-theme="gta"] body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: #0c0d12;
+  color: #f3f4f8;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="gta"] h1,
+[data-theme="gta"] h2,
+[data-theme="gta"] .brand,
+[data-theme="gta"] .hero-title,
+[data-theme="gta"] .m-title {
+  font-family: "Outfit", "Inter", sans-serif;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.brand-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: #fff;
+  font-size: 12px;
+  padding-left: 2px;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.35);
+}
+
+[data-theme="gta"] .brand {
+  font-size: 21px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: none;
+  letter-spacing: -0.03em;
+}
+
+/* Remove expensive backdrop-filter blur that lags Xbox Edge & lower-end GPUs */
+[data-theme="gta"] .nav,
+.modal,
+.hero-badge,
+.hero-acts .secondary,
+.chip-badge,
+.quick-btn,
+html[data-mode="xbox"] #xboxHud {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="gta"] .nav {
+  background: rgba(12, 13, 18, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.modal {
+  background: rgba(6, 7, 10, 0.86);
+}
+
+/* Clean rounded cards & subtle borders */
+[data-theme="gta"] .pcard,
+[data-theme="gta"] .hero,
+[data-theme="gta"] .fyp-banner,
+[data-theme="gta"] .stat-card,
+[data-theme="gta"] .col-card,
+[data-theme="gta"] .mbox,
+[data-theme="gta"] .m-controls,
+[data-theme="gta"] .prog-wrap,
+[data-theme="gta"] .pick-result,
+[data-theme="gta"] .empty {
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+[data-theme="gta"] .nav-search input,
+[data-theme="gta"] .sel,
+[data-theme="gta"] .inp,
+[data-theme="gta"] .pill,
+[data-theme="gta"] .icon-btn,
+[data-theme="gta"] .who-pill,
+[data-theme="gta"] .pick-input,
+[data-theme="gta"] button,
+[data-theme="gta"] .card-watch-btn,
+[data-theme="gta"] .nav-tabs {
+  border-radius: 99px;
+}
+
+[data-theme="gta"] .nav-search input,
+[data-theme="gta"] .sel,
+[data-theme="gta"] .inp,
+[data-theme="gta"] .pill,
+[data-theme="gta"] .icon-btn,
+[data-theme="gta"] .who-pill,
+[data-theme="gta"] .pick-input {
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="gta"] .nav-tabs button.on,
+[data-theme="gta"] .btn-main,
+[data-theme="gta"] .spin-top,
+[data-theme="gta"] .card-watch-btn,
+.hero-acts .primary {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+[data-theme="gta"] .pcard {
+  background: #151720;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease;
+  will-change: transform;
+  contain: layout style;
+}
+
+[data-theme="gta"] .pcard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(244, 63, 94, 0.65);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.poster-wrap img {
+  transition: transform 0.22s ease;
+}
+
+[data-theme="gta"] .hero {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="gta"] .hero-badge {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(244, 63, 94, 0.55);
+  color: #ffe4e6;
+  border-radius: 99px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+[data-theme="gta"] .hero-grad {
+  background: linear-gradient(90deg, rgba(12, 13, 18, 0.94) 0%, rgba(12, 13, 18, 0.68) 48%, rgba(12, 13, 18, 0.15) 100%),
+              linear-gradient(0deg, rgba(12, 13, 18, 0.96) 0%, transparent 55%);
+}
+
+[data-theme="gta"] .mbox {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="gta"] .stat-card {
+  border-left: 3px solid #f43f5e;
+  border-radius: 14px;
+}
+
+[data-theme="gta"] .toast {
+  background: #1b1e29;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-theme="gta"] .chip-badge {
+  background: rgba(12, 13, 18, 0.86);
+}
+
+[data-theme="gta"] .quick-btn {
+  background: rgba(12, 13, 18, 0.86);
+}
+
+/* Smooth momentum scrolling for rows */
+.row-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Xbox Mode refined to match NightReel */
+html[data-mode="xbox"] .mode-toggle {
+  border-color: #f43f5e;
+  color: #fb7185;
+  background: rgba(244, 63, 94, 0.14);
+}
+html[data-mode="xbox"] #xboxHud {
+  background: rgba(12, 13, 18, 0.97);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.hud-key {
+  background: #272a38;
+  color: #fff;
+  border-radius: 6px;
+}
+.hud-key.a { background: #22c55e; color: #052e16; }
+.hud-key.b { background: #f43f5e; color: #fff; }
+.hud-key.x { background: #38bdf8; color: #082f49; }
+.hud-key.y { background: #facc15; color: #422006; }
+
+html[data-mode="xbox"] :focus-visible,
+html[data-mode="xbox"] .gp-focus {
+  outline: 3px solid #f43f5e !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(244, 63, 94, 0.25) !important;
+}
+html[data-mode="xbox"] .pcard:focus-visible,
+html[data-mode="xbox"] .pcard.gp-focus {
+  transform: translateY(-5px) scale(1.03);
+  border-color: #f43f5e !important;
+}
+html[data-mode="xbox"] ::-webkit-scrollbar-thumb {
+  background: #f43f5e;
+}
+
 </style>
 </head>
 <body>
@@ -379,8 +625,8 @@ html[data-mode="xbox"] ::-webkit-scrollbar-track{background:#12131a}
 <header class="nav">
   <div class="nav-in">
     <div class="brand" id="brandHome" title="Back to For You">
-      <svg class="sv" aria-hidden="true"><use href="#sv-strawberry"></use></svg>
-      <span>Our Watchlist</span>
+      <span class="brand-dot" aria-hidden="true">▶</span>
+      <span>NightReel</span>
     </div>
     <nav class="nav-tabs" aria-label="Views">
       <button type="button" id="tabBrowse" class="on">For You</button>
@@ -1066,7 +1312,7 @@ var store = (function(){
     $('heroTitle').textContent = h.title;
     $('heroMeta').textContent = (h.kind === 'show' ? 'TV Series' : 'Movie') + (h.year ? ' • ' + h.year : '') + (h.vote ? ' • ★ ' + h.vote : '');
     $('heroDesc').textContent = h.blurb || 'Trending right now.';
-    $('heroAddBtn').textContent = saved ? '✓ In Our Watchlist' : '+ Add to Watchlist';
+    $('heroAddBtn').textContent = saved ? '✓ In NightReel' : '+ Add to Watchlist';
     $('heroWatchBtn').href = getWatchUrl(h);
     $('heroAddBtn').onclick = function(){ if (saved) openModal(saved); else addItem(h); };
     $('heroInfoBtn').onclick = function(){ openModal(saved || h); };
@@ -1728,7 +1974,7 @@ var store = (function(){
   ];
   function renderPickControls(){
     var sp = $('pickSourcePills'); sp.textContent = '';
-    [['all','Everything'],['catalog','Discover New'],['watchlist','Our Watchlist']].forEach(function(p){
+    [['all','Everything'],['catalog','Discover New'],['watchlist','Our List']].forEach(function(p){
       var b = document.createElement('button'); b.type = 'button'; b.className = 'pill' + (pickSource === p[0] ? ' on' : '');
       b.textContent = p[1]; b.onclick = function(){ pickSource = p[0]; renderPickControls(); }; sp.appendChild(b);
     });
@@ -1806,7 +2052,7 @@ var store = (function(){
     if (pickSource === 'watchlist') {
       if (!localPool.length) { box.innerHTML = '<div style="text-align:center;padding:14px;color:var(--muted);font-weight:700">No unwatched items match that format.</div>'; return; }
       var pick = localPool[Math.floor(Math.random() * localPool.length)];
-      renderPickResult(pick, localPool.filter(function(x){ return x.id !== pick.id; }).slice(0, 4), 'From Our Watchlist');
+      renderPickResult(pick, localPool.filter(function(x){ return x.id !== pick.id; }).slice(0, 4), 'From NightReel');
       return;
     }
     var formats = pickFormat === 'any' ? ['movie','tv'] : [pickFormat];
@@ -1874,7 +2120,7 @@ var store = (function(){
   // Export / Import / Random Unwatched
   $('btnExportJson').onclick = function(){
     var blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), items: items }, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'our-watchlist-backup.json'; a.click();
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nightreel-backup.json'; a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); toast('Backup downloaded!');
   };
   $('fileImportJson').onchange = function(e){

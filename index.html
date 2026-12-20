@@ -28,10 +28,9 @@ h1,h2,.brand,.hero-title,.m-title{font-family:"Outfit","Inter",sans-serif;letter
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:999px;font-weight:700;transition:transform .14s ease,background .16s ease,opacity .16s ease,border-color .16s ease}
 button:active{transform:scale(.97)}
-.sv{width:1em;height:1em;vertical-align:-.15em;flex:none}
 
 /* Toast */
-.toast-wrap{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:90;display:grid;gap:8px;pointer-events:none;max-width:92vw}
+.toast-wrap{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:130;display:grid;gap:8px;pointer-events:none;max-width:92vw}
 .toast{
   background:#1a1d29;color:#fff;border:1px solid rgba(255,255,255,.14);
   padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;
@@ -124,8 +123,6 @@ button:active{transform:scale(.97)}
 .fyp-title{font-size:16px;font-weight:800}
 .fyp-sub{font-size:12.5px;color:var(--muted);font-weight:500}
 .fyp-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.fyp-pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700}
-.fyp-pill.love{border-color:rgba(244,63,94,.45);color:#fb7185}
 .genre-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .gbar{display:grid;gap:4px;font-size:11.5px;font-weight:700}
 .gbar-track{height:6px;border-radius:999px;background:var(--chip);overflow:hidden}
@@ -135,7 +132,6 @@ button:active{transform:scale(.97)}
 .sec{margin-bottom:30px}
 .sec-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .sec-hd h2{margin:0;font-size:19px;font-weight:800}
-.sec-hd button{background:var(--chip);color:var(--text);padding:6px 13px;font-size:12px}
 .row-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(156px,182px);gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .row-scroll::-webkit-scrollbar{height:6px}
 .row-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:999px}
@@ -168,9 +164,6 @@ button:active{transform:scale(.97)}
 .pcard-title{font-weight:700;font-size:13.5px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pcard-sub{font-size:11.5px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:4px;font-weight:600}
 .pcard-stream{font-size:10.5px;font-weight:700;color:#fb7185}
-.watched-rate-bar{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.watched-rate-bar button{padding:3px 8px;font-size:11px;background:var(--chip);color:var(--text)}
-.watched-rate-bar button.on{background:var(--accent-strong);color:#fff}
 .card-watch-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   margin-top:6px;padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
@@ -187,8 +180,6 @@ button:active{transform:scale(.97)}
 .col-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;cursor:pointer;transition:transform .14s ease,border-color .14s ease}
 .col-card:hover{transform:translateY(-2px);border-color:rgba(244,63,94,.5)}
 .col-card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;font-weight:800}
-.col-card-thumbs{display:flex;gap:6px;min-height:58px}
-.col-card-thumbs img{width:40px;height:58px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
 .empty{text-align:center;padding:40px 18px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:18px;font-weight:600}
 
 /* Modals */
@@ -213,26 +204,6 @@ button:active{transform:scale(.97)}
 .m-controls{display:grid;gap:12px;background:var(--bg);padding:14px;border-radius:14px;border:1px solid var(--line)}
 .m-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .m-row input,.m-row select{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px}
-.prog-wrap{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
-.prog-bar{height:7px;border-radius:999px;background:var(--chip);overflow:hidden}
-.prog-fill{height:100%;background:var(--accent-strong);border-radius:999px;transition:width .25s ease}
-.rate-row{display:flex;gap:6px;flex-wrap:wrap}
-.rate-row button{background:var(--card);border:1px solid var(--line);color:var(--text);padding:6px 12px;font-size:12.5px}
-.rate-row button.on{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
-.m-section{display:grid;gap:8px}
-.m-sec-title{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.cast-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-.cast-chip{flex:none;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-size:12px;font-weight:600}
-.cast-chip img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--chip)}
-.prov-row{display:flex;gap:6px;flex-wrap:wrap}
-.prov-chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font-size:12px;font-weight:600;text-decoration:none;color:var(--text)}
-.prov-chip img{width:22px;height:22px;border-radius:6px;object-fit:cover}
-.sim-row{display:grid;grid-auto-flow:column;grid-auto-columns:112px;gap:10px;overflow-x:auto;padding-bottom:6px}
-.sim-card{cursor:pointer;display:grid;gap:4px;font-size:11px;font-weight:600;text-align:center}
-.sim-card img{width:100%;aspect-ratio:2/3;border-radius:12px;object-fit:cover;background:var(--chip);border:1px solid var(--line)}
-.sim-card span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
-.trailer-wrap{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
-.trailer-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* Tonight Picker */
 .pick-box{padding:22px;display:grid;gap:14px}
@@ -241,38 +212,8 @@ button:active{transform:scale(.97)}
 .pick-field{display:grid;gap:6px}
 .pick-label{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .pick-input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;outline:none}
-.pick-input:focus{border-color:rgba(244,63,94,.65)}
-.pick-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:540px){.pick-grid-2{grid-template-columns:1fr}}
-.mood-chips{display:flex;gap:6px;flex-wrap:wrap}
-.mood-chips button{background:var(--chip);color:var(--muted);padding:5px 12px;font-size:12px}
-.mood-chips button.on{background:var(--accent-strong);color:#fff}
 .pick-result{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px}
-.pick-res-top{display:flex;gap:14px;align-items:flex-start}
-.pick-res-poster{width:92px;aspect-ratio:2/3;border-radius:12px;object-fit:cover;background:var(--chip);flex:none}
-.pick-res-info{display:grid;gap:4px;flex:1;min-width:0}
-.pick-res-badge{font-size:11px;font-weight:700;color:#fb7185}
 .pick-res-title{font-size:18px;font-weight:800;line-height:1.2}
-.pick-res-meta{font-size:12px;color:var(--muted);font-weight:600}
-.pick-res-desc{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pick-meter{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700}
-.pick-alts{display:flex;gap:8px;overflow-x:auto;padding-top:4px}
-.pick-alt-btn{flex:none;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:4px 10px 4px 4px;border-radius:999px;font-size:12px;max-width:170px}
-.pick-alt-btn img{width:24px;height:36px;border-radius:6px;object-fit:cover}
-.pick-alt-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-.timeline-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:18px;display:grid;gap:8px}
-.timeline-hd{font-size:14px;font-weight:800}
-.timeline-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.timeline-item{flex:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;display:grid;gap:2px;min-width:165px;cursor:pointer}
-.vote-bar{display:flex;gap:4px;margin-top:4px}
-.vote-bar button{padding:3px 9px;font-size:11px;background:var(--chip);color:var(--text)}
-.vote-bar button.on{background:var(--mint);color:#052e16}
-.vote-bar button.skip.on{background:var(--accent-strong);color:#fff}
-.notes-list{display:grid;gap:6px;margin-top:6px}
-.note-entry{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px}
-.note-entry strong{color:#fb7185}
-.air-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
 
 /* Profile Picker */
 .profile-overlay{
@@ -294,29 +235,37 @@ button:active{transform:scale(.97)}
 .profile-avatar.p3{background:linear-gradient(135deg,#10b981,#047857)}
 .profile-name{font-size:15px;font-weight:700}
 
-/* Cleaner Player Modal */
-.player-modal{position:fixed;inset:0;z-index:110;background:#050609;display:flex;flex-direction:column}
+/* Upgraded Cinema Player Modal */
+.player-modal{position:fixed;inset:0;z-index:110;background:#040508;display:flex;flex-direction:column}
 .player-modal[hidden]{display:none}
 .player-bar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:10px 18px;background:#0d0f16;border-bottom:1px solid rgba(255,255,255,.09);
+  padding:10px 18px;background:rgba(13,15,22,.96);border-bottom:1px solid rgba(255,255,255,.09);
+  transition:opacity .25s ease,transform .25s ease;
+}
+.player-modal.cinema-hide .player-bar{
+  opacity:0;transform:translateY(-100%);pointer-events:none;position:absolute;top:0;left:0;right:0;z-index:10;
 }
 .player-title-grp{display:flex;align-items:center;gap:10px;min-width:0}
-.player-title{font-family:"Outfit","Inter",sans-serif;font-size:18px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-ep-badge{font-size:12px;font-weight:700;color:#fb7185;background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.35);padding:3px 10px;border-radius:999px}
-.player-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.player-title{font-family:"Outfit","Inter",sans-serif;font-size:17px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.player-ep-badge{font-size:11.5px;font-weight:700;color:#fb7185;background:rgba(244,63,94,.16);border:1px solid rgba(244,63,94,.35);padding:3px 10px;border-radius:999px}
+.player-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .player-controls select,.player-controls input{
   background:#151822;border:1px solid rgba(255,255,255,.14);border-radius:999px;
-  padding:5px 10px;font-size:12.5px;font-weight:700;color:#fff;outline:none;
+  padding:5px 10px;font-size:12px;font-weight:700;color:#fff;outline:none;
 }
-.player-controls input{width:58px;text-align:center}
-.sandbox-btn.on{background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(16,185,129,.4)}
+.player-controls input{width:54px;text-align:center}
+.sandbox-btn.on{background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(16,185,129,.42)}
+.sandbox-btn.off{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+.player-shortcuts{font-size:11px;color:var(--muted);padding:4px 18px;background:#090b10;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.player-shortcuts kbd{background:rgba(255,255,255,.1);color:#fff;padding:1px 6px;border-radius:5px;font-size:10.5px;font-family:inherit;font-weight:700}
+.player-modal.cinema-hide .player-shortcuts{display:none}
 .player-stage{position:relative;flex:1;min-height:0;background:#000}
 .player-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player-fallback{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,#191d2c 0%,#06070b 75%);
-  pointer-events:none;opacity:0;transition:opacity .25s ease;
+  pointer-events:none;opacity:0;transition:opacity .25s ease;z-index:2;
 }
 .player-fallback.show{pointer-events:auto;opacity:1}
 
@@ -326,6 +275,7 @@ button:active{transform:scale(.97)}
   .grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
   .row-scroll{grid-auto-columns:140px;gap:10px}
   .profile-avatar{width:100px;height:100px;font-size:38px}
+  .player-shortcuts{display:none}
 }
 </style>
 </head>
@@ -372,7 +322,6 @@ button:active{transform:scale(.97)}
     <div class="nav-right">
       <div class="who-pill">
         <span id="whoLabel" hidden></span>
-        <input type="text" id="meInput" maxlength="20" placeholder="Your name" hidden>
         <button type="button" id="meBtn">Profiles</button>
       </div>
       <button type="button" id="watchSiteBtn" class="icon-btn" title="Watch Source Settings" aria-label="Watch Source Settings">⚙</button>
@@ -394,7 +343,7 @@ button:active{transform:scale(.97)}
         <div class="hero-acts">
           <button type="button" id="heroWatchBtn" class="primary">▶ Watch</button>
           <button type="button" id="heroAddBtn" class="secondary">+ Add to Watchlist</button>
-          <button type="button" id="heroInfoBtn" class="secondary">Details &amp; Trailers</button>
+          <button type="button" id="heroInfoBtn" class="secondary">Details</button>
         </div>
       </div>
       <div id="heroDots" class="hero-dots"></div>
@@ -410,52 +359,12 @@ button:active{transform:scale(.97)}
     </div>
 
     <div id="genreBar" class="genres"></div>
-    <div id="browseExtraFilters" class="filter-row" hidden>
-      <select id="browseSortSel" class="sel" aria-label="Sort">
-        <option value="popularity.desc">Most Popular</option>
-        <option value="vote_average.desc">Highest Rated</option>
-        <option value="primary_release_date.desc">Newest Releases</option>
-        <option value="revenue.desc">Top Box Office</option>
-      </select>
-      <select id="browseRatingSel" class="sel" aria-label="Minimum rating">
-        <option value="0">Any Rating</option>
-        <option value="6">★ 6.0+</option>
-        <option value="7">★ 7.0+</option>
-        <option value="7.5">★ 7.5+</option>
-        <option value="8">★ 8.0+</option>
-      </select>
-      <select id="browseDecadeSel" class="sel" aria-label="Release era">
-        <option value="">Any Era</option>
-        <option value="2020">2020s</option>
-        <option value="2010">2010s</option>
-        <option value="2000">2000s</option>
-        <option value="1990">90s &amp; Older</option>
-      </select>
-    </div>
-
     <div id="fypBanner" class="fyp-banner" hidden></div>
     <div id="browseContent"></div>
   </section>
 
   <section id="viewSaved" hidden>
     <div id="savedStatsStrip" class="stats-strip"></div>
-    <div class="bar">
-      <div class="pills">
-        <input type="text" id="listSearch" class="inp" placeholder="Filter list by title or note...">
-        <div id="savedFilterPills" class="pills"></div>
-      </div>
-      <div class="pills">
-        <select id="savedStreamFilter" class="sel" aria-label="Streaming service">
-          <option value="">All Services</option>
-        </select>
-        <select id="sortSel" class="sel" aria-label="Sort">
-          <option value="new">Newest first</option>
-          <option value="old">Oldest first</option>
-          <option value="az">A–Z</option>
-          <option value="rating">Highest ★</option>
-        </select>
-      </div>
-    </div>
     <div class="tool-row">
       <button type="button" id="btnRandomUnwatched" class="btn-main" style="padding:7px 14px;font-size:12.5px">Pick Random Unwatched</button>
       <button type="button" id="btnExportJson" class="btn-soft" style="padding:7px 14px;font-size:12.5px">Export Backup (JSON)</button>
@@ -463,7 +372,6 @@ button:active{transform:scale(.97)}
         Import Backup <input type="file" id="fileImportJson" accept="application/json" hidden>
       </label>
     </div>
-    <div id="watchedTimeline" class="timeline-box" hidden></div>
     <div id="savedGrid" class="grid"></div>
     <div id="savedEmpty" class="empty" hidden>No titles here yet. Explore For You or search above to add movies and shows.</div>
   </section>
@@ -480,10 +388,9 @@ button:active{transform:scale(.97)}
     <div id="colItemsWrap" hidden>
       <div class="sec-hd">
         <h2 id="colItemsTitle"></h2>
-        <button type="button" id="colCloseBtn">Show All Collections</button>
+        <button type="button" id="colCloseBtn" class="btn-soft" style="padding:6px 13px;font-size:12px">Show All Collections</button>
       </div>
       <div id="colItemsGrid" class="grid"></div>
-      <div id="colItemsEmpty" class="empty" hidden>No titles in this collection yet.</div>
     </div>
   </section>
 </main>
@@ -511,59 +418,9 @@ button:active{transform:scale(.97)}
             <span style="font-size:12px;font-weight:700;color:var(--muted)">Episode</span>
             <input type="number" id="mTvEp" min="1" max="999" value="1" style="width:74px;text-align:center">
           </div>
-          <button type="button" id="mTvWatchLink" class="btn-main" style="padding:7px 14px;font-size:12.5px">▶ Play S1 E1</button>
+          <button type="button" id="mTvWatchLink" class="btn-main" style="padding:7px 14px;font-size:12.5px">▶ Play</button>
         </div>
       </div>
-
-      <div id="mSavedControls" class="m-controls" hidden>
-        <div class="m-row">
-          <select id="mStreamSel" class="sel" aria-label="Where to watch"></select>
-          <input type="text" id="mNoteInput" maxlength="120" style="flex:1 1 180px" placeholder="Add a note...">
-          <button type="button" id="mNoteSave" class="btn-main" style="padding:7px 14px;font-size:12.5px">Save Note</button>
-        </div>
-        <div id="mNotesList" class="notes-list"></div>
-        <div class="m-row" style="justify-content:space-between">
-          <span class="m-sec-title">Watch Together Vote</span>
-          <div id="mVoteRow" class="vote-bar"></div>
-        </div>
-
-        <div class="prog-wrap">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <span style="font-size:12px;font-weight:700">Watch Progress</span>
-            <span id="mProgLabel" style="font-size:12px;font-weight:700;color:#fb7185">0%</span>
-          </div>
-          <div class="prog-bar"><div id="mProgFill" class="prog-fill" style="width:0%"></div></div>
-          <div class="m-row">
-            <input type="number" id="mEpCur" min="0" max="999" placeholder="Watched ep" style="max-width:110px">
-            <span style="font-size:12px;color:var(--muted);font-weight:700">/</span>
-            <input type="number" id="mEpTot" min="1" max="999" placeholder="Total ep" style="max-width:110px">
-            <button type="button" id="mProgSave" class="btn-soft" style="padding:6px 12px;font-size:12px">Update</button>
-            <button type="button" id="mProgPlus" class="btn-main" style="padding:6px 12px;font-size:12px">+1 Ep</button>
-          </div>
-          <div class="m-row" style="margin-top:4px">
-            <span style="font-size:11.5px;font-weight:700;color:var(--muted)">Paused at</span>
-            <input type="text" id="mPausedAt" maxlength="16" placeholder="e.g. 42:15" style="max-width:110px">
-            <button type="button" id="mPausedSave" class="btn-soft" style="padding:5px 12px;font-size:12px">Save Time</button>
-            <span id="mAirDateBadge" class="air-badge" hidden></span>
-          </div>
-        </div>
-
-        <div>
-          <div class="m-sec-title" style="margin-bottom:6px">Collections</div>
-          <div id="mColChips" class="pills"></div>
-        </div>
-
-        <div>
-          <div class="m-sec-title" style="margin-bottom:6px">Your Rating</div>
-          <div id="mRateRow" class="rate-row"></div>
-          <div id="mPartnerRatings" style="font-size:11.5px;color:var(--muted);margin-top:6px;font-weight:600"></div>
-        </div>
-      </div>
-
-      <div id="mTrailerWrap" class="m-section" hidden><div class="m-sec-title">Official Trailer</div><div id="mTrailer" class="trailer-wrap"></div></div>
-      <div id="mProvidersWrap" class="m-section" hidden><div class="m-sec-title">Where to Stream / Rent</div><div id="mProviders" class="prov-row"></div></div>
-      <div id="mCastWrap" class="m-section" hidden><div class="m-sec-title">Top Cast</div><div id="mCast" class="cast-row"></div></div>
-      <div id="mSimWrap" class="m-section" hidden><div class="m-sec-title">Because You Liked This</div><div id="mSim" class="sim-row"></div></div>
     </div>
   </div>
 </div>
@@ -574,30 +431,7 @@ button:active{transform:scale(.97)}
     <button type="button" id="pickClose" class="m-close" aria-label="Close">×</button>
     <div class="pick-box">
       <div class="pick-hd"><h2>What are we watching tonight?</h2></div>
-      <div class="pick-field"><span class="pick-label">Pick From</span><div id="pickSourcePills" class="pills"></div></div>
-      <div class="pick-grid-2">
-        <div class="pick-field"><span class="pick-label">Format</span><div id="pickFormatPills" class="pills"></div></div>
-        <div class="pick-field">
-          <span class="pick-label">Min Rating &amp; Era</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <select id="pickMinVote" class="sel">
-              <option value="0">Any ★</option><option value="6.5">★ 6.5+</option><option value="7">★ 7.0+</option><option value="7.5">★ 7.5+</option><option value="8">★ 8.0+</option>
-            </select>
-            <select id="pickEra" class="sel">
-              <option value="">Any Era</option><option value="2020">2020s</option><option value="2010">2010s</option><option value="2000">2000s</option><option value="classic">90s &amp; Older</option>
-            </select>
-            <select id="pickRuntime" class="sel">
-              <option value="">Any Length</option><option value="short">Under 90 min</option><option value="full">Full (90+ min)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-      <div class="pick-field">
-        <span class="pick-label">Describe your vibe (optional)</span>
-        <input type="text" id="pickVibeInput" class="pick-input" maxlength="120" placeholder="e.g., cozy rom-com, like Silo, funny anime...">
-        <div id="pickMoodChips" class="mood-chips"></div>
-      </div>
-      <button type="button" id="pickSpinBtn" class="btn-main" style="padding:12px 18px;font-size:15px;justify-content:center;display:flex;align-items:center;gap:8px">Find Tonight's Watch</button>
+      <button type="button" id="pickSpinBtn" class="btn-main" style="padding:12px 18px;font-size:15px;justify-content:center;display:flex;align-items:center;gap:8px">Pick Random Unwatched</button>
       <div id="pickResultBox" class="pick-result" hidden></div>
     </div>
   </div>
@@ -621,34 +455,42 @@ button:active{transform:scale(.97)}
   </div>
 </div>
 
-<!-- CLEAN PLAYER MODAL -->
+<!-- CLEAN CINEMA PLAYER MODAL -->
 <div id="playerModal" class="player-modal" hidden role="dialog" aria-modal="true" aria-label="Player">
   <div class="player-bar">
     <div class="player-title-grp">
-      <button type="button" id="playerBackBtn" class="btn-soft" style="padding:6px 14px;font-size:13px">← Back</button>
+      <button type="button" id="playerBackBtn" class="btn-soft" style="padding:6px 13px;font-size:12.5px">← Back</button>
       <span id="playerTitle" class="player-title">Now Playing</span>
       <span id="playerEpBadge" class="player-ep-badge" hidden></span>
     </div>
     <div class="player-controls">
       <select id="playerServerSel" aria-label="Server"></select>
-      <button type="button" id="playerSandboxBtn" class="btn-soft sandbox-btn on" title="Block popups inside iframe (disable if a server refuses to load)">Popup Block: ON</button>
+      <button type="button" id="playerSandboxBtn" class="btn-soft sandbox-btn on" title="Recreates the player frame with strict sandbox (blocks popups & top-level redirects)">Popup Block: ON</button>
       <div id="playerTvNav" style="display:none;align-items:center;gap:6px">
         <label style="font-size:12px;font-weight:700;color:var(--muted)">S <input type="number" id="playerSeason" min="1" max="99" value="1"></label>
         <label style="font-size:12px;font-weight:700;color:var(--muted)">E <input type="number" id="playerEp" min="1" max="999" value="1"></label>
         <button type="button" id="playerPrevEp" class="btn-soft" style="padding:5px 11px;font-size:12px">Prev</button>
         <button type="button" id="playerNextEp" class="btn-main" style="padding:5px 12px;font-size:12px">Next Ep ▶</button>
       </div>
-      <button type="button" id="playerLogWatched" class="btn-soft" style="padding:6px 12px;font-size:12px">✓ Watched</button>
-      <a id="playerExtLink" class="btn-soft" target="_blank" rel="noopener noreferrer" style="padding:6px 12px;font-size:12px;text-decoration:none">Open Tab ↗</a>
+      <button type="button" id="playerLogWatched" class="btn-soft" style="padding:6px 11px;font-size:12px">✓ Watched</button>
+      <button type="button" id="playerFsBtn" class="btn-soft" style="padding:6px 11px;font-size:12px" title="Toggle Fullscreen (F)">⛶ Full</button>
+      <a id="playerExtLink" class="btn-soft" target="_blank" rel="noopener noreferrer" style="padding:6px 11px;font-size:12px;text-decoration:none">Tab ↗</a>
     </div>
   </div>
-  <div class="player-stage">
-    <iframe id="playerFrame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe>
+  <div class="player-shortcuts">
+    <span><kbd>Esc</kbd> Close</span>
+    <span><kbd>F</kbd> Fullscreen</span>
+    <span><kbd>S</kbd> Popup Block</span>
+    <span><kbd>P</kbd> Prev Ep</span>
+    <span><kbd>N</kbd> Next Ep</span>
+  </div>
+  <div class="player-stage" id="playerStage">
     <div id="playerFallback" class="player-fallback">
-      <div style="font-size:18px;font-weight:800;color:#fff">Server blocked or taking too long</div>
-      <div style="max-width:440px;font-size:13.5px;color:var(--muted)">Try switching servers in the top bar, toggling <strong>Popup Block</strong> off (some embeds reject sandboxed frames), or opening in a new tab with uBlock Origin.</div>
+      <div style="font-size:18px;font-weight:800;color:#fff">Server blocked or slow to respond</div>
+      <div style="max-width:460px;font-size:13.5px;color:var(--muted)">Try switching servers in the top bar. If a host rejects the sandbox, toggle <strong>Popup Block</strong> off — or open in a new tab with uBlock Origin on PC.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-        <a id="playerFallbackExt" class="btn-main" target="_blank" rel="noopener noreferrer" style="padding:9px 18px;font-size:13.5px;text-decoration:none">▶ Open in New Tab</a>
+        <button type="button" id="playerNextSrvBtn" class="btn-main" style="padding:9px 18px;font-size:13.5px">Try Next Server</button>
+        <a id="playerFallbackExt" class="btn-soft" target="_blank" rel="noopener noreferrer" style="padding:9px 18px;font-size:13.5px;text-decoration:none">▶ Open in New Tab</a>
         <button type="button" id="playerRetryBtn" class="btn-soft" style="padding:9px 18px;font-size:13.5px">Retry</button>
       </div>
     </div>
@@ -676,8 +518,7 @@ var store = (function(){
   var fb = CONFIG.FIREBASE;
   var mode = (CONFIG.BACKEND === 'firebase' && fb.apiKey && fb.projectId) ? 'firebase' : 'local';
   var room = CONFIG.ROOM || 'our-watchlist';
-  var unsubItems = null, unsubDis = null, storageHandler = null, fbLoaded = false, started = false;
-  var onFailCb = null;
+  var unsubItems = null, unsubDis = null, storageHandler = null, fbLoaded = false, started = false, onFailCb = null;
 
   function lsGet(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e){ return d; } }
   function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -748,7 +589,6 @@ var store = (function(){
       if (!started) return Promise.resolve();
       return impl.start().catch(function(){ impl = local; if (onFailCb) onFailCb(); return local.start(); });
     },
-    getRoom: function(){ return room; },
     set: function(id, d){ return impl.set(id, d); },
     update: function(id, p){ return impl.update(id, p); },
     remove: function(id){ return impl.remove(id); },
@@ -760,17 +600,14 @@ var store = (function(){
   var $ = function(id){ return document.getElementById(id); };
   var items = [], dismissed = [];
   var view = 'browse', browseType = 'all', activeGenre = null, searchQuery = '';
-  var savedKind = 'all', savedBy = '', savedStream = '', listQuery = '', sortBy = 'new';
-  var browseSort = 'popularity.desc', browseMinVote = '0', browseDecade = '';
-  var heroList = [], heroIdx = 0, heroTimer = null, modalData = null, activeCol = null;
+  var heroList = [], heroIdx = 0, heroTimer = null, modalData = null;
 
-  var STREAMS = ['Netflix','Prime Video','Max','Hulu','Disney+','Apple TV+','Paramount+','Peacock'];
   var DEFAULT_COLS = ['Date Night', 'Comfort Rewatches', 'Rainy Day', 'Spooky Season'];
-
   var SERVERS = [
     { id: 'vidsrc', name: 'VidSrc', movie: 'https://vidsrc.to/embed/movie/{tmdbId}', tv: 'https://vidsrc.to/embed/tv/{tmdbId}/{season}/{ep}' },
     { id: 'vidsrcme', name: 'VidSrc Me', movie: 'https://vidsrc.me/embed/movie?tmdb={tmdbId}', tv: 'https://vidsrc.me/embed/tv?tmdb={tmdbId}&season={season}&episode={ep}' },
-    { id: 'superembed', name: 'SuperEmbed', movie: 'https://multiembed.mov/?video_id={tmdbId}&tmdb=1', tv: 'https://multiembed.mov/?video_id={tmdbId}&tmdb=1&s={season}&e={ep}' }
+    { id: 'superembed', name: 'SuperEmbed', movie: 'https://multiembed.mov/?video_id={tmdbId}&tmdb=1', tv: 'https://multiembed.mov/?video_id={tmdbId}&tmdb=1&s={season}&e={ep}' },
+    { id: 'twoembed', name: '2Embed', movie: 'https://www.2embed.cc/embed/{tmdbId}', tv: 'https://www.2embed.cc/embedtv/{tmdbId}&s={season}&e={ep}' }
   ];
   var activeServerId = 'vidsrc';
   try { activeServerId = localStorage.getItem('nr_server') || 'vidsrc'; } catch(e){}
@@ -796,17 +633,10 @@ var store = (function(){
     { id: 10751, name: 'Family' }, { id: 99, name: 'Documentary' }
   ];
 
-  function toast(t, undoFn){
+  function toast(t){
     var w = $('toasts'), el = document.createElement('div');
-    el.className = 'toast';
-    var sp = document.createElement('span'); sp.textContent = t; el.appendChild(sp);
-    if (undoFn) {
-      el.style.pointerEvents = 'auto';
-      var ub = document.createElement('button'); ub.type = 'button'; ub.className = 'toast-undo'; ub.textContent = 'Undo';
-      ub.onclick = function(){ undoFn(); el.remove(); }; el.appendChild(ub);
-    }
-    w.appendChild(el);
-    setTimeout(function(){ el.remove(); }, undoFn ? 5200 : 2500);
+    el.className = 'toast'; el.textContent = t; w.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 2400);
   }
   function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function isDismissed(x){ return dismissed.indexOf(norm(x.title)) > -1; }
@@ -836,7 +666,7 @@ var store = (function(){
     customWatchUrl = $('watchSiteInput').value.trim();
     try { localStorage.setItem('wl_watch_url', customWatchUrl); } catch(e){}
     $('watchSiteModal').hidden = true;
-    toast(customWatchUrl ? 'Custom watch source saved!' : 'Using built-in servers');
+    toast(customWatchUrl ? 'Custom watch source saved' : 'Using built-in servers');
   };
   $('watchSiteReset').onclick = function(){
     customWatchUrl = ''; $('watchSiteInput').value = '';
@@ -853,7 +683,7 @@ var store = (function(){
   function selectProfile(name){
     myName = name;
     try { localStorage.setItem('wl_name', name); } catch(e){}
-    customCols = loadProfileCols(name); activeCol = null; fypSignature = '';
+    customCols = loadProfileCols(name);
     syncNameUI(); $('profileOverlay').hidden = true;
     store.switchRoom(getProfileRoom(name)).then(function(){
       if (view === 'saved' || view === 'watched') renderSaved();
@@ -886,24 +716,11 @@ var store = (function(){
       tmdbId: r.id, tmdbType: type
     };
   }
-  function normStream(s){
-    var v = String(s || '').toLowerCase();
-    if (v.indexOf('netflix') > -1) return 'Netflix';
-    if (v.indexOf('prime') > -1 || v.indexOf('amazon') > -1) return 'Prime Video';
-    if (v.indexOf('max') > -1 || v.indexOf('hbo') > -1) return 'Max';
-    if (v.indexOf('hulu') > -1) return 'Hulu';
-    if (v.indexOf('disney') > -1) return 'Disney+';
-    if (v.indexOf('apple') > -1) return 'Apple TV+';
-    if (v.indexOf('paramount') > -1) return 'Paramount+';
-    if (v.indexOf('peacock') > -1) return 'Peacock';
-    return '';
-  }
   function findSaved(x){
     if (!x) return null;
     if (x.id) return items.find(function(i){ return i.id === x.id; }) || null;
     return items.find(function(i){ return (x.tmdbId && i.tmdbId === x.tmdbId && i.tmdbType === x.tmdbType) || norm(i.title) === norm(x.title); }) || null;
   }
-
   function addItem(x){
     if (findSaved(x)) { toast('Already in your watchlist'); return; }
     var id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -914,15 +731,7 @@ var store = (function(){
       tmdbId: x.tmdbId || null, tmdbType: x.tmdbType || '', stream: x.stream || '',
       note: '', priority: false, by: myName, done: false, collections: x.collections || [], added: Date.now()
     };
-    store.set(id, d).then(function(){
-      toast('Added "' + d.title + '"');
-      if (d.tmdbId) {
-        tmdb('/' + d.tmdbType + '/' + d.tmdbId + '/watch/providers').then(function(r){
-          var list = (((r.results || {})[CONFIG.REGION]) || {}).flatrate || [];
-          for (var k = 0; k < list.length; k++) { var sv = normStream(list[k].provider_name); if (sv) { store.update(id, { stream: sv }); return; } }
-        }).catch(function(){});
-      }
-    }).catch(function(){ toast("Couldn't save."); });
+    store.set(id, d).then(function(){ toast('Added "' + d.title + '"'); }).catch(function(){ toast("Couldn't save."); });
   }
   function updateItem(id, p){ store.update(id, p).catch(function(){ toast("Couldn't save."); }); }
   function removeItem(id){ store.remove(id).catch(function(){ toast("Couldn't remove."); }); }
@@ -961,7 +770,6 @@ var store = (function(){
     var tl = document.createElement('div'); tl.className = 'tag-tl';
     var tt = document.createElement('span'); tt.className = 'chip-badge'; tt.textContent = data.kind === 'show' ? 'TV' : 'Movie'; tl.appendChild(tt);
     if (data.vote && Number(data.vote) > 0) { var vt = document.createElement('span'); vt.className = 'chip-badge gold'; vt.textContent = '★ ' + data.vote; tl.appendChild(vt); }
-    if (saved && saved.rating === 'love') { var lt = document.createElement('span'); lt.className = 'chip-badge love'; lt.textContent = '♥'; tl.appendChild(lt); }
     pw.appendChild(tl);
     var tr = document.createElement('div'); tr.className = 'tag-tr';
     var qBtn = document.createElement('button'); qBtn.type = 'button'; qBtn.className = 'quick-btn' + (saved ? ' saved' : '');
@@ -1016,25 +824,13 @@ var store = (function(){
     var p = items.filter(function(i){ return i.tmdbId && i.rating !== 'bad' && (i.done || i.rating === 'love' || i.priority); });
     return p.length ? p : items.filter(function(i){ return i.tmdbId && i.rating !== 'bad'; });
   }
-  function getGenreBreakdown(){
-    var counts = {}, total = 0;
-    items.filter(function(i){ return i.rating !== 'bad' && (i.done || i.rating === 'love'); }).forEach(function(i){
-      var w = i.rating === 'love' ? 3 : 1;
-      (i.genreIds || []).forEach(function(g){ counts[g] = (counts[g] || 0) + w; total += w; });
-    });
-    return Object.keys(counts).map(function(k){
-      var gObj = GENRES.find(function(g){ return g.id === Number(k); });
-      return { id: Number(k), name: gObj ? gObj.name : null, pct: total ? Math.round((counts[k] / total) * 100) : 0, score: counts[k] };
-    }).filter(function(x){ return x.name; }).sort(function(a, b){ return b.score - a.score; }).slice(0, 4);
-  }
   function renderFypBanner(){
     var b = $('fypBanner');
     if (searchQuery || activeGenre) { b.hidden = true; return; }
-    var seeds = getTasteSeeds(), gBreak = getGenreBreakdown();
+    var seeds = getTasteSeeds();
     if (!seeds.length) { b.hidden = true; return; }
     b.hidden = false;
-    var barsHtml = gBreak.length ? '<div class="genre-bars">' + gBreak.map(function(g){ return '<div class="gbar"><div style="display:flex;justify-content:space-between"><span>' + g.name + '</span><span>' + g.pct + '%</span></div><div class="gbar-track"><div class="gbar-fill" style="width:' + g.pct + '%"></div></div></div>'; }).join('') + '</div>' : '';
-    b.innerHTML = '<div class="fyp-top"><div><div class="fyp-title">For You</div><div class="fyp-sub">Shaped by ' + seeds.slice(0, 3).map(function(s){ return s.title; }).join(', ') + '</div></div><div class="fyp-pills"><button type="button" class="btn-main" style="padding:5px 13px;font-size:12px" id="fypRef">↻ Refresh</button></div></div>' + barsHtml;
+    b.innerHTML = '<div class="fyp-top"><div><div class="fyp-title">For You</div><div class="fyp-sub">Shaped by ' + seeds.slice(0, 3).map(function(s){ return s.title; }).join(', ') + '</div></div><div class="fyp-pills"><button type="button" class="btn-main" style="padding:5px 13px;font-size:12px" id="fypRef">↻ Refresh</button></div></div>';
     $('fypRef').onclick = loadBrowse;
   }
 
@@ -1059,7 +855,7 @@ var store = (function(){
     sec.appendChild(wrap); container.appendChild(sec);
   }
 
-  var browseSeq = 0, lastFypMount = null, fypSignature = '';
+  var browseSeq = 0;
   function loadBrowse(){
     renderBrowseControls();
     var box = $('browseContent'), my = ++browseSeq;
@@ -1084,23 +880,10 @@ var store = (function(){
       renderHero(); startHeroTimer();
       box.textContent = '';
       renderFypBanner();
-      var fypMount = document.createElement('div'); box.appendChild(fypMount); lastFypMount = fypMount;
-      buildFypRows(fypMount, my);
       renderSection(box, 'Trending This Week', trending, false);
       renderSection(box, browseType === 'tv' ? 'Popular TV Series' : 'Popular Movies', popular, false);
       if (browseType !== 'movie') renderSection(box, 'Animation & Anime', anime, false);
     }).catch(function(){ if (my === browseSeq) box.innerHTML = '<div class="empty">Could not load catalog.</div>'; });
-  }
-  function buildFypRows(mount, mySeq){
-    var seeds = getTasteSeeds().slice(0, 3);
-    if (!seeds.length) return;
-    Promise.all(seeds.map(function(sd){
-      var tt = sd.tmdbType || (sd.kind === 'show' ? 'tv' : 'movie');
-      return tmdb('/' + tt + '/' + sd.tmdbId + '/recommendations').then(function(r){ return { seed: sd, list: (r.results || []).map(function(x){ return shape(Object.assign({ media_type: tt }, x), tt); }).filter(function(x){ return !isDismissed(x); }) }; }).catch(function(){ return { seed: sd, list: [] }; });
-    })).then(function(groups){
-      if (mySeq !== browseSeq) return; mount.textContent = '';
-      groups.forEach(function(g){ if (g.list.length >= 3) renderSection(mount, 'Because You Watched ' + g.seed.title, g.list.slice(0, 12), false); });
-    });
   }
 
   var searchTimer = null;
@@ -1155,7 +938,6 @@ var store = (function(){
   $('modalClose').onclick = function(){ $('detailModal').hidden = true; };
   $('detailModal').addEventListener('click', function(e){ if (e.target === $('detailModal')) $('detailModal').hidden = true; });
 
-  // Tonight Picker (compact)
   $('pickBtn').onclick = function(){ $('pickModal').hidden = false; $('pickResultBox').hidden = true; };
   $('pickClose').onclick = function(){ $('pickModal').hidden = true; };
   $('pickModal').addEventListener('click', function(e){ if (e.target === $('pickModal')) $('pickModal').hidden = true; });
@@ -1168,31 +950,53 @@ var store = (function(){
     $('pickPlayNow').onclick = function(){ $('pickModal').hidden = true; openEmbeddedPlayer(c); };
   };
 
-  // Player with Server Switcher + Popup Sandbox Toggle
+  // === UPGRADED PC CINEMA PLAYER (recreates iframe for strict sandbox enforcement) ===
   var playerItem = null, playerSeasonVal = 1, playerEpVal = 1, playerFallbackTimer = null, popupBlockOn = true;
+  try { var sbPref = localStorage.getItem('nr_popup_block'); if (sbPref === '0') popupBlockOn = false; } catch(e){}
+
   function renderServerSelect(){
     var sel = $('playerServerSel');
-    sel.innerHTML = SERVERS.map(function(s){ return '<option value="' + s.id + '"' + (s.id === activeServerId ? ' selected' : '') + '>' + s.name + '</option>'; }).join('');
+    sel.innerHTML = SERVERS.map(function(s){
+      return '<option value="' + s.id + '"' + (s.id === activeServerId ? ' selected' : '') + '>' + s.name + '</option>';
+    }).join('');
   }
-  function applyIframeSandbox(){
-    var frame = $('playerFrame');
+  function updateSandboxBtn(){
+    var b = $('playerSandboxBtn');
+    b.textContent = popupBlockOn ? 'Popup Block: ON' : 'Popup Block: OFF';
+    b.classList.toggle('on', popupBlockOn);
+    b.classList.toggle('off', !popupBlockOn);
+  }
+  function createPlayerFrame(url){
+    var stage = $('playerStage');
+    var old = $('playerFrame');
+    if (old) old.remove();
+
+    var frame = document.createElement('iframe');
+    frame.id = 'playerFrame';
+    frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media; picture-in-picture');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    // Omitting allow-popups & allow-top-navigation stops ads from opening tabs or redirecting NightReel
     if (popupBlockOn) {
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-presentation');
-      $('playerSandboxBtn').textContent = 'Popup Block: ON';
-      $('playerSandboxBtn').classList.add('on');
-    } else {
-      frame.removeAttribute('sandbox');
-      $('playerSandboxBtn').textContent = 'Popup Block: OFF';
-      $('playerSandboxBtn').classList.remove('on');
     }
+    frame.addEventListener('load', function(){
+      if (frame.src && frame.src !== 'about:blank') clearTimeout(playerFallbackTimer);
+    });
+    stage.insertBefore(frame, $('playerFallback'));
+    frame.src = url;
   }
   function openEmbeddedPlayer(item, season, ep){
     var d = (typeof item === 'string') ? { title: item, kind: 'movie', tmdbType: 'movie' } : (item || {});
+    var saved = findSaved(d);
+    if (saved) d = saved;
     var isTv = d.kind === 'show' || d.tmdbType === 'tv';
     var s = Math.max(1, Number(season || d.curSeason || 1));
     var e = Math.max(1, Number(ep || d.curEp || 1));
     playerItem = d; playerSeasonVal = s; playerEpVal = e;
-    renderServerSelect(); applyIframeSandbox();
+
+    renderServerSelect();
+    updateSandboxBtn();
     var url = getWatchUrl(d, s, e, activeServerId);
     $('playerTitle').textContent = d.title || 'Now Playing';
     $('playerEpBadge').hidden = !isTv;
@@ -1201,17 +1005,41 @@ var store = (function(){
     $('playerSeason').value = s; $('playerEp').value = e;
     $('playerExtLink').href = url; $('playerFallbackExt').href = url;
     $('playerFallback').classList.remove('show');
-    var frame = $('playerFrame'); frame.src = 'about:blank';
+
     clearTimeout(playerFallbackTimer);
-    requestAnimationFrame(function(){
-      frame.src = url;
-      playerFallbackTimer = setTimeout(function(){ $('playerFallback').classList.add('show'); }, 6500);
-    });
+    createPlayerFrame(url);
+    playerFallbackTimer = setTimeout(function(){ $('playerFallback').classList.add('show'); }, 6500);
     $('playerModal').hidden = false;
+    if (saved && isTv) updateItem(saved.id, { curSeason: s, curEp: e });
   }
-  function closeEmbeddedPlayer(){ clearTimeout(playerFallbackTimer); $('playerModal').hidden = true; $('playerFrame').src = 'about:blank'; $('playerFallback').classList.remove('show'); }
+  function closeEmbeddedPlayer(){
+    clearTimeout(playerFallbackTimer);
+    if (document.fullscreenElement) { try { document.exitFullscreen(); } catch(e){} }
+    var old = $('playerFrame'); if (old) old.remove();
+    $('playerModal').hidden = true;
+    $('playerFallback').classList.remove('show');
+    playerItem = null;
+  }
+  function nextServer(){
+    var idx = SERVERS.findIndex(function(s){ return s.id === activeServerId; });
+    var next = SERVERS[(idx + 1) % SERVERS.length];
+    activeServerId = next.id;
+    try { localStorage.setItem('nr_server', activeServerId); } catch(e){}
+    toast('Switched to ' + next.name);
+    if (playerItem) openEmbeddedPlayer(playerItem, playerSeasonVal, playerEpVal);
+  }
+  function togglePlayerFullscreen(){
+    var modal = $('playerModal');
+    if (!document.fullscreenElement) {
+      if (modal.requestFullscreen) modal.requestFullscreen().catch(function(){});
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    }
+  }
   $('playerBackBtn').onclick = closeEmbeddedPlayer;
   $('playerRetryBtn').onclick = function(){ if (playerItem) openEmbeddedPlayer(playerItem, playerSeasonVal, playerEpVal); };
+  $('playerNextSrvBtn').onclick = nextServer;
+  $('playerFsBtn').onclick = togglePlayerFullscreen;
   $('playerServerSel').onchange = function(){
     activeServerId = $('playerServerSel').value;
     try { localStorage.setItem('nr_server', activeServerId); } catch(e){}
@@ -1219,22 +1047,39 @@ var store = (function(){
   };
   $('playerSandboxBtn').onclick = function(){
     popupBlockOn = !popupBlockOn;
+    try { localStorage.setItem('nr_popup_block', popupBlockOn ? '1' : '0'); } catch(e){}
+    toast('Popup Block ' + (popupBlockOn ? 'ON' : 'OFF'));
     if (playerItem) openEmbeddedPlayer(playerItem, playerSeasonVal, playerEpVal);
   };
   $('playerSeason').onchange = $('playerEp').onchange = function(){
     if (playerItem) openEmbeddedPlayer(playerItem, Number($('playerSeason').value) || 1, Number($('playerEp').value) || 1);
   };
-  $('playerPrevEp').onclick = function(){ if (playerItem && playerEpVal > 1) openEmbeddedPlayer(playerItem, playerSeasonVal, playerEpVal - 1); };
-  $('playerNextEp').onclick = function(){ if (playerItem) openEmbeddedPlayer(playerItem, playerSeasonVal, playerEpVal + 1); };
+  $('playerPrevEp').onclick = function(){
+    if (playerItem && playerEpVal > 1) openEmbeddedPlayer(playerItem, playerSeasonVal, playerEpVal - 1);
+  };
+  $('playerNextEp').onclick = function(){
+    if (!playerItem) return;
+    var saved = findSaved(playerItem);
+    if (saved) updateItem(saved.id, { epWatched: Math.max(Number(saved.epWatched) || 0, playerEpVal), curSeason: playerSeasonVal, curEp: playerEpVal + 1 });
+    openEmbeddedPlayer(playerItem, playerSeasonVal, playerEpVal + 1);
+  };
   $('playerLogWatched').onclick = function(){
     if (!playerItem) return;
     var saved = findSaved(playerItem);
     if (saved) { updateItem(saved.id, { done: true, watchedAt: Date.now() }); toast('Marked "' + saved.title + '" as Watched'); }
     else addItem(Object.assign({}, playerItem, { done: true, watchedAt: Date.now() }));
   };
-  $('playerFrame').addEventListener('load', function(){ if ($('playerFrame').src && $('playerFrame').src !== 'about:blank') clearTimeout(playerFallbackTimer); });
+
+  // Keyboard shortcuts for player (PC)
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !$('playerModal').hidden) closeEmbeddedPlayer();
+    if ($('playerModal').hidden) return;
+    if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) return;
+    var k = e.key.toLowerCase();
+    if (e.key === 'Escape') closeEmbeddedPlayer();
+    else if (k === 'f') { e.preventDefault(); togglePlayerFullscreen(); }
+    else if (k === 's') { e.preventDefault(); $('playerSandboxBtn').click(); }
+    else if (k === 'n' && playerItem && (playerItem.kind === 'show' || playerItem.tmdbType === 'tv')) { e.preventDefault(); $('playerNextEp').click(); }
+    else if (k === 'p' && playerItem && (playerItem.kind === 'show' || playerItem.tmdbType === 'tv')) { e.preventDefault(); $('playerPrevEp').click(); }
   });
 
   $('btnExportJson').onclick = function(){
@@ -1253,7 +1098,7 @@ var store = (function(){
     items = list; updateNavCounts();
     if (view === 'saved' || view === 'watched') renderSaved();
     else if (view === 'cols') renderCollections();
-    else { renderFypBanner(); if (lastFypMount && !searchQuery && !activeGenre) buildFypRows(lastFypMount, browseSeq); }
+    else renderFypBanner();
   }, function(list){ dismissed = list; }, function(){ toast('Saving locally'); }, getProfileRoom(myName || 'Kepler/haron'));
 })();
 </script>
